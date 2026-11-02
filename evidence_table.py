@@ -182,7 +182,11 @@ def main(a):
           "Three independent sources, kept separate. `n/a` means that source says nothing about the "
           "receptor - GtoPdb leaves many orphans unannotated, and most have never been assayed.", ""]
     print(f"\n{'=' * 78}")
-    for _, r in sel.iterrows():
+    # The markdown file is the complete dossier and is written from EVERY receptor; --receptor and
+    # --disagreements filter the console view only. (They used to filter the file too, so a
+    # --receptor run overwrote the supplement with a single block.)
+    shown = set(sel["entry_name"])
+    for _, r in w.iterrows():
         block = [f"## {r['gene']}  ({r['entry_name']}, {r['uniprot_id']})", "",
                  f"- **model**: {r['model_prediction']}  (tier {r['model_tier']}, confidence "
                  f"{r['model_confidence']}, conformal set {{{r['model_conformal_set']}}}, "
@@ -206,7 +210,7 @@ def main(a):
                       f"model/assays **{r['model_vs_assays']}**, "
                       f"GtoPdb/assays **{r['gtopdb_vs_assays']}**", ""]
         md += block
-        if a.receptor or a.disagreements or len(sel) <= 12:
+        if r["entry_name"] in shown and (a.receptor or a.disagreements or len(sel) <= 12):
             print("\n".join(block))
     (OUTPUT_DIR / "evidence_table.md").write_text("\n".join(md), encoding="utf-8")
     if not (a.receptor or a.disagreements or len(sel) <= 12):
