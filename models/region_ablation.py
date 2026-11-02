@@ -102,7 +102,10 @@ def main():
     from data.feature_engineering import load_feature_store, region_vectors
     from models.evaluation import cross_validate, baseline_logreg
     from models.multilabel import coupling_positives, multilabel_cv
-    os.environ.pop("AGENTGPCR_REPR", None)
+    # This script compares representations itself, so it must load the store unmodified. Set the
+    # variable rather than popping it: the whole sequence is a candidate here, and relying on the
+    # absence of the variable would make the run depend on what the default happens to be.
+    os.environ["AGENTGPCR_REPR"] = "whole"
     st = load_feature_store()
     reg = region_vectors()
     if not reg:

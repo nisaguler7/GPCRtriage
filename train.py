@@ -22,11 +22,23 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from config import OUTPUT_DIR, CV_FOLDS, CV_REPEATS, MAML_META_STEPS, GPROTEIN_CLASSES, ESM_MODEL_NAME
+from config import (OUTPUT_DIR, CV_FOLDS, CV_REPEATS, MAML_META_STEPS, GPROTEIN_CLASSES,
+                    ESM_MODEL_NAME, SELECTED_REPR)
 
 
 def main(a):
     t0 = time.time()
+    # The feature store falls back to the whole sequence when AGENTGPCR_REPR is unset, so forgetting
+    # to set it would silently train a different model from the one that was selected and reported.
+    # Set it here from the recorded choice (config.SELECTED_REPR) and say so; an explicit env var or
+    # --repr still wins.
+    import os
+    if a.repr:
+        os.environ["AGENTGPCR_REPR"] = a.repr
+    elif not os.environ.get("AGENTGPCR_REPR"):
+        os.environ["AGENTGPCR_REPR"] = SELECTED_REPR
+        print(f"[config] AGENTGPCR_REPR unset -> using config.SELECTED_REPR='{SELECTED_REPR}' "
+              "(see the comment there for the two numbers to report)")
     TOTAL = 7
     counter = [0]
 
@@ -188,4 +200,5 @@ if __name__ == "__main__":
     p.add_argument("--force", action="store_true", help="rebuild the feature store")
     p.add_argument("--quick", action="store_true")
     p.add_argument("--allow-legacy", action="store_true")
+    p.add_argument("--repr", default="", help="override config.SELECTED_REPR / AGENTGPCR_REPR")
     main(p.parse_args())

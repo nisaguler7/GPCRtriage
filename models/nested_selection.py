@@ -47,7 +47,9 @@ def main():
     from models.evaluation import cross_validate, baseline_logreg, grouped_splits, metrics
     from models.multilabel import coupling_positives, FamilyHeads
     from models.region_ablation import build_candidates, select, CONTROL, EXPLORATORY, RULE
-    os.environ.pop("AGENTGPCR_REPR", None)
+    # Set, not popped: this script picks a representation per outer fold, so it must start from the
+    # unmodified store regardless of what the default representation is.
+    os.environ["AGENTGPCR_REPR"] = "whole"
     st = load_feature_store()
     reg = region_vectors()
     if not reg:

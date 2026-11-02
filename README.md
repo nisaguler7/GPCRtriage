@@ -14,6 +14,22 @@
 6. `python train.py`            -> features, grouped-CV, MLP ensemble, MAML, XGBoost+homology, conformal; writes outputs/cv_summary.json
 7. `set GROQ_API_KEY=...` then `python app.py`
 
+## Representation: report both numbers
+`config.SELECTED_REPR = "ICL2+TM5in+TM6in"` (ICL2 + the intracellular ends of TM5 and TM6) is what
+`train.py` uses when `AGENTGPCR_REPR` is unset. Two numbers belong together in any write-up:
+
+| estimate | over the whole sequence | source |
+| --- | --- | --- |
+| full-data ablation | macro-F1 0.700, **+0.110 [+0.041, +0.195]** | `outputs/region_ablation.json` |
+| nested CV (unbiased) | **+0.035 ± 0.040** — not significant | `outputs/nested_selection.json` |
+
+The gap is selection bias: the ablation scores a representation on the receptors it was chosen with.
+Quoting only the first number would overstate the gain by a factor of three. The combination is kept
+because the per-family AUROCs beat the whole sequence clearly (G12/13 0.717 vs 0.553 in the nested
+run) - a gain top-1 macro-F1 cannot show, since G12/13 is not a top-1 class at all. Selection is also
+unstable (chosen in 7 of 15 outer folds; TM5in 3, ACTIVATION_CORE 2, TM3in 2, TM6in 1), so the
+defensible claim is "this representation is reasonable", not "this representation is best".
+
 ## Optional analyses
 * `python -m models.region_ablation`  - which part of the receptor carries the signal. Candidate set
   includes `CONTACT` (G protein contact positions, Matic et al. 2023) and `ACTIVATION_CORE` (the ten
@@ -26,12 +42,16 @@
   archived GtoPdb/GproteinDb release; the script prints how to build one and refuses to guess. Also
   reports label churn between the snapshot and today.
 * `python evaluate_external.py`       - orphan predictions vs. experimental coupling assays.
-* `python -m models.tier_threshold`   - learns tier 1's homology cut from cross-validation and writes
-  `outputs/tier_threshold.json`. Run it after `train.py` and BEFORE `predict_orphans.py`: without the
-  file the homology condition is not evaluated and tier 1 becomes more permissive (every record says
-  so in `ml_output.homology_cut`). It replaced a "top quartile of labelled-receptor similarities" rule
-  that no orphan could satisfy - that reference distribution was built from family mates, so orphans
-  sat at a median percentile of 0.08 and tier 1 was unreachable (0/75).
+* `python -m models.tier_threshold`   - tries to learn tier 1's homology cut from cross-validation and
+  writes `outputs/tier_threshold.json`. Run it after `train.py` and BEFORE `predict_orphans.py`, and
+  re-run it whenever the reference axis is retrained - the answer is not stable. **On the current run
+  it finds NO admissible cut**, so the homology condition is skipped and tier 1 rests on unanimity
+  plus a singleton conformal set (27/75 orphans). History worth knowing, because the condition has
+  been wrong twice: it began as "top quartile of labelled-receptor similarities", which no orphan
+  could reach because that reference distribution is built from family mates (median orphan
+  percentile 0.08, 0/75 at tier 1); the cross-validated cut that replaced it looked significant on
+  one run (+0.202, CI excluding 0) and not on the next (+0.117, CI including 0). The effect was never
+  monotone in the cut, so treat any future "significant" cut with suspicion.
 * `python -m models.homology_strata_report` - re-cuts the far/near strata from the saved out-of-fold
   predictions without retraining, and keeps `cv_summary.json` in step.
 
@@ -50,9 +70,11 @@
   (multi-label AUROC 0.71 vs null 0.58 there); do not quote a top-1 number for it.
 * `outputs/cv_summary.json` - an axis marked "NOT above chance" gets fusion weight 0
 * the "by distance to the nearest labelled relative" table train.py prints (and
-  `cv_summary.json -> homology_strata`). An orphan has no labelled sibling, so the `far_half` /
-  `below_threshold` row - not the pooled score - is what an axis delivers in use. An axis whose far
+  `cv_summary.json -> homology_strata`). An orphan has no labelled sibling, so the `hardest_quartile`
+  and `far_half` rows - not the pooled score - are what an axis delivers in use. An axis whose far
   stratum is "NOT above chance" is not usable for orphans however good its pooled number looks;
-  report that row, not the average.
+  report those rows, not the average. The cuts are quantiles: an absolute cut is useless here because
+  grouped CV removes a receptor's whole family, so all 184 sit below the 0.85 constant. The strata
+  overlap by design (`hardest_quartile` is a subset of `far_half`), so their n's do not add up.
 * The GtoPdb endpoint shapes (targets?accession=..., targets/{id}/transduction) were written from documentation recall and
   could not be tested from the build sandbox (no network). The script stops loudly if a response is not as expected.

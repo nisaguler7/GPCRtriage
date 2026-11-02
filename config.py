@@ -45,6 +45,21 @@ ESM_VARIANTS = {                      # name -> (embedding dim, num layers)
 ESM_MODEL_NAME = os.getenv("AGENTGPCR_ESM", "esm2_t33_650M_UR50D")
 ESM_EMBED_DIM  = ESM_VARIANTS[ESM_MODEL_NAME][0]
 
+# ── Receptor representation ────────────────────────────────────────────────────
+# The representation train.py uses when AGENTGPCR_REPR is unset. Chosen by the pre-declared rule in
+# models/region_ablation.py (ICL2 + the intracellular ends of TM5 and TM6).
+#
+# Report BOTH numbers for it, never only the first:
+#   full-data ablation      macro-F1 0.700, +0.110 [+0.041, +0.195] over the whole sequence
+#   nested CV (unbiased)    +0.035 +/- 0.040 over the whole sequence -> NOT significant
+# The gap is selection bias: the ablation scores the representation on the receptors it chose it
+# with, and models/nested_selection.py repeats the choice inside every outer fold to remove that.
+# The combination is kept anyway because the per-family (multi-label) AUROCs are clearly better than
+# the whole sequence - G12/13 0.717 vs 0.553 in the nested run - a gain top-1 macro-F1 cannot show
+# since G12/13 is not a top-1 class at all. The selection is also unstable (7/15 outer folds), so
+# the claim is "this representation is defensible", not "this representation is best".
+SELECTED_REPR = "ICL2+TM5in+TM6in"
+
 # ── Training hyperparameters ───────────────────────────────────────────────────
 # Epoch count is NOT fixed: it is chosen by grouped cross-validation (early
 # stopping on out-of-fold loss), then the final model is refit on all labels.

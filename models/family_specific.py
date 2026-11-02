@@ -74,7 +74,9 @@ def main():
     from models.evaluation import grouped_splits
     from models.multilabel import coupling_positives, FamilyHeads
     from models.region_ablation import build_candidates, CONTROL
-    os.environ.pop("AGENTGPCR_REPR", None)
+    # Set, not popped: this script chooses a representation per family, so it must start from the
+    # unmodified store regardless of what the default representation is.
+    os.environ["AGENTGPCR_REPR"] = "whole"
     st = load_feature_store()
     reg = region_vectors()
     if not reg:

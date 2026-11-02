@@ -10,6 +10,12 @@ from pathlib import Path
 work = tempfile.mkdtemp(prefix="agentgpcr_e2e_")
 os.environ["AGENTGPCR_WORKDIR"] = work
 os.environ["AGENTGPCR_QUIET"] = "1"
+# Pin the representation for the whole test, including the train.py subprocess below. This is a
+# wiring test on a synthetic store whose region vectors are just noisy copies of the embeddings, so
+# the representation is irrelevant to what it checks - but it must be the SAME one everywhere, and
+# train.py now defaults to config.SELECTED_REPR. Leaving it unset trained a 3x-wide model and then
+# fed it the whole-sequence vectors (tensor 96 vs 288).
+os.environ["AGENTGPCR_REPR"] = "whole"
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 import h5py, numpy as np
