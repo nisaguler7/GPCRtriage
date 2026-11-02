@@ -1,0 +1,284 @@
+{
+  "n_receptors": 184,
+  "n_bins": 5,
+  "n_boot": 2000,
+  "note": "Reliability and the operating point ALREADY in use. No threshold is selected here and nothing is refitted, so these numbers carry no selection optimism. 184 receptors over 5 bins is thin: quote the intervals.",
+  "families": {
+    "Gs": {
+      "reliability": {
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 100,
+            "mean_predicted": 0.0459,
+            "observed_rate": 0.19
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 17,
+            "mean_predicted": 0.2916,
+            "observed_rate": 0.1765
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 9,
+            "mean_predicted": 0.5418,
+            "observed_rate": 0.4444
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 18,
+            "mean_predicted": 0.687,
+            "observed_rate": 0.3889
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 40,
+            "mean_predicted": 0.923,
+            "observed_rate": 0.6
+          }
+        ],
+        "ece": 0.19309256813296638,
+        "brier": 0.2286394473422018,
+        "base_rate": 0.30978260869565216
+      },
+      "operating_point": {
+        "threshold": 0.553392638762792,
+        "tpr": 0.5964912280701754,
+        "fpr": 0.2283464566929134,
+        "tpr_ci95": [
+          0.3513175675675676,
+          0.7777777777777778
+        ],
+        "fpr_ci95": [
+          0.12612112112112112,
+          0.34782608695652173
+        ],
+        "precision": 0.5396825396825397,
+        "n_flagged": 63
+      }
+    },
+    "Gi/o": {
+      "reliability": {
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 19,
+            "mean_predicted": 0.0476,
+            "observed_rate": 0.5263
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 10,
+            "mean_predicted": 0.2997,
+            "observed_rate": 0.6
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 16,
+            "mean_predicted": 0.5306,
+            "observed_rate": 0.75
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 18,
+            "mean_predicted": 0.699,
+            "observed_rate": 0.7778
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 121,
+            "mean_predicted": 0.9517,
+            "observed_rate": 0.7851
+          }
+        ],
+        "ece": 0.2020473469837124,
+        "brier": 0.2431962718964895,
+        "base_rate": 0.7445652173913043
+      },
+      "operating_point": {
+        "threshold": 0.8730768362681071,
+        "tpr": 0.5912408759124088,
+        "fpr": 0.5106382978723404,
+        "tpr_ci95": [
+          0.4166666666666667,
+          0.6979256465517241
+        ],
+        "fpr_ci95": [
+          0.32251612903225807,
+          0.6923387096774192
+        ],
+        "precision": 0.7714285714285715,
+        "n_flagged": 105
+      }
+    },
+    "Gq/11": {
+      "reliability": {
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 46,
+            "mean_predicted": 0.0821,
+            "observed_rate": 0.6087
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 24,
+            "mean_predicted": 0.3164,
+            "observed_rate": 0.6667
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 11,
+            "mean_predicted": 0.5221,
+            "observed_rate": 0.8182
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 19,
+            "mean_predicted": 0.7073,
+            "observed_rate": 0.6316
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 84,
+            "mean_predicted": 0.9449,
+            "observed_rate": 0.6071
+          }
+        ],
+        "ece": 0.3570787538089818,
+        "brier": 0.371807954452568,
+        "base_rate": 0.6304347826086957
+      },
+      "operating_point": {
+        "threshold": 0.9190304478009542,
+        "tpr": 0.31896551724137934,
+        "fpr": 0.3382352941176471,
+        "tpr_ci95": [
+          0.21738509316770185,
+          0.4683643196202531
+        ],
+        "fpr_ci95": [
+          0.1485056839017235,
+          0.6896865203761754
+        ],
+        "precision": 0.6166666666666667,
+        "n_flagged": 60
+      }
+    },
+    "G12/13": {
+      "reliability": {
+        "bins": [
+          {
+            "range": [
+              0.0,
+              0.2
+            ],
+            "n": 125,
+            "mean_predicted": 0.0392,
+            "observed_rate": 0.176
+          },
+          {
+            "range": [
+              0.2,
+              0.4
+            ],
+            "n": 22,
+            "mean_predicted": 0.2828,
+            "observed_rate": 0.1818
+          },
+          {
+            "range": [
+              0.4,
+              0.6
+            ],
+            "n": 11,
+            "mean_predicted": 0.4668,
+            "observed_rate": 0.0
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "n": 11,
+            "mean_predicted": 0.7171,
+            "observed_rate": 0.4545
+          },
+          {
+            "range": [
+              0.8,
+              1.0
+            ],
+            "n": 15,
+            "mean_predicted": 0.9159,
+            "observed_rate": 0.2
+          }
+        ],
+        "ece": 0.20693789690277437,
+        "brier": 0.21879593773445272,
+        "base_rate": 0.18478260869565216
+      },
+      "operating_point": {
+        "threshold": 0.10345884412527084,
+        "tpr": 0.4411764705882353,
+        "fpr": 0.3933333333333333,
+        "tpr_ci95": [
+          0.2982362821948488,
+          0.7371710526315771
+        ],
+        "fpr_ci95": [
+          0.24292949553705748,
+          0.5431096770978673
+        ],
+        "precision": 0.20270270270270271,
+        "n_flagged": 74
+      }
+    }
+  }
+}

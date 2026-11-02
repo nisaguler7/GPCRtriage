@@ -176,9 +176,13 @@ def main(a):
     OUTPUT_DIR.mkdir(exist_ok=True)
     (OUTPUT_DIR / "fusion_weights.json").write_text(json.dumps(gains, indent=2))
     (OUTPUT_DIR / "cv_summary.json").write_text(json.dumps(summary, indent=2, default=float))
-    # out-of-fold probabilities of every axis (used by models/tier_calibration.py) and the
-    # nearest-out-of-fold-relative similarity the strata are cut on (so they can be recut later)
+    # Out-of-fold probabilities of every axis (used by models/tier_calibration.py) and the
+    # nearest-out-of-fold-relative similarity the strata are cut on, so they can be recut without
+    # retraining. oof_fam and P are the PRIMARY output's own out-of-fold scores and its positives
+    # matrix: they were computed and thrown away until now, which left the primary output the only
+    # one that could not be re-analysed from disk while the secondary axes could.
     np.savez(OUTPUT_DIR / "oof_axes.npz", Y=Y, Ys=Ys, groups=G, nn_sim=nn_sim,
+             oof_fam=mlab["oof"], P=P,
              **{f"oof_{k}": v for k, v in oofs.items()})
 
     print("\n########## PRIMARY RESULT: per-family (multi-label) ##########")

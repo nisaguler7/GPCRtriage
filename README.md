@@ -7,14 +7,33 @@
    which **G12/13 exists at all**: no receptor has G12/13 as its *only* primary coupling, so a top-1
    argmax can never emit it. Report per-family AUROC / AP against each family's own permutation null.
 2. **Calibrated statement: the conformal set.** Empirical coverage 0.899 against a 0.90 target, mean
-   set size 1.64. This is the only output that carries a guarantee.
+   set size 1.64. Note what it is and is not: it is calibrated from **one axis's** single-label score
+   (the XGBoost axis, `models/ml_model.py`) and its guarantee is per **receptor** - "the set contains
+   a true primary coupling about 90 % of the time" - not per family.
+   The primary output's own calibration is reported by `models/family_calibration.py`, and it is
+   **poor**: ECE 0.19-0.36 per family. The heads rank (AUROC above each family's null) but their
+   probabilities should not be quoted as probabilities, and at the operating point the pipeline
+   actually uses, the flag is informative for Gs (precision 0.54 against a 0.31 base rate) and
+   **uninformative for Gq/11 (0.62 vs 0.63) and G12/13 (0.20 vs 0.18)**. Calibrating the primary
+   output is the next real piece of work.
 3. **Secondary: top-1 and macro-F1 - a convenience.** One class, forced. macro-F1 is averaged over
    the **3** classes that have a single-primary receptor, not 4 (`macro_f1_classes` in
    `cv_summary.json` names them). Never quote top-1 without the per-family numbers beside it.
 
-Measured on the 28 orphans with assay detections, the three outputs overlap the assays 24 / 25 / 26
-times respectively, and **no receptor is missed by all three** - every top-1 miss is covered by the
-conformal set or the family flags (`evidence_table.py`). The single-class reduction is the weak step.
+On the 28 orphans with assay detections the three outputs overlap the assays 24 / 25 / 26 times, and
+**no receptor is missed by all three**. Do **not** read that as a quality ranking - a permutation test
+that keeps both margins says otherwise:
+
+| output | overlap | families named | chance | p |
+| --- | --- | --- | --- | --- |
+| top-1 argmax | 24/28 | 1.00 | 17.4 [14, 21] | 0.001 |
+| conformal set | 25/28 | 1.43 | 22.3 [19, 25] | **0.060 - not above chance** |
+| family flags | 26/28 | 1.82 | 20.1 [17, 24] | 0.001 |
+
+Per family named, top-1 is the most efficient of the three, and the conformal set's 25 is explained
+by its size. So this test does not rank the outputs. The case for the hierarchy above rests on the
+structural facts, not on it: G12/13 cannot be a top-1 output at all, 29 receptors couple to several
+G proteins, the representation gain appears only per-family, and a softmax cannot say "both".
 
 Switching the headline this way makes some numbers *worse*, which is the right reason to do it:
 per-family AUROC is Gs 0.810, G12/13 0.706, Gi/o 0.674, Gq/11 0.648, while top-1 accuracy reads
@@ -122,6 +141,26 @@ defensible claim is "this representation is reasonable", not "this representatio
   monotone in the cut, so treat any future "significant" cut with suspicion.
 * `python -m models.homology_strata_report` - re-cuts the far/near strata from the saved out-of-fold
   predictions without retraining, and keeps `cv_summary.json` in step.
+* `python -m models.family_calibration`   - the calibrated statement for the PRIMARY output, which
+  had none of its own. Reports per family: a reliability table (observed positive rate per predicted
+  probability bin), the ECE and Brier score, and the operating point **already in use** with its
+  out-of-fold TPR/FPR and family-level bootstrap intervals. It selects no threshold and refits
+  nothing, so it carries no selection optimism - the lesson from `tier_threshold.py`.
+
+  | family | base rate | ECE | threshold | TPR | FPR | precision |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | Gs | 0.31 | 0.193 | 0.55 | 0.60 | 0.23 | **0.54** |
+  | Gi/o | 0.74 | 0.202 | 0.87 | 0.59 | 0.51 | 0.77 |
+  | Gq/11 | 0.63 | 0.357 | 0.92 | 0.32 | 0.34 | 0.62 |
+  | G12/13 | 0.18 | 0.207 | 0.10 | 0.44 | 0.39 | 0.20 |
+
+  Read it honestly: only **Gs** has a flag whose precision clearly beats its base rate. Gq/11 and
+  G12/13 sit at their base rates, so those flags carry no information at the current threshold, and
+  Gi/o's threshold of 0.87 still admits half the negatives (FPR 0.51). Reliability is monotone for
+  Gs and Gi/o but **not** for Gq/11 (0.61 / 0.67 / 0.82 / 0.63 / 0.61) or G12/13, whose top bin
+  (n=15) is at 0.20 against a 0.18 base rate. 184 receptors over 5 bins is thin - quote the
+  intervals. `train.py` now persists `oof_fam` and `P` in `oof_axes.npz` so all of this can be
+  recomputed without retraining; the script re-runs the family CV itself if they are missing.
 * `python -m models.pairwise_separability` - what the model actually separates, pair by pair, since a
   4-way macro-F1 averages an easy separation over hard ones and over one that is impossible. Result
   (`outputs/pairwise_separability.json`):

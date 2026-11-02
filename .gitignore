@@ -41,6 +41,7 @@ outputs/*
 !outputs/external_validation.json
 !outputs/support_sensitivity.json
 !outputs/pairwise_separability.json
+!outputs/family_calibration.json
 !outputs/orphan_gtopdb_validation.json
 !outputs/orphan_gtopdb_validation.csv
 !outputs/evidence_table.csv
