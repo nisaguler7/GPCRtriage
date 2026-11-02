@@ -1,0 +1,110 @@
+entry_name,uniprot_id,name,family,iuphar_category,is_orphan
+gpr20_human,Q99678,GPR20,Class A orphan,no_pharmacology,True
+gpr22_human,Q99680,GPR22,Class A orphan,no_pharmacology,True
+gpr26_human,Q8NDV2,GPR26,Class A orphan,no_pharmacology,True
+gpr33_human,Q49SQ1,GPR33,Class A orphan,no_pharmacology,True
+gpr45_human,Q9Y5Y3,GPR45,Class A orphan,no_pharmacology,True
+gpr50_human,Q13585,GPR50,Class A orphan,no_pharmacology,True
+gpr62_human,Q9BZJ7,GPR62,Class A orphan,no_pharmacology,True
+gpr78_human,Q9NQ88,GPR78,Class A orphan,no_pharmacology,True
+gpr79_human,Q9NRG4,GPR79,Class A orphan,no_pharmacology,True
+gpr82_human,Q9NRG3,GPR82,Class A orphan,no_pharmacology,True
+gpr135_human,Q8IZ08,GPR135,Class A orphan,no_pharmacology,True
+gpr141_human,Q7Z602,GPR141,Class A orphan,no_pharmacology,True
+gpr148_human,Q8TDV0,GPR148,Class A orphan,no_pharmacology,True
+gpr149_human,Q8TDT2,GPR149,Class A orphan,no_pharmacology,True
+gpr150_human,Q8TDS7,GPR150,Class A orphan,no_pharmacology,True
+gpr152_human,Q8TDT4,GPR152,Class A orphan,no_pharmacology,True
+gpr153_human,Q9P1E3,GPR153,Class A orphan,no_pharmacology,True
+gpr161_human,Q8N6U8,GPR161,Class A orphan,no_pharmacology,True
+gpr176_human,O00214,GPR176,Class A orphan,no_pharmacology,True
+mrgprf_human,Q96LB1,MRGPRF,Class A orphan,no_pharmacology,True
+mrgprg_human,Q9UKX0,MRGPRG,Class A orphan,no_pharmacology,True
+mrgprx3_human,Q96LB2,MRGPRX3,Class A orphan,no_pharmacology,True
+gpr21_human,Q99679,GPR21,Class A orphan,surrogate_only,True
+gpr27_human,O14898,GPR27,Class A orphan,surrogate_only,True
+gpr52_human,Q9Y2T5,GPR52,Class A orphan,surrogate_only,True
+gpr85_human,P60893,GPR85,Class A orphan,surrogate_only,True
+gpr88_human,Q9GZN0,GPR88,Class A orphan,surrogate_only,True
+gpr3_human,P46089,GPR3,Class A orphan,emerging_pharmacology,True
+gpr4_human,P46093,GPR4,Class A orphan,emerging_pharmacology,True
+gpr6_human,P46095,GPR6,Class A orphan,emerging_pharmacology,True
+gpr12_human,P47775,GPR12,Class A orphan,emerging_pharmacology,True
+gpr15_human,P49685,GPR15,Class A orphan,emerging_pharmacology,True
+gpr19_human,P49683,GPR19,Class A orphan,emerging_pharmacology,True
+gpr25_human,O00155,GPR25,Class A orphan,emerging_pharmacology,True
+gpr31_human,O00270,GPR31,Class A orphan,emerging_pharmacology,True
+gpr32_human,O75388,GPR32,Class A orphan,emerging_pharmacology,True
+gpr34_human,Q9UN88,GPR34,Class A orphan,emerging_pharmacology,True
+gpr35_human,Q9GZQ4,GPR35,Class A orphan,emerging_pharmacology,True
+gpr37_human,O15146,GPR37,Class A orphan,emerging_pharmacology,True
+gpr37l1_human,O60883,GPR37L1,Class A orphan,emerging_pharmacology,True
+gpr39_human,O43194,GPR39,Class A orphan,emerging_pharmacology,True
+gpr61_human,Q9BZJ8,GPR61,Class A orphan,emerging_pharmacology,True
+gpr63_human,Q9BZJ6,GPR63,Class A orphan,emerging_pharmacology,True
+gpr65_human,Q8IYS5,GPR65,Class A orphan,emerging_pharmacology,True
+gpr68_human,Q8IYS5,GPR68,Class A orphan,emerging_pharmacology,True
+gpr75_human,Q9UJ42,GPR75,Class A orphan,emerging_pharmacology,True
+gpr83_human,Q9UHM6,GPR83,Class A orphan,emerging_pharmacology,True
+gpr87_human,Q9BY21,GPR87,Class A orphan,emerging_pharmacology,True
+gpr101_human,Q9BXB1,GPR101,Class A orphan,emerging_pharmacology,True
+gpr132_human,Q9UNW8,GPR132,Class A orphan,emerging_pharmacology,True
+gpr139_human,Q6DWK9,GPR139,Class A orphan,emerging_pharmacology,True
+gpr142_human,Q7Z5N0,GPR142,Class A orphan,emerging_pharmacology,True
+gpr146_human,Q96CH1,GPR146,Class A orphan,emerging_pharmacology,True
+gpr151_human,Q8TDT7,GPR151,Class A orphan,emerging_pharmacology,True
+gpr160_human,Q9UJ69,GPR160,Class A orphan,emerging_pharmacology,True
+gpr162_human,P28336,GPR162,Class A orphan,emerging_pharmacology,True
+gpr171_human,P59540,GPR171,Class A orphan,emerging_pharmacology,True
+gpr173_human,Q9NS67,GPR173,Class A orphan,emerging_pharmacology,True
+gpr174_human,Q9BXC1,GPR174,Class A orphan,emerging_pharmacology,True
+gpr183_human,P32249,GPR183,Class A orphan,emerging_pharmacology,True
+mas1l_human,P35410,MAS1L,Class A orphan,emerging_pharmacology,True
+mrgprd_human,Q9UKX2,MRGPRD,Class A orphan,emerging_pharmacology,True
+mrgpre_human,Q9UKX1,MRGPRE,Class A orphan,emerging_pharmacology,True
+mrgprx1_human,Q96LB4,MRGPRX1,Class A orphan,emerging_pharmacology,True
+mrgprx2_human,Q96LB3,MRGPRX2,Class A orphan,emerging_pharmacology,True
+mrgprx4_human,Q96LB0,MRGPRX4,Class A orphan,emerging_pharmacology,True
+p2ry8_human,Q86WK7,P2RY8,Class A orphan,emerging_pharmacology,True
+p2ry10_human,O00398,P2RY10,Class A orphan,emerging_pharmacology,True
+gpr42_human,Q14392,GPR42,Class A orphan,gpr42_gpr84,True
+gpr84_human,Q9NQ94,GPR84,Class A orphan,gpr42_gpr84,True
+lgr4_human,Q9BXB1,LGR4,Class A orphan,lgr,True
+lgr5_human,O75473,LGR5,Class A orphan,lgr,True
+lgr6_human,Q9UKL3,LGR6,Class A orphan,lgr,True
+mas1_human,P04209,MAS1,Class A orphan,mas1_bb3_gpr17,True
+bb3_human,P32247,BB3 receptor,Class A orphan,mas1_bb3_gpr17,True
+gpr17_human,Q13304,GPR17,Class A orphan,mas1_bb3_gpr17,True
+adrb1_human,P08588,Beta-1 adrenergic receptor,Adrenoceptor,labeled,False
+adrb2_human,P07550,Beta-2 adrenergic receptor,Adrenoceptor,labeled,False
+adrb3_human,P13945,Beta-3 adrenergic receptor,Adrenoceptor,labeled,False
+adra1a_human,P35348,Alpha-1a adrenergic receptor,Adrenoceptor,labeled,False
+adra2a_human,P08913,Alpha-2a adrenergic receptor,Adrenoceptor,labeled,False
+drd1_human,P21728,Dopamine D1 receptor,Dopamine receptor,labeled,False
+drd2_human,P14416,Dopamine D2 receptor,Dopamine receptor,labeled,False
+drd3_human,P35462,Dopamine D3 receptor,Dopamine receptor,labeled,False
+drd4_human,P21917,Dopamine D4 receptor,Dopamine receptor,labeled,False
+drd5_human,P30519,Dopamine D5 receptor,Dopamine receptor,labeled,False
+5ht1a_human,P08908,5-HT1A receptor,Serotonin receptor,labeled,False
+5ht1b_human,P28222,5-HT1B receptor,Serotonin receptor,labeled,False
+5ht2a_human,P28223,5-HT2A receptor,Serotonin receptor,labeled,False
+5ht2b_human,P41595,5-HT2B receptor,Serotonin receptor,labeled,False
+5ht2c_human,P28335,5-HT2C receptor,Serotonin receptor,labeled,False
+acm1_human,P11229,Muscarinic M1 receptor,Muscarinic receptor,labeled,False
+acm2_human,P08172,Muscarinic M2 receptor,Muscarinic receptor,labeled,False
+acm3_human,P20309,Muscarinic M3 receptor,Muscarinic receptor,labeled,False
+hrh1_human,P35367,Histamine H1 receptor,Histamine receptor,labeled,False
+hrh2_human,P25021,Histamine H2 receptor,Histamine receptor,labeled,False
+oprm_human,P35372,Mu-opioid receptor,Opioid receptor,labeled,False
+oprd_human,P41143,Delta-opioid receptor,Opioid receptor,labeled,False
+oprk_human,P41145,Kappa-opioid receptor,Opioid receptor,labeled,False
+cnr1_human,P21554,Cannabinoid CB1 receptor,Cannabinoid receptor,labeled,False
+cnr2_human,P34972,Cannabinoid CB2 receptor,Cannabinoid receptor,labeled,False
+aa1r_human,P30542,Adenosine A1 receptor,Adenosine receptor,labeled,False
+aa2ar_human,P29274,Adenosine A2a receptor,Adenosine receptor,labeled,False
+aa2br_human,P29275,Adenosine A2b receptor,Adenosine receptor,labeled,False
+aa3r_human,P33765,Adenosine A3 receptor,Adenosine receptor,labeled,False
+ccr1_human,P32246,C-C chemokine receptor 1,Chemokine receptor,labeled,False
+ccr2_human,P41597,C-C chemokine receptor 2,Chemokine receptor,labeled,False
+ccr5_human,P51681,C-C chemokine receptor 5,Chemokine receptor,labeled,False
+cxcr4_human,P61073,CXCR4,Chemokine receptor,labeled,False

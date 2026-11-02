@@ -1,0 +1,2 @@
+entry_name	uniprot_id	gene_symbol	is_orphan	reason
+gpr79_human		GPR79	True	IUPHAR/BPS lists GPR79 as a pseudogene; encodes no receptor protein, so no G protein coupling can be predicted

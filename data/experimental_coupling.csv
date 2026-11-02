@@ -1,0 +1,407 @@
+assay,receptor_name,uniprot_id,is_orphan,doi,ligand_id_type,ligand_id,phys_surr,Gs,Gi/o,Gq/11,G12/13,primary_family,source,via,retrieved
+Bouvier-GEMTA,ACM3,P20309,False,10.7554/eLife.74101,Guide To Pharmacology,294,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,BKRB2,P30411,False,10.7554/eLife.74101,Guide To Pharmacology,650,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADA1A,P35348,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,1,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ACM2,P08172,False,10.7554/eLife.74101,Guide To Pharmacology,294,Phys,1,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ACM1,P11229,False,10.7554/eLife.74101,Guide To Pharmacology,294,Phys,1,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADA2A,P08913,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,1,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ACM4,P08173,False,10.7554/eLife.74101,Guide To Pharmacology,294,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,V1AR,P37288,False,10.7554/eLife.74101,Guide To Pharmacology,2168,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CCKAR,P32238,False,10.7554/eLife.74101,Guide To Pharmacology,864,Phys,1,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT1A,P08908,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PE2R1,P34995,False,10.7554/eLife.74101,Guide To Pharmacology,1883,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT2A,P28223,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,DRD5,P21918,False,10.7554/eLife.74101,Guide To Pharmacology,940,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CLTR1,Q9Y271,False,10.7554/eLife.74101,Guide To Pharmacology,2487,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,V2R,P30518,False,10.7554/eLife.74101,Guide To Pharmacology,2168,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADRB2,P07550,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,1,0,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OPRX,P41146,False,10.7554/eLife.74101,Guide To Pharmacology,1681,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,LT4R1,Q15722,False,10.7554/eLife.74101,Guide To Pharmacology,2487,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CRFR2,Q13324,False,10.7554/eLife.74101,Guide To Pharmacology,921,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,MTR1A,P48039,False,10.7554/eLife.74101,Guide To Pharmacology,224,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,C5AR1,P21730,False,10.7554/eLife.74101,Guide To Pharmacology,573,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADRB1,P08588,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,HRH2,P25021,False,10.7554/eLife.74101,Guide To Pharmacology,1204,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,AA2BR,P29275,False,10.7554/eLife.74101,Guide To Pharmacology,2844,Phys,1,0,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PE2R4,P35408,False,10.7554/eLife.74101,Guide To Pharmacology,1883,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,MC4R,P32245,False,10.7554/eLife.74101,Guide To Pharmacology,1320,Phys,1,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT2C,P28335,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GRM2,Q14416,False,10.7554/eLife.74101,Guide To Pharmacology,1369,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CALCR,P30988,False,10.7554/eLife.74101,Guide To Pharmacology,685,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,DRD1,P21728,False,10.7554/eLife.74101,Guide To Pharmacology,940,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,SSR2,P30874,False,10.7554/eLife.74101,Guide To Pharmacology,2019,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PTH1R,Q03431,False,10.7554/eLife.74101,Guide To Pharmacology,4448,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,VIPR1,P32241,False,10.7554/eLife.74101,Guide To Pharmacology,1152,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GLR,P47871,False,10.7554/eLife.74101,Guide To Pharmacology,1136,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GIPR,P48546,False,10.7554/eLife.74101,Guide To Pharmacology,3542,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,MC3R,P41968,False,10.7554/eLife.74101,Guide To Pharmacology,1333,Phys,1,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PE2R3,P43115,False,10.7554/eLife.74101,Guide To Pharmacology,1883,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,NPFF1,Q9GZQ6,False,10.7554/eLife.74101,Guide To Pharmacology,4016,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CXCR2,P25025,False,10.7554/eLife.74101,Guide To Pharmacology,821,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CLTR2,Q9NS75,False,10.7554/eLife.74101,Guide To Pharmacology,2487,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PAR2,P55085,False,10.7554/eLife.74101,Guide To Pharmacology,3740,Phys,0,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GRM5,P41594,False,10.7554/eLife.74101,Guide To Pharmacology,1369,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,LPAR2,Q9HBW0,False,10.7554/eLife.74101,Guide To Pharmacology,2936,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,FFAR4,Q5NUL3,False,10.7554/eLife.74101,Guide To Pharmacology,1049,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GLP1R,P43220,False,10.7554/eLife.74101,Guide To Pharmacology,3544,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OGR1,Q15743,True,10.7554/eLife.74101,Guide To Pharmacology,2346,Phys,1,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PF2R,P43088,False,10.7554/eLife.74101,Guide To Pharmacology,1881,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CNR1,P21554,False,10.7554/eLife.74101,Guide To Pharmacology,733,Surr,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OX2R,O43614,False,10.7554/eLife.74101,Guide To Pharmacology,1697,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,EDNRA,P25101,False,10.7554/eLife.74101,Guide To Pharmacology,989,Phys,1,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,S1PR1,P21453,False,10.7554/eLife.74101,Guide To Pharmacology,911,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,HRH1,P35367,False,10.7554/eLife.74101,Guide To Pharmacology,1204,Phys,1,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PAR1,P25116,False,10.7554/eLife.74101,Guide To Pharmacology,3742,Phys,0,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,LPAR1,Q92633,False,10.7554/eLife.74101,Guide To Pharmacology,2936,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OPRD,P41143,False,10.7554/eLife.74101,Guide To Pharmacology,1611,Surr,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GNRHR,P30968,False,10.7554/eLife.74101,Guide To Pharmacology,1162,Phys,0,0,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADA2B,P18089,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GLP2R,O95838,False,10.7554/eLife.74101,Guide To Pharmacology,1140,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OPRM,P35372,False,10.7554/eLife.74101,Guide To Pharmacology,1647,Surr,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,AGTR1,P30556,False,10.7554/eLife.74101,Guide To Pharmacology,2504,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,P2RY2,P41231,False,10.7554/eLife.74101,Guide To Pharmacology,1734,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OXYR,P30559,False,10.7554/eLife.74101,Guide To Pharmacology,2174,Phys,0,0,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,OPRK,P41145,False,10.7554/eLife.74101,Guide To Pharmacology,1620,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CRFR1,P34998,False,10.7554/eLife.74101,Guide To Pharmacology,912,Phys,1,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CCR6,P51684,False,10.7554/eLife.74101,Guide To Pharmacology,771,Phys,0,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,ADA2C,P18825,False,10.7554/eLife.74101,Guide To Pharmacology,484,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT1B,P28222,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GHSR,Q92847,False,10.7554/eLife.74101,Guide To Pharmacology,1099,Phys,0,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CALCR+RAMP3,,False,10.7554/eLife.74101,Guide To Pharmacology,687,Phys,1,0,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT2B,P41595,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GPR4,P46093,True,10.7554/eLife.74101,Guide To Pharmacology,2346,Phys,1,1,1,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,AA2AR,P29274,False,10.7554/eLife.74101,Guide To Pharmacology,2844,Phys,1,0,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PE2R2,P43116,False,10.7554/eLife.74101,Guide To Pharmacology,1883,Phys,1,1,1,1,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,AA1R,P30542,False,10.7554/eLife.74101,Guide To Pharmacology,2844,Phys,0,1,1,1,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,BKRB1,P46663,False,10.7554/eLife.74101,Guide To Pharmacology,650,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CCR5,P51681,False,10.7554/eLife.74101,Guide To Pharmacology,756,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,AA3R,P0DMS8,False,10.7554/eLife.74101,Guide To Pharmacology,2844,Phys,0,1,1,0,Gq/11,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,APJ,P35414,False,10.7554/eLife.74101,Guide To Pharmacology,599,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GP183,P32249,True,10.7554/eLife.74101,Guide To Pharmacology,4350,Phys,0,1,1,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GPR39,O43194,True,10.7554/eLife.74101,Guide To Pharmacology,566,Phys,0,1,1,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,DRD2,P14416,False,10.7554/eLife.74101,Guide To Pharmacology,940,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,MTR1B,P49286,False,10.7554/eLife.74101,Guide To Pharmacology,224,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CNR2,P34972,False,10.7554/eLife.74101,Guide To Pharmacology,733,Surr,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CXCR5,P32302,False,10.7554/eLife.74101,Guide To Pharmacology,3645,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,FFAR2,O15552,False,10.7554/eLife.74101,Guide To Pharmacology,1062,Phys,0,1,1,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,HCAR2,Q8TDS4,False,10.7554/eLife.74101,Guide To Pharmacology,1588,Phys,0,1,0,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,NPY1R,P25929,False,10.7554/eLife.74101,Guide To Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,LT4R2,Q9NPC1,False,10.7554/eLife.74101,Guide To Pharmacology,2487,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,NPFF2,Q9Y5X5,False,10.7554/eLife.74101,Guide To Pharmacology,1479,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,FFAR3,O14843,False,10.7554/eLife.74101,Guide To Pharmacology,1062,Phys,0,1,0,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GRM8,O00222,False,10.7554/eLife.74101,Guide To Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,HCAR3,P49019,False,10.7554/eLife.74101,Guide To Pharmacology,2933,Phys,0,1,0,1,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GRM6,O15303,False,10.7554/eLife.74101,Guide To Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,NPY5R,Q15761,False,10.7554/eLife.74101,Guide To Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GPR84,Q9NQS5,True,10.7554/eLife.74101,Guide To Pharmacology,5533,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,CXCR4,P61073,False,10.7554/eLife.74101,Guide To Pharmacology,4358,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,5HT1D,P28221,False,10.7554/eLife.74101,Guide To Pharmacology,5,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,PSYR,Q8IYL9,True,10.7554/eLife.74101,Guide To Pharmacology,2346,Phys,1,1,0,1,G12/13,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GRM4,Q14833,False,10.7554/eLife.74101,Guide To Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Bouvier-GEMTA,GPBAR,Q8TDU6,False,10.7554/eLife.74101,Guide To Pharmacology,611,Phys,1,0,0,0,Gs,GproteinDb/Bouvier-GEMTA,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PD2R,Q13258,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1881,Physiological,1,1,1,1,Gi/o,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PE2R1,P34995,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1883,Physiological,0,1,1,1,G12/13,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PE2R2,P43116,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1883,Physiological,1,1,0,1,Gi/o,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PE2R3,P43115,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1883,Physiological,0,1,0,1,Gi/o,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PE2R4,P35408,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1883,Physiological,1,1,0,1,G12/13,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PF2R,P43088,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,5456,Surrogate,0,0,1,1,G12/13,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,PI2R,P43119,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1895,Surrogate,1,1,1,1,G12/13,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-NanoBiT-G,TA2R,P21731,False,10.1016/j.cell.2019.04.044,Guide To Pharmacology,1888,Surrogate,0,0,1,1,G12/13,GproteinDb/Inoue-NanoBiT-G,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,LPAR1,Q92633,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2906,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PTH1R,Q03431,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,4448,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,ADA1B,P35368,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,505,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PAR1,P25116,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,3742,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,S1PR2,O95136,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,911,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,5HT2A,P28223,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,5,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,HRH1,P35367,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1204,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PAR3,O00254,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,4453,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,SSR5,P35346,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2019,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,LT4R1,Q15722,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2487,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GP119,Q8TDV5,False,10.1016/j.cell.2019.04.044,CAS registry number,1032823-75-8,Surr,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,5HT2C,P28335,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,5,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PAR4,Q96RI0,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,4453,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PE2R3,P43115,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1883,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,MC3R,P41968,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1320,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,ACM1,P11229,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,294,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,BKRB1,P46663,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,649,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,LPAR2,Q9HBW0,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2906,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,5HT2B,P41595,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,5,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PRLHR,P49683,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1871,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,5HT7R,P34969,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,5,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,OX2R,O43614,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1697,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,ADA1A,P35348,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,505,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,OXYR,P30559,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2174,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PI2R,P43119,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1895,Surr,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PTH2R,P49190,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1815,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PACR,P41586,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2257,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,ACM3,P20309,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,294,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,ACM5,P08912,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,294,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GALR2,O43603,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,3592,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NK3R,P29371,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2089,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,CLTR2,Q9NS75,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,3353,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,MCHR1,Q99705,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1298,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,MCHR2,Q969V1,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1298,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,V2R,P30518,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2168,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PE2R1,P34995,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1883,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PF2R,P43088,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1884,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NMUR1,Q9HB89,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1470,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,PTAFR,P25105,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1831,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,TA2R,P21731,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1888,Surr,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NMUR2,Q9GZQ4,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1470,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,OX1R,O43613,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1697,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,KISSR,Q969F8,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1283,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,CLTR1,Q9Y271,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,3353,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GNRHR,P30968,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1175,Surr,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GHSR,Q92847,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,5867,Surr,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,UR2R,Q9UKP6,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2153,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NTR1,P30989,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1579,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,EDNRB,P24530,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,989,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NK1R,P25103,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2098,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,V1BR,P47901,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2168,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NK2R,P21452,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2090,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,TRFR,P34981,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2139,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,MTLR,O43193,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,1458,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,BKRB2,P30411,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,650,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GRPR,P30550,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,616,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,AGTR1,P30556,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2504,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,EDNRA,P25101,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,989,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,GASR,P32239,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,864,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,V1AR,P37288,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,2168,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,NMBR,P28336,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,613,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Inoue-TGFa,CCKAR,P32238,False,10.1016/j.cell.2019.04.044,Guide to Pharmacology,864,Phys,0,0,1,0,,GproteinDb/Inoue-TGFa,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,5HT2A,P28223,False,Unpublished,Guide to Pharmacology,5,Physiological,0,0,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AA1R,P30542,False,10.1073/pnas.1905993116,Guide to Pharmacology,2844,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,ACM3,P20309,False,10.1073/pnas.1905993116,Guide to Pharmacology,294,Physiological,1,1,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,ACM4,P08173,False,10.1073/pnas.1905993116,Guide to Pharmacology,294,Physiological,1,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,ADA2A,P08913,False,10.1073/pnas.1905993116,Guide to Pharmacology,484,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,ADRB2,P07550,False,10.1073/pnas.1905993116,Guide to Pharmacology,484,Physiological,1,1,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGTR1,P30556,False,10.1073/pnas.1905993116,Guide to Pharmacology,2504,Physiological,0,1,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,C5AR1,P21730,False,Unpublished,Guide to Pharmacology,573,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,CNR1,P21554,False,Unpublished,Guide to Pharmacology,730,Surrogate,1,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,DRD1,P21728,False,10.1073/pnas.1905993116,Guide to Pharmacology,940,Physiological,1,1,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,DRD2,P14416,False,10.1073/pnas.1905993116,Guide to Pharmacology,940,Physiological,1,1,1,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,DRD5,P21918,False,Unpublished,Guide to Pharmacology,940,Physiological,1,1,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,EDNRA,P25101,False,10.1073/pnas.1905993116,Guide to Pharmacology,989,Physiological,0,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,EDNRB,P24530,False,10.1073/pnas.1905993116,Guide to Pharmacology,989,Physiological,0,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,FPR1,P21462,False,10.1073/pnas.2003787117,Guide to Pharmacology,1048,Surrogate,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,FPR2,P25090,False,10.1073/pnas.2003787117,Guide to Pharmacology,1048,Surrogate,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,GPR35,Q9HC97,True,10.1073/pnas.1905993116,Guide to Pharmacology,2919,Surrogate,0,0,0,1,G12/13,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,HCAR1,Q9BXC0,False,Unpublished,Guide to Pharmacology,2932,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,HCAR2,Q8TDS4,False,Unpublished,Guide to Pharmacology,1593,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,HCAR3,P49019,False,Unpublished,Guide to Pharmacology,1588,Physiological,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,HRH1,P35367,False,10.1073/pnas.1905993116,Guide to Pharmacology,1204,Physiological,1,1,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,HRH2,P25021,False,10.1073/pnas.1905993116,Guide to Pharmacology,4025,Surrogate,1,1,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,OPRM,P35372,False,10.1073/pnas.1905993116,Guide to Pharmacology,1647,Surrogate,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,OXYR,P30559,False,Unpublished,Guide to Pharmacology,2174,Physiological,0,1,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,P2Y10,O00398,True,10.1073/pnas.1905993116,PubChem CID,139034458,Physiological,0,1,0,1,G12/13,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,TA2R,P21731,False,10.1073/pnas.2003787117,Guide to Pharmacology,1888,Surrogate,0,0,1,1,Gq/11,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,V2R,P30518,False,10.1073/pnas.1905993116,Guide to Pharmacology,2168,Physiological,1,1,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRG1,Q9Y653,False,Unpublished,_FASTA seq (peptide),MTYFAVLM,Surrogate,0,0,0,1,G12/13,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRG2,Q8IZP9,False,Unpublished,_FASTA seq (peptide),MTSFGVLL,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRG3,Q86Y34,False,Unpublished,_FASTA seq (peptide),MTFFALL,Surrogate,0,0,0,1,G12/13,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRF1,Q5T601,False,Unpublished,_FASTA seq (peptide),MTSFSILM,Surrogate,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRF2,Q8IZF7,False,Unpublished,_FASTA seq (peptide),MTSFSILM,Surrogate,0,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRF3,Q8IZF5,False,Unpublished,_FASTA seq (peptide),MTAFSVLM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRG5,Q8IZF4,False,Unpublished,_FASTA seq (peptide),MTYFAVLM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRF4,Q8IZF3,False,Unpublished,_FASTA seq (peptide),MMSFSILM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRF5,Q8IZF2,False,Unpublished,_FASTA seq (peptide),MTSFSILM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRA2,Q96PE1,False,Unpublished,_FASTA seq (peptide),MGNVAVLM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRA3,Q8IWK6,False,Unpublished,_FASTA seq (peptide),MSNYAVLM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRG6,Q86SQ4,False,Unpublished,_FASTA seq (peptide),MTHFGVLM,Surrogate,1,0,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRD1,Q6QNK2,False,Unpublished,_FASTA seq (peptide),MTNFAILM,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Efficacy,AGRD2,Q7Z7M1,False,Unpublished,_FASTA seq (peptide),MTSFAILL,Surrogate,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Efficacy,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR4,P46093,True,10.1371/journal.pone.0247743,,,,1,1,1,1,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR18,Q14330,False,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR19,Q15760,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR20,Q99678,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR21,Q99679,True,10.1371/journal.pone.0247743,,,,1,0,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR22,Q99680,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR25,O00155,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR26,Q8NDV2,True,10.1371/journal.pone.0247743,,,,1,1,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR27,Q9NS67,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR31,O00270,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR32,O75388,True,10.1371/journal.pone.0247743,,,,0,1,1,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR34,Q9UPC5,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,G37L1,O60883,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR45,Q9Y5Y3,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR52,Q9Y2T5,True,10.1371/journal.pone.0247743,,,,1,0,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR61,Q9BZJ8,True,10.1371/journal.pone.0247743,,,,0,0,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR62,Q9BZJ7,True,10.1371/journal.pone.0247743,,,,1,1,1,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR63,Q9BZJ6,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,PSYR,Q8IYL9,True,10.1371/journal.pone.0247743,,,,1,1,0,1,G12/13,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,OGR1,Q15743,True,10.1371/journal.pone.0247743,,,,0,1,1,1,G12/13,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR75,O95800,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR78,Q96P69,True,10.1371/journal.pone.0247743,,,,1,0,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR82,Q96P67,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR85,P60893,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR87,Q9BY21,True,10.1371/journal.pone.0247743,,,,0,1,1,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR88,Q9GZN0,True,10.1371/journal.pone.0247743,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP132,Q9UNW8,True,10.1371/journal.pone.0247743,,,,0,1,0,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP135,Q8IZ08,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP139,Q6DWJ6,True,10.1371/journal.pone.0247743,,,,0,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP142,Q7Z601,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP146,Q96CH1,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP148,Q8TDV2,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP149,Q86SP6,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP150,Q8NGU9,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP151,Q8TDV0,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP152,Q8TDT2,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP153,Q6NV75,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP157,Q5UAW9,False,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP160,Q9UJ42,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP162,Q16538,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP171,O14626,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP173,Q9NS66,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP174,Q9BXC1,True,10.1371/journal.pone.0247743,,,,1,1,0,1,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GP182,O15218,False,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,MRGRD,Q8TDS7,True,10.1371/journal.pone.0247743,,,,0,1,1,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,MRGRE,Q86SM8,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,MRGRF,Q96AM1,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,MRGRG,Q86SM5,True,10.1371/journal.pone.0247743,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,ADRB2,P07550,False,10.1073/pnas.1905993116,,,,1,0,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,ADA2A,P08913,False,10.1073/pnas.1905993116,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,DRD1,P21728,False,10.1073/pnas.1905993116,,,,1,0,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,DRD2,P14416,False,10.1073/pnas.1905993116,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,AA1R,P30542,False,10.1073/pnas.1905993116,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,ACM3,P20309,False,10.1073/pnas.1905993116,,,,0,0,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,ACM4,P08173,False,10.1073/pnas.1905993116,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,OPRM,P35372,False,10.1073/pnas.1905993116,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,AGTR1,P30556,False,10.1073/pnas.1905993116,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,HRH1,P35367,False,10.1073/pnas.1905993116,,,,0,0,1,0,Gq/11,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,HRH2,P25021,False,10.1073/pnas.1905993116,,,,1,0,0,0,Gs,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,V2R,P30518,False,10.1073/pnas.1905993116,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,EDNRA,P25101,False,10.1073/pnas.1905993116,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,EDNRB,P24530,False,10.1073/pnas.1905993116,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,P2Y10,O00398,True,10.1073/pnas.1905993116,,,,0,1,0,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,GPR35,Q9HC97,True,10.1073/pnas.1905993116,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,DRD5,P21918,False,Unpublished,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,CNR1,P21554,False,Unpublished,,,,1,1,0,1,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,5HT2A,P28223,False,Unpublished,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,FPR1,P21462,False,10.1073/pnas.2003787117,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,FPR2,P25090,False,10.1073/pnas.2003787117,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,TA2R,P21731,False,10.1073/pnas.2003787117,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,OXYR,P30559,False,Unpublished,,,,0,0,0,0,,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,HCAR1,Q9BXC0,False,Unpublished,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,HCAR2,Q8TDS4,False,Unpublished,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,HCAR3,P49019,False,Unpublished,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Lambert-RGB-GDP_Econst,C5AR1,P21730,False,Unpublished,,,,0,1,0,0,Gi/o,GproteinDb/Lambert-RGB-GDP_Econst,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ACM1,P11229,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,294,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ACM2,P08172,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,294,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ACM3,P20309,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,294,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ACM4,P08173,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,294,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ACM5,P08912,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,294,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,AA1R,P30542,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2844,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,AA2AR,P29274,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2844,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,AA2BR,P29275,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2844,Phys,1,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,AA3R,P0DMS8,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2844,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,BKRB2,P30411,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,649,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,DRD1,P21728,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,940,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,DRD2,P14416,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,940,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,DRD3,P35462,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,940,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,DRD4,P21917,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,940,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,DRD5,P21918,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,940,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OPRK,P41145,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1620,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GALR1,P47211,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3592,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GALR2,O43603,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3592,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GALR3,O60755,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3592,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GIPR,P48546,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,3542,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,HRH1,P35367,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1204,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,HRH2,P25021,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1204,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,HRH3,Q9Y5N1,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1204,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MTR1A,P48039,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,224,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MTR1B,P49286,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,224,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NK2R,P21452,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2089,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NK3R,P29371,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2090,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NPFF1,Q9GZQ6,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1479,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OPRX,P41146,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1681,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OXYR,P30559,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2174,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PD2R,Q13258,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1881,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PD2R2,Q9Y5Y4,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1881,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PE2R1,P34995,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1883,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PE2R2,P43116,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1883,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PE2R3,P43115,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1883,Phys,0,1,1,1,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PE2R4,P35408,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1883,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT1A,P08908,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT1B,P28222,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT1D,P28221,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT1E,P28566,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT1F,P30939,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT2A,P28223,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT2B,P41595,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT2C,P28335,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT4R,Q13639,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT5A,P47898,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT6R,P50406,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,1,0,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,5HT7R,P34969,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,5,Phys,1,1,0,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SSR1,P30872,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2019,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SSR2,P30874,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2019,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SSR3,P32745,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2019,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SSR4,P31391,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2019,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SSR5,P35346,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2019,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NK1R,P25103,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2098,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,V1AR,P37288,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2168,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,V1BR,P47901,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2168,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,V2R,P30518,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2168,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PACR,P41586,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1152,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,VIPR1,P32241,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1152,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,VIPR2,P41587,False,10.1016/j.celrep.2023.113173,Guide To Pharmacology,1152,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MC3R,P41968,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1320,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MC4R,P32245,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1320,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MC5R,P33032,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1320,Phys,1,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,MSHR,Q01726,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1320,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GPBAR,Q8TDU6,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,610,Phys,1,0,0,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRPR,P30550,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,612,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CALCR,P30988,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,685,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,EDNRA,P25101,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,990,Phys,0,1,1,1,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,EDNRB,P24530,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,990,Phys,0,1,1,1,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GLR,P47871,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1136,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM1,Q13255,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM2,Q14416,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM3,Q14832,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM4,Q14833,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM5,P41594,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM6,O15303,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM7,Q14831,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GRM8,O00222,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1369,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NPY1R,P25929,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NPY2R,P49146,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NPY4R,P50391,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NPY5R,Q15761,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1504,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,NTR1,P30989,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1579,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GHRHR,Q02643,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2270,Phys,1,0,0,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CNR1,P21554,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,2364,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,APJ,P35414,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3556,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SCTR,P47872,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3643,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,BRS3,P32247,True,10.1016/j.celrep.2023.113173,Guide to Pharmacology,631,Phys,0,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA1A,P35348,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,1,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA1B,P35368,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,0,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA1D,P25100,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,0,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA2A,P08913,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA2B,P18089,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADA2C,P18825,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADRB1,P08588,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADRB2,P07550,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,ADRB3,P13945,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,509,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CCKAR,P32238,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,864,Phys,1,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GASR,P32239,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,864,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CRFR1,P34998,False,10.1016/j.celrep.2023.113173,PubChem CID,70678714,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CRFR2,Q13324,False,10.1016/j.celrep.2023.113173,PubChem CID,70678714,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OPRM,P35372,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1623,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OPRD,P41143,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1613,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GPR52,Q9Y2T5,True,10.1016/j.celrep.2023.113173,PubChem CID,56649300,Surr,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GLP1R,P43220,False,10.1016/j.celrep.2023.113173,PubChem CID,16133831,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,GLP2R,O95838,False,10.1016/j.celrep.2023.113173,PubChem CID,90488756,Phys,1,1,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,KISSR,Q969F8,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1283,Phys,0,0,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OX1R,O43613,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1697,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OX2R,O43614,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,1699,Phys,0,1,1,1,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PTH1R,Q03431,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,4448,Phys,1,1,1,1,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,PTH2R,P49190,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,4448,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,TA2R,P21731,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,4483,Phys,0,0,1,1,G12/13,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CXCR4,P61073,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,4358,Phys,0,1,1,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,SUCR1,Q9BXA5,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3637,Phys,0,1,0,0,Gi/o,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,CALRL,Q16602,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,681,Phys,1,0,1,0,Gs,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Martemyanov-FreeGβγ-Nluc,OXGR1,Q96P68,False,10.1016/j.celrep.2023.113173,Guide to Pharmacology,3636,Phys,0,1,1,0,Gq/11,GproteinDb/Martemyanov-FreeGβγ-Nluc,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Roth-TRUPATH,ADRB2,P07550,False,10.1038/s41589-020-0535-8,Guide To Pharmacology,479,Phys,1,1,1,0,Gq/11,GproteinDb/Roth-TRUPATH,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Roth-TRUPATH,NTR1,P30989,False,10.1038/s41589-020-0535-8,PubChem CID,5311318,Surr,0,1,1,1,Gq/11,GproteinDb/Roth-TRUPATH,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Roth-TRUPATH,LPAR6,P43657,False,10.1038/s41589-020-0535-8,Guide To Pharmacology,2906,Phys,1,1,0,1,G12/13,GproteinDb/Roth-TRUPATH,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15
+Roth-TRUPATH,5HT7R,P34969,False,10.1038/s41589-020-0535-8,Guide To Pharmacology,5,Phys,1,0,0,0,Gs,GproteinDb/Roth-TRUPATH,GPCRdb GproteinDb file GPCR-G_protein_couplings.xlsx,2026-10-15

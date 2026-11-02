@@ -1,0 +1,18 @@
+torch>=2.2
+fair-esm
+numpy
+pandas
+openpyxl
+xlrd
+scikit-learn>=1.3
+xgboost>=2.0
+shap
+h5py
+scipy
+requests
+tqdm
+python-dotenv
+groq
+matplotlib
+# mapie is NOT required any more (conformal prediction is implemented in models/conformal.py)
+PySide6>=6.6

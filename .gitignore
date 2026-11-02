@@ -1,0 +1,49 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.env
+# local code index, rebuilt on demand
+.codegraph/
+# installed skill bundles, not part of this project
+.claude/
+
+# Secrets are read from environment variables and are never committed.
+
+# Model weights and intermediate tensors: large, and reproducible from the pipeline.
+models/checkpoints/
+*.pt
+*.h5
+*.npz
+data/processed/
+# 22 MB of HPA expression values, rebuilt by `python -m data.fetch_expression`
+data/expression_hpa.csv
+# data/raw/ is the untouched-API-response audit trail (41 MB): not committed. Written with a `*` so
+# that single files below can still be re-included - a bare `data/raw/` would exclude the directory
+# itself and no negation inside it could take effect.
+data/raw/*
+# ...except the record of receptors dropped from the pipeline, which the methods section cites.
+!data/raw/excluded_pseudogenes.tsv
+
+# The published artefacts ARE committed, so that `python agentgpcr.py` works on a fresh clone
+# without a GPU, a model download or an internet connection. Anything else written to outputs/ is not.
+outputs/*
+!outputs/orphan_predictions.csv
+!outputs/orphan_predictions.json
+!outputs/orphan_family_shortlist.csv
+!outputs/representation.json
+!outputs/region_ablation.json
+!outputs/nested_selection.json
+!outputs/family_specific.json
+!outputs/cv_summary.json
+!outputs/fusion_weights.json
+!outputs/tier_calibration.json
+!outputs/external_validation.json
+!outputs/support_sensitivity.json
+# utils/fusion.py reads this at inference: without it the tier-1 homology condition is skipped, so a
+# fresh clone must have it.
+!outputs/tier_threshold.json
+!outputs/figures/
+# The representations the evidence report's homology agent searches: a few megabytes, written from
+# the feature store by `python -m data.report_bundle`. Listed last so it survives the *.npz rule.
+!outputs/report_bundle.npz

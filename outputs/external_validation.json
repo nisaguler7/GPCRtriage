@@ -1,0 +1,284 @@
+{
+  "overall": {
+    "n": 28,
+    "lenient_hit": 0.9285714285714286,
+    "chance_lenient": 0.5089285714285714,
+    "always_Gi/o_hit": 0.8214285714285714,
+    "conformal_overlap": 0.9285714285714286,
+    "mean_conformal_size": 1.3571428571428572,
+    "lenient_hit_ci95": [
+      0.774,
+      0.98
+    ],
+    "strict_hit": 0.75,
+    "n_strict": 28,
+    "strict_hit_ci95": [
+      0.566,
+      0.873
+    ],
+    "always_Gi/o_strict": 0.5357142857142857
+  },
+  "informative_<=2_detected": {
+    "n": 17,
+    "lenient_hit": 0.8823529411764706,
+    "chance_lenient": 0.3235294117647059,
+    "always_Gi/o_hit": 0.7058823529411765,
+    "conformal_overlap": 0.8823529411764706,
+    "mean_conformal_size": 1.2352941176470589,
+    "lenient_hit_ci95": [
+      0.657,
+      0.967
+    ],
+    "strict_hit": 0.8823529411764706,
+    "n_strict": 17,
+    "strict_hit_ci95": [
+      0.657,
+      0.967
+    ],
+    "always_Gi/o_strict": 0.7058823529411765
+  },
+  "by_tier": {
+    "2": {
+      "n": 23,
+      "lenient_hit": 0.9130434782608695,
+      "chance_lenient": 0.44565217391304346,
+      "always_Gi/o_hit": 0.782608695652174,
+      "conformal_overlap": 0.9130434782608695,
+      "mean_conformal_size": 1.3478260869565217,
+      "lenient_hit_ci95": [
+        0.732,
+        0.976
+      ],
+      "strict_hit": 0.782608695652174,
+      "n_strict": 23,
+      "strict_hit_ci95": [
+        0.581,
+        0.903
+      ],
+      "always_Gi/o_strict": 0.6086956521739131
+    },
+    "3": {
+      "n": 5,
+      "lenient_hit": 1.0,
+      "chance_lenient": 0.8,
+      "always_Gi/o_hit": 1.0,
+      "conformal_overlap": 1.0,
+      "mean_conformal_size": 1.4,
+      "lenient_hit_ci95": [
+        0.566,
+        1.0
+      ],
+      "strict_hit": 0.6,
+      "n_strict": 5,
+      "strict_hit_ci95": [
+        0.231,
+        0.882
+      ],
+      "always_Gi/o_strict": 0.2
+    }
+  },
+  "by_assay": {
+    "Bouvier-GEMTA": {
+      "n": 6,
+      "lenient_hit": 1.0,
+      "chance_lenient": 0.75,
+      "always_Gi/o_hit": 1.0,
+      "conformal_overlap": 1.0,
+      "mean_conformal_size": 1.1666666666666667,
+      "lenient_hit_ci95": [
+        0.61,
+        1.0
+      ],
+      "strict_hit": 0.3333333333333333,
+      "n_strict": 6,
+      "strict_hit_ci95": [
+        0.097,
+        0.7
+      ],
+      "always_Gi/o_strict": 0.3333333333333333
+    },
+    "Lambert-RGB-GDP_Econst": {
+      "n": 24,
+      "lenient_hit": 0.9166666666666666,
+      "chance_lenient": 0.5104166666666666,
+      "always_Gi/o_hit": 0.8333333333333334,
+      "conformal_overlap": 0.9166666666666666,
+      "mean_conformal_size": 1.375,
+      "lenient_hit_ci95": [
+        0.742,
+        0.977
+      ],
+      "strict_hit": 0.7916666666666666,
+      "n_strict": 24,
+      "strict_hit_ci95": [
+        0.595,
+        0.908
+      ],
+      "always_Gi/o_strict": 0.5416666666666666
+    },
+    "Lambert-RGB-GDP_Efficacy": {
+      "n": 2,
+      "lenient_hit": 0.5,
+      "chance_lenient": 0.375,
+      "always_Gi/o_hit": 0.5,
+      "conformal_overlap": 0.5,
+      "mean_conformal_size": 1.5,
+      "lenient_hit_ci95": [
+        0.095,
+        0.905
+      ],
+      "strict_hit": 0.5,
+      "n_strict": 2,
+      "strict_hit_ci95": [
+        0.095,
+        0.905
+      ],
+      "always_Gi/o_strict": 0.5
+    },
+    "Martemyanov-FreeG\u03b2\u03b3-Nluc": {
+      "n": 2,
+      "lenient_hit": 1.0,
+      "chance_lenient": 0.5,
+      "always_Gi/o_hit": 0.5,
+      "conformal_overlap": 1.0,
+      "mean_conformal_size": 2.0,
+      "lenient_hit_ci95": [
+        0.342,
+        1.0
+      ],
+      "strict_hit": 1.0,
+      "n_strict": 2,
+      "strict_hit_ci95": [
+        0.342,
+        1.0
+      ],
+      "always_Gi/o_strict": 0.0
+    }
+  },
+  "families": {
+    "Gs": {
+      "n": 28,
+      "detected": 9,
+      "flagged": 9,
+      "flagged_and_detected": 7,
+      "precision_of_flag": 0.7777777777777778,
+      "recall_of_flag": 0.7777777777777778,
+      "base_rate": 0.32142857142857145,
+      "top_k": {
+        "3": {
+          "hits": 2,
+          "k": 3,
+          "expected_by_chance": 0.96
+        },
+        "5": {
+          "hits": 4,
+          "k": 5,
+          "expected_by_chance": 1.61
+        },
+        "10": {
+          "hits": 7,
+          "k": 10,
+          "expected_by_chance": 3.21
+        }
+      },
+      "auroc": 0.9093567251461988,
+      "auroc_ci95": [
+        0.788,
+        1.0
+      ]
+    },
+    "Gi/o": {
+      "n": 28,
+      "detected": 23,
+      "flagged": 13,
+      "flagged_and_detected": 13,
+      "precision_of_flag": 1.0,
+      "recall_of_flag": 0.5652173913043478,
+      "base_rate": 0.8214285714285714,
+      "top_k": {
+        "3": {
+          "hits": 3,
+          "k": 3,
+          "expected_by_chance": 2.46
+        },
+        "5": {
+          "hits": 5,
+          "k": 5,
+          "expected_by_chance": 4.11
+        },
+        "10": {
+          "hits": 10,
+          "k": 10,
+          "expected_by_chance": 8.21
+        }
+      },
+      "auroc": 1.0,
+      "auroc_ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "Gq/11": {
+      "n": 28,
+      "detected": 14,
+      "flagged": 13,
+      "flagged_and_detected": 8,
+      "precision_of_flag": 0.6153846153846154,
+      "recall_of_flag": 0.5714285714285714,
+      "base_rate": 0.5,
+      "top_k": {
+        "3": {
+          "hits": 1,
+          "k": 3,
+          "expected_by_chance": 1.5
+        },
+        "5": {
+          "hits": 2,
+          "k": 5,
+          "expected_by_chance": 2.5
+        },
+        "10": {
+          "hits": 7,
+          "k": 10,
+          "expected_by_chance": 5.0
+        }
+      },
+      "auroc": 0.6122448979591837,
+      "auroc_ci95": [
+        0.379,
+        0.819
+      ]
+    },
+    "G12/13": {
+      "n": 28,
+      "detected": 11,
+      "flagged": 13,
+      "flagged_and_detected": 9,
+      "precision_of_flag": 0.6923076923076923,
+      "recall_of_flag": 0.8181818181818182,
+      "base_rate": 0.39285714285714285,
+      "top_k": {
+        "3": {
+          "hits": 2,
+          "k": 3,
+          "expected_by_chance": 1.18
+        },
+        "5": {
+          "hits": 4,
+          "k": 5,
+          "expected_by_chance": 1.96
+        },
+        "10": {
+          "hits": 7,
+          "k": 10,
+          "expected_by_chance": 3.93
+        }
+      },
+      "auroc": 0.7967914438502675,
+      "auroc_ci95": [
+        0.611,
+        0.953
+      ]
+    }
+  }
+}

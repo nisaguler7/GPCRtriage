@@ -1,0 +1,9 @@
+g_protein_contact_positions.csv
+Receptor positions that contact the G protein in experimental GPCR-G protein structures, from
+Matic M, Miglionico P, Tatsumi M, Inoue A, Raimondi F. GPCRome-wide analysis of G-protein-coupling diversity
+using a computational biology approach. Nat Commun 14:4361 (2023), https://doi.org/10.1038/s41467-023-40045-y
+Source: Source Data file, sheet "Figure 3 data" (contact fingerprint of 108 receptors; consensus numbering).
+n_receptors = number of the 108 receptors in which the position contacts a G protein (any G protein).
+Rule fixed in advance: selected = contacted in >= 10 % of the 108 receptors (independent of the G protein
+and of our labels). The unnumbered entries 'ICL3' mean the whole intracellular loop 3; the unnumbered
+'ICL2' entry is ignored (numbered ICL2.xx positions are used). Spreadsheet values such as 3.5 are 3.50.

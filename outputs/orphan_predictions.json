@@ -1,0 +1,3752 @@
+[
+  {
+    "orphan_idx": 0,
+    "global_idx": 184,
+    "entry_name": "gpr20_human",
+    "uniprot_id": "Q99678",
+    "gene": "GPR20",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0964,
+      "Gi/o": 0.4734,
+      "Gq/11": 0.2964,
+      "G12/13": 0.1338
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.4734,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gq/11",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.16126559674739838
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.6220315098762512,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.5466971397399902,
+      "neighbor_sim_percentile": 0.739,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 1,
+    "global_idx": 185,
+    "entry_name": "gpr22_human",
+    "uniprot_id": "Q99680",
+    "gene": "GPR22",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0081,
+      "Gi/o": 0.9527,
+      "Gq/11": 0.0341,
+      "G12/13": 0.0051
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9527,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.01344553753733635
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.776271641254425,
+      "nearest_neighbor": "acm4_human",
+      "neighbor_sim": 0.4029131531715393,
+      "neighbor_sim_percentile": 0.196,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 2,
+    "global_idx": 186,
+    "entry_name": "gpr26_human",
+    "uniprot_id": "Q8NDV2",
+    "gene": "GPR26",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.5064,
+      "Gi/o": 0.3748,
+      "Gq/11": 0.1128,
+      "G12/13": 0.0061
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.5064,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.26604217290878296
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.36850419640541077,
+      "nearest_neighbor": "hrh3_human",
+      "neighbor_sim": 0.44390934705734253,
+      "neighbor_sim_percentile": 0.359,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 3,
+    "global_idx": 187,
+    "entry_name": "gpr33_human",
+    "uniprot_id": "Q49SQ1",
+    "gene": "GPR33",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0019,
+      "Gi/o": 0.9904,
+      "Gq/11": 0.0058,
+      "G12/13": 0.0019
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9904,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.006562909111380577
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.9597070217132568,
+      "nearest_neighbor": "fpr3_human",
+      "neighbor_sim": 0.7870162725448608,
+      "neighbor_sim_percentile": 1.0,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 4,
+    "global_idx": 188,
+    "entry_name": "gpr45_human",
+    "uniprot_id": "Q9Y5Y3",
+    "gene": "GPR45",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.611,
+      "Gi/o": 0.0737,
+      "Gq/11": 0.3085,
+      "G12/13": 0.0068
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.611,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.14312759041786194
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.45628589391708374,
+      "nearest_neighbor": "cnr1_human",
+      "neighbor_sim": 0.3372073173522949,
+      "neighbor_sim_percentile": 0.043,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 5,
+    "global_idx": 189,
+    "entry_name": "gpr50_human",
+    "uniprot_id": "Q13585",
+    "gene": "GPR50",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0088,
+      "Gi/o": 0.9568,
+      "Gq/11": 0.0289,
+      "G12/13": 0.0055
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9568,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.02214592881500721
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8351722359657288,
+      "nearest_neighbor": "mtr1a_human",
+      "neighbor_sim": 0.7317463159561157,
+      "neighbor_sim_percentile": 0.973,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 6,
+    "global_idx": 190,
+    "entry_name": "gpr62_human",
+    "uniprot_id": "Q9BZJ7",
+    "gene": "GPR62",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7171,
+      "Gi/o": 0.2174,
+      "Gq/11": 0.0397,
+      "G12/13": 0.0258
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7171,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.2420341670513153
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6967021226882935,
+      "nearest_neighbor": "gpbar_human",
+      "neighbor_sim": 0.6510496139526367,
+      "neighbor_sim_percentile": 0.967,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 7,
+    "global_idx": 191,
+    "entry_name": "gpr78_human",
+    "uniprot_id": "Q96P69",
+    "gene": "GPR78",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7655,
+      "Gi/o": 0.1201,
+      "Gq/11": 0.0934,
+      "G12/13": 0.0211
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7655,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.27442583441734314
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.5144912004470825,
+      "nearest_neighbor": "5ht6r_human",
+      "neighbor_sim": 0.4824898838996887,
+      "neighbor_sim_percentile": 0.527,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 8,
+    "global_idx": 192,
+    "entry_name": "gpr82_human",
+    "uniprot_id": "Q96P67",
+    "gene": "GPR82",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0145,
+      "Gi/o": 0.9097,
+      "Gq/11": 0.0688,
+      "G12/13": 0.007
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9097,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.017411990091204643
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6189532279968262,
+      "nearest_neighbor": "p2y14_human",
+      "neighbor_sim": 0.4698740243911743,
+      "neighbor_sim_percentile": 0.489,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 9,
+    "global_idx": 193,
+    "entry_name": "gpr135_human",
+    "uniprot_id": "Q8IZ08",
+    "gene": "GPR135",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0982,
+      "Gi/o": 0.0818,
+      "Gq/11": 0.8,
+      "G12/13": 0.02
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.8,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.11010865867137909
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.49756383895874023,
+      "nearest_neighbor": "lpar2_human",
+      "neighbor_sim": 0.29528120160102844,
+      "neighbor_sim_percentile": 0.011,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 10,
+    "global_idx": 194,
+    "entry_name": "gpr141_human",
+    "uniprot_id": "Q7Z602",
+    "gene": "GPR141",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0071,
+      "Gi/o": 0.8533,
+      "Gq/11": 0.1347,
+      "G12/13": 0.0049
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8533,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.014470991678535938
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.705645740032196,
+      "nearest_neighbor": "hcar2_human",
+      "neighbor_sim": 0.369054913520813,
+      "neighbor_sim_percentile": 0.087,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 11,
+    "global_idx": 195,
+    "entry_name": "gpr148_human",
+    "uniprot_id": "Q8TDV2",
+    "gene": "GPR148",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7253,
+      "Gi/o": 0.0567,
+      "Gq/11": 0.2002,
+      "G12/13": 0.0178
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7253,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gq/11",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.14928090572357178
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.5287770628929138,
+      "nearest_neighbor": "oxer1_human",
+      "neighbor_sim": 0.2979379892349243,
+      "neighbor_sim_percentile": 0.011,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 12,
+    "global_idx": 196,
+    "entry_name": "gpr149_human",
+    "uniprot_id": "Q86SP6",
+    "gene": "GPR149",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.2682,
+      "Gi/o": 0.5733,
+      "Gq/11": 0.0662,
+      "G12/13": 0.0923
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5733,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.1259257197380066
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5234311819076538,
+      "nearest_neighbor": "s1pr4_human",
+      "neighbor_sim": 0.38946759700775146,
+      "neighbor_sim_percentile": 0.147,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 13,
+    "global_idx": 197,
+    "entry_name": "gpr150_human",
+    "uniprot_id": "Q8NGU9",
+    "gene": "GPR150",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.6011,
+      "Gi/o": 0.1099,
+      "Gq/11": 0.252,
+      "G12/13": 0.0371
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.6011,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gq/11",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.10478854179382324
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.37123820185661316,
+      "nearest_neighbor": "s1pr5_human",
+      "neighbor_sim": 0.5639773011207581,
+      "neighbor_sim_percentile": 0.783,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 14,
+    "global_idx": 198,
+    "entry_name": "gpr152_human",
+    "uniprot_id": "Q8TDT2",
+    "gene": "GPR152",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.3837,
+      "Gi/o": 0.4288,
+      "Gq/11": 0.1802,
+      "G12/13": 0.0074
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.4288,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.35824528336524963
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7110719084739685,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.4811648726463318,
+      "neighbor_sim_percentile": 0.522,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 15,
+    "global_idx": 199,
+    "entry_name": "gpr153_human",
+    "uniprot_id": "Q6NV75",
+    "gene": "GPR153",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.6014,
+      "Gi/o": 0.3738,
+      "Gq/11": 0.0182,
+      "G12/13": 0.0067
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.6014,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.23486775159835815
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.4575807452201843,
+      "nearest_neighbor": "cnr1_human",
+      "neighbor_sim": 0.45503562688827515,
+      "neighbor_sim_percentile": 0.397,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 16,
+    "global_idx": 200,
+    "entry_name": "gpr161_human",
+    "uniprot_id": "Q8N6U8",
+    "gene": "GPR161",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.8264,
+      "Gi/o": 0.1194,
+      "Gq/11": 0.0522,
+      "G12/13": 0.002
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.8264,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.049270931631326675
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.57291179895401,
+      "nearest_neighbor": "5ht7r_human",
+      "neighbor_sim": 0.5115989446640015,
+      "neighbor_sim_percentile": 0.614,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 17,
+    "global_idx": 201,
+    "entry_name": "gpr176_human",
+    "uniprot_id": "Q14439",
+    "gene": "GPR176",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.1697,
+      "Gi/o": 0.351,
+      "Gq/11": 0.476,
+      "G12/13": 0.0034
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.476,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.1770423948764801
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5857784152030945,
+      "nearest_neighbor": "drd1_human",
+      "neighbor_sim": 0.44985079765319824,
+      "neighbor_sim_percentile": 0.38,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 18,
+    "global_idx": 202,
+    "entry_name": "mrgprf_human",
+    "uniprot_id": "Q96AM1",
+    "gene": "MRGPRF",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0123,
+      "Gi/o": 0.9279,
+      "Gq/11": 0.0386,
+      "G12/13": 0.0212
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9279,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.16559450328350067
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7760980725288391,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.47818851470947266,
+      "neighbor_sim_percentile": 0.516,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 19,
+    "global_idx": 203,
+    "entry_name": "mrgprg_human",
+    "uniprot_id": "Q86SM5",
+    "gene": "MRGPRG",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1641,
+      "Gi/o": 0.6708,
+      "Gq/11": 0.1346,
+      "G12/13": 0.0304
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.6708,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3065919280052185
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.6125033497810364,
+      "nearest_neighbor": "ffar1_human",
+      "neighbor_sim": 0.5004642009735107,
+      "neighbor_sim_percentile": 0.587,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 20,
+    "global_idx": 204,
+    "entry_name": "mrgprx3_human",
+    "uniprot_id": "Q96LB0",
+    "gene": "MRGPRX3",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.3797,
+      "Gi/o": 0.5285,
+      "Gq/11": 0.0791,
+      "G12/13": 0.0127
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5285,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3819045126438141
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.4062521457672119,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.39351901412010193,
+      "neighbor_sim_percentile": 0.174,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 21,
+    "global_idx": 205,
+    "entry_name": "gpr21_human",
+    "uniprot_id": "Q99679",
+    "gene": "GPR21",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.9434,
+      "Gi/o": 0.0265,
+      "Gq/11": 0.0286,
+      "G12/13": 0.0015
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.9434,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.004398753866553307
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.7227606773376465,
+      "nearest_neighbor": "gp119_human",
+      "neighbor_sim": 0.6028314232826233,
+      "neighbor_sim_percentile": 0.891,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 22,
+    "global_idx": 206,
+    "entry_name": "gpr27_human",
+    "uniprot_id": "Q9NS67",
+    "gene": "GPR27",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.6755,
+      "Gi/o": 0.2614,
+      "Gq/11": 0.0479,
+      "G12/13": 0.0151
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.6755,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.22696323692798615
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5350227355957031,
+      "nearest_neighbor": "hrh3_human",
+      "neighbor_sim": 0.4720304012298584,
+      "neighbor_sim_percentile": 0.489,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 23,
+    "global_idx": 207,
+    "entry_name": "gpr52_human",
+    "uniprot_id": "Q9Y2T5",
+    "gene": "GPR52",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.8784,
+      "Gi/o": 0.0705,
+      "Gq/11": 0.0476,
+      "G12/13": 0.0035
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.8784,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.02181580662727356
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.4665435552597046,
+      "nearest_neighbor": "gp119_human",
+      "neighbor_sim": 0.5445285439491272,
+      "neighbor_sim_percentile": 0.739,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 24,
+    "global_idx": 208,
+    "entry_name": "gpr85_human",
+    "uniprot_id": "P60893",
+    "gene": "GPR85",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.8992,
+      "Gi/o": 0.0425,
+      "Gq/11": 0.0478,
+      "G12/13": 0.0105
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.8992,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.06323134154081345
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.775937020778656,
+      "nearest_neighbor": "cnr1_human",
+      "neighbor_sim": 0.31857067346572876,
+      "neighbor_sim_percentile": 0.016,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 25,
+    "global_idx": 209,
+    "entry_name": "gpr88_human",
+    "uniprot_id": "Q9GZN0",
+    "gene": "GPR88",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.073,
+      "Gi/o": 0.8963,
+      "Gq/11": 0.0176,
+      "G12/13": 0.0131
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8963,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.03523297235369682
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6241429448127747,
+      "nearest_neighbor": "mtr1b_human",
+      "neighbor_sim": 0.4047297239303589,
+      "neighbor_sim_percentile": 0.196,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 26,
+    "global_idx": 210,
+    "entry_name": "gpr3_human",
+    "uniprot_id": "P46089",
+    "gene": "GPR3",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.9355,
+      "Gi/o": 0.0277,
+      "Gq/11": 0.0341,
+      "G12/13": 0.0027
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.9355,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.10009492933750153
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.8528152704238892,
+      "nearest_neighbor": "s1pr3_human",
+      "neighbor_sim": 0.3305845260620117,
+      "neighbor_sim_percentile": 0.038,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 27,
+    "global_idx": 211,
+    "entry_name": "gpr4_human",
+    "uniprot_id": "P46093",
+    "gene": "GPR4",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.0193,
+      "Gi/o": 0.4235,
+      "Gq/11": 0.4934,
+      "G12/13": 0.0638
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.4934,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.12916547060012817
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7425879836082458,
+      "nearest_neighbor": "lpar5_human",
+      "neighbor_sim": 0.5236058235168457,
+      "neighbor_sim_percentile": 0.658,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 28,
+    "global_idx": 212,
+    "entry_name": "gpr6_human",
+    "uniprot_id": "P46095",
+    "gene": "GPR6",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.8563,
+      "Gi/o": 0.0244,
+      "Gq/11": 0.1084,
+      "G12/13": 0.0109
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.8563,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.14430975914001465
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.8070623874664307,
+      "nearest_neighbor": "lpar2_human",
+      "neighbor_sim": 0.3099631369113922,
+      "neighbor_sim_percentile": 0.016,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 29,
+    "global_idx": 213,
+    "entry_name": "gpr12_human",
+    "uniprot_id": "P47775",
+    "gene": "GPR12",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.8591,
+      "Gi/o": 0.0417,
+      "Gq/11": 0.0947,
+      "G12/13": 0.0045
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.8591,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.07893287390470505
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.7731218338012695,
+      "nearest_neighbor": "s1pr3_human",
+      "neighbor_sim": 0.4220525622367859,
+      "neighbor_sim_percentile": 0.239,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 30,
+    "global_idx": 214,
+    "entry_name": "gpr15_human",
+    "uniprot_id": "P49685",
+    "gene": "GPR15",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0171,
+      "Gi/o": 0.86,
+      "Gq/11": 0.1175,
+      "G12/13": 0.0054
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.86,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.046021830290555954
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7804288268089294,
+      "nearest_neighbor": "agtr1_human",
+      "neighbor_sim": 0.6073858141899109,
+      "neighbor_sim_percentile": 0.902,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 31,
+    "global_idx": 215,
+    "entry_name": "gpr19_human",
+    "uniprot_id": "Q15760",
+    "gene": "GPR19",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0146,
+      "Gi/o": 0.0823,
+      "Gq/11": 0.8983,
+      "G12/13": 0.0047
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.8983,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.0263688825070858
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.5438020825386047,
+      "nearest_neighbor": "npsr1_human",
+      "neighbor_sim": 0.42915529012680054,
+      "neighbor_sim_percentile": 0.272,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 32,
+    "global_idx": 216,
+    "entry_name": "gpr25_human",
+    "uniprot_id": "O00155",
+    "gene": "GPR25",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0043,
+      "Gi/o": 0.8853,
+      "Gq/11": 0.0875,
+      "G12/13": 0.023
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8853,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.05490736663341522
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8052617907524109,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.6459234952926636,
+      "neighbor_sim_percentile": 0.957,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 33,
+    "global_idx": 217,
+    "entry_name": "gpr31_human",
+    "uniprot_id": "O00270",
+    "gene": "GPR31",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0082,
+      "Gi/o": 0.6996,
+      "Gq/11": 0.2826,
+      "G12/13": 0.0096
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.6996,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.18056531250476837
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6580883860588074,
+      "nearest_neighbor": "lpar5_human",
+      "neighbor_sim": 0.5399423837661743,
+      "neighbor_sim_percentile": 0.723,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 34,
+    "global_idx": 218,
+    "entry_name": "gpr32_human",
+    "uniprot_id": "O75388",
+    "gene": "GPR32",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0036,
+      "Gi/o": 0.9791,
+      "Gq/11": 0.0148,
+      "G12/13": 0.0025
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9791,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.0052214572206139565
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.9042118787765503,
+      "nearest_neighbor": "fpr3_human",
+      "neighbor_sim": 0.7762473821640015,
+      "neighbor_sim_percentile": 0.989,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 35,
+    "global_idx": 219,
+    "entry_name": "gpr34_human",
+    "uniprot_id": "Q9UPC5",
+    "gene": "GPR34",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0035,
+      "Gi/o": 0.8338,
+      "Gq/11": 0.1112,
+      "G12/13": 0.0514
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8338,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.13221174478530884
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7033954858779907,
+      "nearest_neighbor": "p2y14_human",
+      "neighbor_sim": 0.4957660734653473,
+      "neighbor_sim_percentile": 0.571,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 36,
+    "global_idx": 220,
+    "entry_name": "gpr35_human",
+    "uniprot_id": "Q9HC97",
+    "gene": "GPR35",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.2338,
+      "Gi/o": 0.1039,
+      "Gq/11": 0.5658,
+      "G12/13": 0.0965
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.5658,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gs",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.12982177734375
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.7361498475074768,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.5210690498352051,
+      "neighbor_sim_percentile": 0.658,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 37,
+    "global_idx": 221,
+    "entry_name": "gpr37_human",
+    "uniprot_id": "O15354",
+    "gene": "GPR37",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0037,
+      "Gi/o": 0.9541,
+      "Gq/11": 0.0403,
+      "G12/13": 0.0019
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9541,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.012868493795394897
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8799617886543274,
+      "nearest_neighbor": "mtr1b_human",
+      "neighbor_sim": 0.3614054024219513,
+      "neighbor_sim_percentile": 0.082,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 38,
+    "global_idx": 222,
+    "entry_name": "gpr37l1_human",
+    "uniprot_id": "O60883",
+    "gene": "GPR37L1",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0024,
+      "Gi/o": 0.9574,
+      "Gq/11": 0.0364,
+      "G12/13": 0.0038
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9574,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.01758461818099022
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8444700837135315,
+      "nearest_neighbor": "rl3r1_human",
+      "neighbor_sim": 0.35981518030166626,
+      "neighbor_sim_percentile": 0.082,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 39,
+    "global_idx": 223,
+    "entry_name": "gpr39_human",
+    "uniprot_id": "O43194",
+    "gene": "GPR39",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0323,
+      "Gi/o": 0.1723,
+      "Gq/11": 0.7917,
+      "G12/13": 0.0036
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.7917,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.126320943236351
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.7193290591239929,
+      "nearest_neighbor": "ntr1_human",
+      "neighbor_sim": 0.43817609548568726,
+      "neighbor_sim_percentile": 0.342,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 40,
+    "global_idx": 224,
+    "entry_name": "gpr61_human",
+    "uniprot_id": "Q9BZJ8",
+    "gene": "GPR61",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.6992,
+      "Gi/o": 0.1469,
+      "Gq/11": 0.1503,
+      "G12/13": 0.0037
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.6992,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.06810291111469269
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.4349425733089447,
+      "nearest_neighbor": "5ht7r_human",
+      "neighbor_sim": 0.46254462003707886,
+      "neighbor_sim_percentile": 0.429,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 41,
+    "global_idx": 225,
+    "entry_name": "gpr63_human",
+    "uniprot_id": "Q9BZJ6",
+    "gene": "GPR63",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7861,
+      "Gi/o": 0.0789,
+      "Gq/11": 0.1301,
+      "G12/13": 0.0049
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7861,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.111293263733387
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.5139226913452148,
+      "nearest_neighbor": "5ht7r_human",
+      "neighbor_sim": 0.4463120996952057,
+      "neighbor_sim_percentile": 0.37,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 42,
+    "global_idx": 226,
+    "entry_name": "gpr65_human",
+    "uniprot_id": "Q8IYL9",
+    "gene": "GPR65",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.0231,
+      "Gi/o": 0.4598,
+      "Gq/11": 0.4131,
+      "G12/13": 0.104
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.4598,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.20986752212047577
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8517228364944458,
+      "nearest_neighbor": "lpar4_human",
+      "neighbor_sim": 0.4989682137966156,
+      "neighbor_sim_percentile": 0.587,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 43,
+    "global_idx": 227,
+    "entry_name": "gpr68_human",
+    "uniprot_id": "Q15743",
+    "gene": "GPR68",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.0453,
+      "Gi/o": 0.416,
+      "Gq/11": 0.4474,
+      "G12/13": 0.0914
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.4474,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.12497331202030182
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6988089084625244,
+      "nearest_neighbor": "ffar2_human",
+      "neighbor_sim": 0.482992023229599,
+      "neighbor_sim_percentile": 0.527,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 44,
+    "global_idx": 228,
+    "entry_name": "gpr75_human",
+    "uniprot_id": "O95800",
+    "gene": "GPR75",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0162,
+      "Gi/o": 0.954,
+      "Gq/11": 0.0214,
+      "G12/13": 0.0084
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.954,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.008316399529576302
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7939839363098145,
+      "nearest_neighbor": "drd3_human",
+      "neighbor_sim": 0.43544459342956543,
+      "neighbor_sim_percentile": 0.332,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 45,
+    "global_idx": 229,
+    "entry_name": "gpr83_human",
+    "uniprot_id": "Q9NYM4",
+    "gene": "GPR83",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0121,
+      "Gi/o": 0.0688,
+      "Gq/11": 0.9172,
+      "G12/13": 0.0018
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.9172,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.018915453925728798
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.6585139632225037,
+      "nearest_neighbor": "pkr2_human",
+      "neighbor_sim": 0.7121827006340027,
+      "neighbor_sim_percentile": 0.973,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 46,
+    "global_idx": 230,
+    "entry_name": "gpr87_human",
+    "uniprot_id": "Q9BY21",
+    "gene": "GPR87",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0038,
+      "Gi/o": 0.9603,
+      "Gq/11": 0.0319,
+      "G12/13": 0.004
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9603,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.014334808103740215
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8823774456977844,
+      "nearest_neighbor": "p2y14_human",
+      "neighbor_sim": 0.7707515954971313,
+      "neighbor_sim_percentile": 0.989,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 47,
+    "global_idx": 231,
+    "entry_name": "gpr101_human",
+    "uniprot_id": "Q96P66",
+    "gene": "GPR101",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.6043,
+      "Gi/o": 0.2067,
+      "Gq/11": 0.1841,
+      "G12/13": 0.0049
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.6043,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.22117754817008972
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.4316415786743164,
+      "nearest_neighbor": "adrb2_human",
+      "neighbor_sim": 0.5482409596443176,
+      "neighbor_sim_percentile": 0.761,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 48,
+    "global_idx": 232,
+    "entry_name": "gpr132_human",
+    "uniprot_id": "Q9UNW8",
+    "gene": "GPR132",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.0038,
+      "Gi/o": 0.5687,
+      "Gq/11": 0.4122,
+      "G12/13": 0.0154
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5687,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.2244769185781479
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.9257705807685852,
+      "nearest_neighbor": "ptafr_human",
+      "neighbor_sim": 0.4601113200187683,
+      "neighbor_sim_percentile": 0.413,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 49,
+    "global_idx": 233,
+    "entry_name": "gpr139_human",
+    "uniprot_id": "Q6DWJ6",
+    "gene": "GPR139",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1113,
+      "Gi/o": 0.5946,
+      "Gq/11": 0.1978,
+      "G12/13": 0.0963
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5946,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.16673265397548676
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5834176540374756,
+      "nearest_neighbor": "hcar3_human",
+      "neighbor_sim": 0.27869874238967896,
+      "neighbor_sim_percentile": 0.005,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 50,
+    "global_idx": 234,
+    "entry_name": "gpr142_human",
+    "uniprot_id": "Q7Z601",
+    "gene": "GPR142",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0344,
+      "Gi/o": 0.7392,
+      "Gq/11": 0.1907,
+      "G12/13": 0.0357
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.7392,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.140492781996727
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.4056811034679413,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.4840009808540344,
+      "neighbor_sim_percentile": 0.527,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 51,
+    "global_idx": 235,
+    "entry_name": "gpr146_human",
+    "uniprot_id": "Q96CH1",
+    "gene": "GPR146",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0756,
+      "Gi/o": 0.6672,
+      "Gq/11": 0.2488,
+      "G12/13": 0.0084
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.6672,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.2191287726163864
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.48614850640296936,
+      "nearest_neighbor": "rl3r2_human",
+      "neighbor_sim": 0.3487716019153595,
+      "neighbor_sim_percentile": 0.065,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 52,
+    "global_idx": 236,
+    "entry_name": "gpr151_human",
+    "uniprot_id": "Q8TDV0",
+    "gene": "GPR151",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0045,
+      "Gi/o": 0.9212,
+      "Gq/11": 0.0714,
+      "G12/13": 0.0029
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9212,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.07025529444217682
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8582435250282288,
+      "nearest_neighbor": "agtr2_human",
+      "neighbor_sim": 0.37942349910736084,
+      "neighbor_sim_percentile": 0.125,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 53,
+    "global_idx": 237,
+    "entry_name": "gpr160_human",
+    "uniprot_id": "Q9UJ42",
+    "gene": "GPR160",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.021,
+      "Gi/o": 0.8943,
+      "Gq/11": 0.0801,
+      "G12/13": 0.0046
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8943,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.07692745327949524
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7175567746162415,
+      "nearest_neighbor": "npy5r_human",
+      "neighbor_sim": 0.34044206142425537,
+      "neighbor_sim_percentile": 0.043,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 54,
+    "global_idx": 238,
+    "entry_name": "gpr162_human",
+    "uniprot_id": "Q16538",
+    "gene": "GPR162",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1345,
+      "Gi/o": 0.8441,
+      "Gq/11": 0.0134,
+      "G12/13": 0.0079
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8441,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gs",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.020974276587367058
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.5389624834060669,
+      "nearest_neighbor": "pe2r1_human",
+      "neighbor_sim": 0.4423940181732178,
+      "neighbor_sim_percentile": 0.353,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 55,
+    "global_idx": 239,
+    "entry_name": "gpr171_human",
+    "uniprot_id": "O14626",
+    "gene": "GPR171",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0275,
+      "Gi/o": 0.8192,
+      "Gq/11": 0.1324,
+      "G12/13": 0.0209
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8192,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.11010768264532089
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6617860198020935,
+      "nearest_neighbor": "cltr1_human",
+      "neighbor_sim": 0.5963091850280762,
+      "neighbor_sim_percentile": 0.891,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 56,
+    "global_idx": 240,
+    "entry_name": "gpr173_human",
+    "uniprot_id": "Q9NS66",
+    "gene": "GPR173",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.9292,
+      "Gi/o": 0.0449,
+      "Gq/11": 0.0191,
+      "G12/13": 0.0068
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.9292,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gs",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.011207129806280136
+    },
+    "ml_output": {
+      "pred_class": "Gs",
+      "confidence": 0.7417675852775574,
+      "nearest_neighbor": "pd2r_human",
+      "neighbor_sim": 0.33647620677948,
+      "neighbor_sim_percentile": 0.043,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 57,
+    "global_idx": 241,
+    "entry_name": "gpr174_human",
+    "uniprot_id": "Q9BXC1",
+    "gene": "GPR174",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1509,
+      "Gi/o": 0.4693,
+      "Gq/11": 0.2191,
+      "G12/13": 0.1607
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.4693,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.20448805391788483
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.42892205715179443,
+      "nearest_neighbor": "lpar6_human",
+      "neighbor_sim": 0.5945947170257568,
+      "neighbor_sim_percentile": 0.891,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 58,
+    "global_idx": 242,
+    "entry_name": "gpr183_human",
+    "uniprot_id": "P32249",
+    "gene": "GPR183",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0134,
+      "Gi/o": 0.4009,
+      "Gq/11": 0.5155,
+      "G12/13": 0.0703
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.5155,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.28942957520484924
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.683775007724762,
+      "nearest_neighbor": "sucr1_human",
+      "neighbor_sim": 0.5296788811683655,
+      "neighbor_sim_percentile": 0.668,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 59,
+    "global_idx": 243,
+    "entry_name": "mas1l_human",
+    "uniprot_id": "P35410",
+    "gene": "MAS1L",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.2819,
+      "Gi/o": 0.5782,
+      "Gq/11": 0.1182,
+      "G12/13": 0.0216
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5782,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gq/11",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.3546057939529419
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.42339828610420227,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.45518141984939575,
+      "neighbor_sim_percentile": 0.397,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 60,
+    "global_idx": 244,
+    "entry_name": "mrgprd_human",
+    "uniprot_id": "Q8TDS7",
+    "gene": "MRGPRD",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1637,
+      "Gi/o": 0.7868,
+      "Gq/11": 0.0365,
+      "G12/13": 0.013
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.7868,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gs"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.29830291867256165
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7843192219734192,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.484479159116745,
+      "neighbor_sim_percentile": 0.527,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 61,
+    "global_idx": 245,
+    "entry_name": "mrgpre_human",
+    "uniprot_id": "Q86SM8",
+    "gene": "MRGPRE",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0879,
+      "Gi/o": 0.7378,
+      "Gq/11": 0.144,
+      "G12/13": 0.0303
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.7378,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.25140491127967834
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.6185153722763062,
+      "nearest_neighbor": "pd2r2_human",
+      "neighbor_sim": 0.4808773398399353,
+      "neighbor_sim_percentile": 0.516,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 62,
+    "global_idx": 246,
+    "entry_name": "mrgprx1_human",
+    "uniprot_id": "Q96LB2",
+    "gene": "MRGPRX1",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.3891,
+      "Gi/o": 0.5136,
+      "Gq/11": 0.0831,
+      "G12/13": 0.0142
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5136,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3443157970905304
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.3707908093929291,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.399305522441864,
+      "neighbor_sim_percentile": 0.19,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 63,
+    "global_idx": 247,
+    "entry_name": "mrgprx2_human",
+    "uniprot_id": "Q96LB1",
+    "gene": "MRGPRX2",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.3819,
+      "Gi/o": 0.5156,
+      "Gq/11": 0.0882,
+      "G12/13": 0.0144
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5156,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3742139935493469
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.37852928042411804,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.4017356336116791,
+      "neighbor_sim_percentile": 0.196,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 64,
+    "global_idx": 248,
+    "entry_name": "mrgprx4_human",
+    "uniprot_id": "Q96LA9",
+    "gene": "MRGPRX4",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.3048,
+      "Gi/o": 0.5854,
+      "Gq/11": 0.0933,
+      "G12/13": 0.0166
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5854,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3066718876361847
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.3882139325141907,
+      "nearest_neighbor": "c5ar1_human",
+      "neighbor_sim": 0.3985081613063812,
+      "neighbor_sim_percentile": 0.19,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 65,
+    "global_idx": 249,
+    "entry_name": "p2ry8_human",
+    "uniprot_id": "Q86VZ1",
+    "gene": "P2RY8",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.006,
+      "Gi/o": 0.0953,
+      "Gq/11": 0.8888,
+      "G12/13": 0.0099
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.8888,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.015230621211230755
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.5227706432342529,
+      "nearest_neighbor": "ffar3_human",
+      "neighbor_sim": 0.5968418121337891,
+      "neighbor_sim_percentile": 0.891,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 66,
+    "global_idx": 250,
+    "entry_name": "p2ry10_human",
+    "uniprot_id": "O00398",
+    "gene": "P2RY10",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0184,
+      "Gi/o": 0.5851,
+      "Gq/11": 0.3667,
+      "G12/13": 0.0298
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.5851,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.2159062623977661
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5516857504844666,
+      "nearest_neighbor": "ptafr_human",
+      "neighbor_sim": 0.5368289947509766,
+      "neighbor_sim_percentile": 0.712,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 67,
+    "global_idx": 251,
+    "entry_name": "gpr42_human",
+    "uniprot_id": "O15529",
+    "gene": "GPR42",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0047,
+      "Gi/o": 0.9285,
+      "Gq/11": 0.06,
+      "G12/13": 0.0068
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9285,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.011021535843610764
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.7321840524673462,
+      "nearest_neighbor": "ffar3_human",
+      "neighbor_sim": 0.8796586990356445,
+      "neighbor_sim_percentile": 1.0,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 68,
+    "global_idx": 252,
+    "entry_name": "gpr84_human",
+    "uniprot_id": "Q9NQS5",
+    "gene": "GPR84",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0418,
+      "Gi/o": 0.8895,
+      "Gq/11": 0.0599,
+      "G12/13": 0.0088
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.8895,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.05632929876446724
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.6135046482086182,
+      "nearest_neighbor": "mtr1a_human",
+      "neighbor_sim": 0.5360725522041321,
+      "neighbor_sim_percentile": 0.696,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 69,
+    "global_idx": 253,
+    "entry_name": "lgr4_human",
+    "uniprot_id": "Q9BXB1",
+    "gene": "LGR4",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 3,
+    "fused_probs": {
+      "Gs": 0.5235,
+      "Gi/o": 0.3923,
+      "Gq/11": 0.0691,
+      "G12/13": 0.0152
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.5235,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gs",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.2137705385684967
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.4314630925655365,
+      "nearest_neighbor": "lshr_human",
+      "neighbor_sim": 0.39921265840530396,
+      "neighbor_sim_percentile": 0.19,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 70,
+    "global_idx": 254,
+    "entry_name": "lgr5_human",
+    "uniprot_id": "O75473",
+    "gene": "LGR5",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7123,
+      "Gi/o": 0.2072,
+      "Gq/11": 0.0606,
+      "G12/13": 0.0199
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7123,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gs, Gi/o}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.19602173566818237
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.42375195026397705,
+      "nearest_neighbor": "tshr_human",
+      "neighbor_sim": 0.43426018953323364,
+      "neighbor_sim_percentile": 0.315,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 71,
+    "global_idx": 255,
+    "entry_name": "lgr6_human",
+    "uniprot_id": "Q9HBX8",
+    "gene": "LGR6",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.7443,
+      "Gi/o": 0.1683,
+      "Gq/11": 0.0707,
+      "G12/13": 0.0167
+    },
+    "predicted_class": "Gs",
+    "confidence": 0.7443,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gs",
+      "lr": "Gs",
+      "maml": "Gs",
+      "ml": "Gi/o",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": false,
+    "dl_output": {
+      "pred_class": "Gs",
+      "uncertainty": 0.11096246540546417
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.5772321820259094,
+      "nearest_neighbor": "s1pr4_human",
+      "neighbor_sim": 0.3717718720436096,
+      "neighbor_sim_percentile": 0.098,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 72,
+    "global_idx": 256,
+    "entry_name": "mas1_human",
+    "uniprot_id": "P04201",
+    "gene": "MAS1",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.1074,
+      "Gi/o": 0.861,
+      "Gq/11": 0.0222,
+      "G12/13": 0.0093
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.861,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.3341846466064453
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8941907286643982,
+      "nearest_neighbor": "fpr3_human",
+      "neighbor_sim": 0.5005024671554565,
+      "neighbor_sim_percentile": 0.587,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 73,
+    "global_idx": 257,
+    "entry_name": "bb3_human",
+    "uniprot_id": "P32247",
+    "gene": "BB3 receptor",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0019,
+      "Gi/o": 0.0112,
+      "Gq/11": 0.9857,
+      "G12/13": 0.0012
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.9857,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.007605195045471191
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.9384890198707581,
+      "nearest_neighbor": "grpr_human",
+      "neighbor_sim": 0.6573373079299927,
+      "neighbor_sim_percentile": 0.967,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": true,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 74,
+    "global_idx": 258,
+    "entry_name": "gpr17_human",
+    "uniprot_id": "Q13304",
+    "gene": "GPR17",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 2,
+    "fused_probs": {
+      "Gs": 0.0386,
+      "Gi/o": 0.0743,
+      "Gq/11": 0.8146,
+      "G12/13": 0.0725
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.8146,
+    "weights": {
+      "dl": 0.31214891040631876,
+      "lr": 0.26878315789927987,
+      "maml": 0.22131169172523937,
+      "ml": 0.19775623996916203,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.15467777848243713
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.6609417796134949,
+      "nearest_neighbor": "cltr1_human",
+      "neighbor_sim": 0.5829306244850159,
+      "neighbor_sim_percentile": 0.864,
+      "homology_cut": 0.6042481064796448,
+      "homology_ok": false,
+      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+    },
+    "route": "fast"
+  }
+]
