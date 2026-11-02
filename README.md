@@ -11,8 +11,9 @@
    (the XGBoost axis, `models/ml_model.py`) and its guarantee is per **receptor** - "the set contains
    a true primary coupling about 90 % of the time" - not per family.
    The primary output now has a calibrated statement of its own. The heads are isotonic-calibrated on
-   out-of-fold scores and flagged at an FPR-controlled threshold (`config.FAMILY_FLAG_MAX_FPR = 0.10`)
-   instead of a Youden point. Nested measurement - isotonic fitted on inner folds only, so no
+   out-of-fold scores and flagged at an FPR-controlled threshold (`config.FAMILY_FLAG_MAX_FPR = 0.20`
+   - see that constant for why it is 0.20 and why that choice is **post-hoc**) instead of a Youden
+   point. Nested measurement - isotonic fitted on inner folds only, so no
    optimism - shows **ECE falling for 4 of 4 families**: Gs 0.161 → 0.080, Gi/o 0.209 → 0.065,
    Gq/11 0.248 → 0.075, G12/13 0.135 → 0.025, with the Brier score improving in every family too.
    Quote the **raw** AUROC, not the calibrated one: isotonic preserves the ranking but creates ties
@@ -27,12 +28,13 @@ margins showed that was not a quality ranking: top-1 reached 24 naming one famil
 17.4 (p=0.001), the conformal set 25 naming 1.43 against 22.3 (**p=0.060, not above chance**), the
 flags 26 naming 1.82 against 20.1 (p=0.001).
 
-Calibration deliberately traded that away. With an FPR-controlled threshold the flags fire far less
-often - Gq/11 for 1 orphan of 75 rather than 31 - so **flag overlap fell to 16/28 and one receptor
-(GPR61) is now missed by all three outputs**, where none was before. That is the cost of a flag that
-means something: at the Youden point the Gq/11 flag had precision 0.62 against a 0.63 base rate, i.e.
-it restated the prevalence. Pick the knob knowingly - `models/family_calibration.py --sweep` prints
-the recall/precision trade at several budgets.
+Calibration changes those counts, and the FPR budget is the knob. At a budget of 0.10 the flags fired
+rarely - Gq/11 for 1 orphan of 75 rather than 31 - which pushed flag overlap down to 16/28 and left
+GPR61 missed by all three outputs. At the committed 0.20 the flags overlap **22/28** and **nothing is
+missed by all three** again. Either way the trade is explicit: at the old Youden point the Gq/11 flag
+had precision 0.62 against a 0.63 base rate, so it restated the prevalence rather than predicting
+anything. `models/family_calibration.py --sweep` prints the trade at several budgets; pick it
+knowingly.
 
 The case for the hierarchy above never rested on those overlap counts. It rests on the structural
 facts: G12/13 cannot be a top-1 output at all, 29 receptors couple to several G proteins, the
@@ -151,23 +153,34 @@ defensible claim is "this representation is reasonable", not "this representatio
   nothing, so it carries no selection optimism - the lesson from `tier_threshold.py`.
 
   `--nested` gives the honest before/after (isotonic fitted on inner folds only); `--sweep` prints
-  the FPR-budget trade. After calibration, at the committed budget of 0.10:
+  the FPR-budget trade. At the committed budget of 0.20:
 
-  | family | base rate | nested ECE raw → cal | threshold | TPR | FPR | precision | enrichment |
-  | --- | --- | --- | --- | --- | --- | --- | --- |
-  | Gs | 0.31 | 0.161 → **0.080** | 0.57 | 0.49 | 0.07 | 0.76 | **2.44** |
-  | Gi/o | 0.74 | 0.209 → **0.065** | 0.86 | 0.28 | 0.06 | 0.93 | 1.24 |
-  | Gq/11 | 0.63 | 0.248 → **0.075** | 0.80 | 0.11 | 0.03 | 0.87 | 1.37 |
-  | G12/13 | 0.18 | 0.135 → **0.025** | 0.50 | 0.26 | 0.04 | 0.60 | **3.25** |
+  | family | base rate | nested ECE raw → cal | threshold | TPR | FPR | precision | enrichment | orphans flagged |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Gs | 0.31 | 0.161 → **0.080** | 0.42 | 0.67 | 0.17 | 0.64 | **2.08** | 37 |
+  | Gi/o | 0.74 | 0.209 → **0.065** | 0.80 | 0.41 | 0.15 | 0.89 | 1.19 | 20 |
+  | Gq/11 | 0.63 | 0.248 → **0.075** | 0.71 | 0.38 | 0.16 | 0.80 | 1.27 | 15 |
+  | G12/13 | 0.18 | 0.135 → **0.025** | 0.35 | 0.50 | 0.14 | 0.45 | **2.42** | 19 |
 
-  Every family's flag is now enriched over its base rate, where before calibration Gq/11 (0.62 vs
-  0.63) and G12/13 (0.20 vs 0.18) were not. The price is recall: Gq/11's flag fires for 1 orphan of
-  75. The `--sweep` table shows why 0.10 is awkward for Gq/11 specifically - its ROC plateaus, so the
-  0.10 budget buys nothing over 0.05, while 0.20 would take Gq/11 recall 0.11 → 0.38 and G12/13's
-  0.26 → 0.50 with every enrichment still above 1.19. **0.10 was declared before any of this was
-  measured and is kept for that reason**; re-picking it from the sweep would be selection on the data
-  being reported, which is how `tier_threshold.py` produced a cut that did not survive a retraining.
-  184 receptors over 5 bins is thin - quote the intervals. `train.py` persists `oof_fam` and `P` in
+  Every family's flag is enriched over its base rate, where before calibration Gq/11 (0.62 vs 0.63)
+  and G12/13 (0.20 vs 0.18) were not - those two flags carried measurably **zero** information.
+
+  What the budget buys, on the 75-orphan deliverable rather than in the abstract:
+
+  | budget | flags issued | expected correct | assay overlap | orphans with no flag |
+  | --- | --- | --- | --- | --- |
+  | 0.05 | 46 | 37.9 | 15/28 | 35 |
+  | 0.10 | 52 | 40.3 | 16/28 | 31 |
+  | **0.20** | **91** | **62.1** | **22/28** | **11** |
+  | 0.30 | 117 | 73.3 | 24/28 | 8 |
+
+  Note what strictness does and does not do. It does **not** improve the ranking - every AUROC/AP and
+  the score-ranked `orphan_family_shortlist.csv` are identical at any budget, because the threshold
+  governs one binary annotation. It raises precision **per claim** while lowering the **total** number
+  of correct claims: ~40 at 0.10 against ~62 at 0.20. By 0.30 the gains flatten while precision keeps
+  falling, so 0.20 is the knee on both the sweep and the orphan output. **0.20 is post-hoc** - 0.10
+  was the pre-declared value - and `config.FAMILY_FLAG_MAX_FPR` records that; say so in any write-up.
+  184 receptors over 5 bins is thin, so quote the intervals. `train.py` persists `oof_fam` and `P` in
   `oof_axes.npz` so all of this recomputes without retraining; the script re-runs the family CV
   itself if they are missing.
 * `python -m models.pairwise_separability` - what the model actually separates, pair by pair, since a

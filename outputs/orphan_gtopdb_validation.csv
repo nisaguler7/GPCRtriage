@@ -9,7 +9,7 @@ gpr31_human,GPR31,2,,no_assay_data,Gi/o,0.6456,Gi/o,,1,True,True,True,False,lpar
 gpr33_human,GPR33,1,,no_assay_data,Gi/o,0.9888,Gi/o,,1,True,True,True,False,fpr3_human,0.787
 gpr34_human,GPR34,2,Gi/o,backs_both,Gi/o,0.831,Gi/o,,1,True,True,True,False,p2y14_human,0.496
 gpr37_human,GPR37,1,,no_assay_data,Gi/o,0.9542,Gi/o,,1,True,True,True,True,mtr1b_human,0.361
-gpr39_human,GPR39,1,G12/13|Gi/o|Gq/11,backs_both,Gq/11,0.8141,Gq/11,G12/13|Gs,1,True,True,True,False,ntr1_human,0.438
+gpr39_human,GPR39,1,G12/13|Gi/o|Gq/11,backs_both,Gq/11,0.8141,Gq/11,G12/13|Gs,1,True,True,True,True,ntr1_human,0.438
 gpr3_human,GPR3,1,,no_assay_data,Gs,0.9342,Gs,,1,True,True,True,True,s1pr3_human,0.331
 gpr4_human,GPR4,2,G12/13|Gi/o|Gq/11|Gs,backs_both,Gq/11,0.6162,G12/13|Gi/o|Gq/11|Gs,,4,True,True,True,True,lpar5_human,0.524
 gpr6_human,GPR6,1,,no_assay_data,Gs,0.8521,Gi/o|Gs,,2,True,True,True,True,lpar2_human,0.31
