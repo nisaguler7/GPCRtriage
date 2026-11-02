@@ -47,12 +47,21 @@ defensible claim is "this representation is reasonable", not "this representatio
   `outputs/evidence_table.md` (per-receptor dossier for the supplement).
 
   Why per-assay rather than a merged set: collapsing the assays makes one ligand-free reading look
-  like settled fact. Over the 75 predicted orphans - model/GtoPdb 15 agree, 2 disagree, 58 GtoPdb
-  silent; model/assays 24 agree, 4 disagree, 47 never measured - **2 of those 4 disagreements rest on
-  constitutive activity alone** (GPR132, GPR61) and only 2 involve a ligand-stimulated measurement
-  (GPR35 surrogate, GPR65 physiological). The script ranks them for you. It also separates
-  `never_assayed` (24) from `assayed_nothing_detected` (23), which are different facts - the second
-  is a negative measurement, and absence of detection is never treated as a negative label here.
+  like settled fact. Over the 75 predicted orphans, model/GtoPdb is 15 agree, 2 disagree, 58 GtoPdb
+  silent, and of the four top-1/assay disagreements only two involve a ligand-stimulated measurement
+  (GPR35 surrogate, GPR65 physiological) while GPR132 and GPR61 rest on constitutive activity alone.
+  The script ranks them. It also separates `never_assayed` (24) from `assayed_nothing_detected` (23),
+  which are different facts - the second is a negative measurement, and absence of detection is never
+  treated as a negative label here.
+
+  **Judge the pipeline by all three of its outputs, not by top-1.** Against the 28 receptors with
+  assay detections: top-1 argmax overlaps 24, the conformal set 25, the multi-label family flags
+  **26** - and **no receptor is missed by all three**, so every top-1 miss is covered by another
+  output. The single-class reduction is the weak step, not the model. The table therefore carries
+  `top1_vs_assays`, `conformal_vs_assays` and `flags_vs_assays` separately, plus
+  `model_top1_margin`: GPR65 is the only orphan whose margin is under 0.05 (0.003 - Gq/11 0.4393 vs
+  Gi/o 0.4363) and it is also the clearest top-1 disagreement, which is the pipeline saying it does
+  not know while the top-1 column throws that away.
 * `python evaluate_orphan_gtopdb.py`  - held-out validation that needs no snapshot. In GtoPdb
   "orphan" means no known endogenous **ligand**, not unknown coupling: 17 of our 76 orphans carry a
   curated primary transducer while still sitting in the orphan family. They are excluded from

@@ -102,6 +102,11 @@ def main(a):
         flags = {c for c in GPROTEIN_CLASSES if c in str(p.get("family_candidates", "") or "")}
         g = gto.get(name, {})
         gprim, gsec = g.get("primary", set()), g.get("secondary", set())
+        # Distance from the top class to the runner-up. A thin margin means the top-1 label is a
+        # coin flip and should not be read as a claim: GPR65 is the only orphan below 0.05 (0.003)
+        # and it is also the receptor whose top-1 most clearly disagrees with the assays.
+        ps = sorted((float(p[f"p_{c}"]) for c in GPROTEIN_CLASSES if f"p_{c}" in p), reverse=True)
+        margin = (ps[0] - ps[1]) if len(ps) > 1 else float("nan")
 
         rows = exp_all[exp_all["uniprot_id"] == acc] if len(exp_all) else pd.DataFrame()
         det, labs, dois, assays = set(), set(), set(), []
@@ -140,8 +145,17 @@ def main(a):
             "assay_n_measurements": len(assays), "assay_n_labs": len(labs),
             "assay_n_ligand_stimulated": len(stimulated),
             "assay_dois": "|".join(sorted(x for x in dois if x)),
+            "model_top1_margin": round(margin, 4),
             "model_vs_gtopdb": _agree(model, gprim | gsec),
-            "model_vs_assays": _agree(model, det),
+            # Three agreement columns for the model, not one: the pipeline emits a top-1 class, a
+            # conformal set and a set of family flags, and they do not always point the same way.
+            # Judging it by top-1 alone understates it - against the assay data top-1 overlaps 24/28,
+            # the conformal set 25/28 and the family flags 26/28, and every top-1 miss is covered by
+            # one of the other two. The single-class reduction is the weak step, not the model.
+            "top1_vs_assays": _agree(model, det),
+            "conformal_vs_assays": _agree(cset, det),
+            "flags_vs_assays": _agree(flags, det),
+            "model_vs_assays": _agree(model, det),      # kept: top-1 only, for older readers
             "gtopdb_vs_assays": _agree(gprim | gsec, det),
         })
 
@@ -163,9 +177,27 @@ def main(a):
 
     print(f"[evidence] {len(w)} predicted receptors | {len(l)} individual assay measurements")
     print(f"[evidence] agreement counts")
-    for col in ("model_vs_gtopdb", "model_vs_assays", "gtopdb_vs_assays"):
-        print(f"    {col:<18} " + str(w[col].value_counts().to_dict()))
-    print(f"    assay_status       " + str(w["assay_status"].value_counts().to_dict()))
+    for col in ("model_vs_gtopdb", "gtopdb_vs_assays"):
+        print(f"    {col:<20} " + str(w[col].value_counts().to_dict()))
+    print(f"    assay_status         " + str(w["assay_status"].value_counts().to_dict()))
+    # The pipeline has three outputs; report all three against the assays rather than only top-1.
+    nd = w[w["assay_status"] == "detected"]
+    if len(nd):
+        print(f"[evidence] against the {len(nd)} receptors with assay detections, the pipeline's "
+              "three outputs overlap them:")
+        for col, lab in (("top1_vs_assays", "top-1 argmax"), ("conformal_vs_assays", "conformal set"),
+                         ("flags_vs_assays", "family flags")):
+            print(f"    {lab:<16} {int((nd[col] == 'agree').sum())}/{len(nd)}")
+        miss_all = nd[(nd["top1_vs_assays"] != "agree") & (nd["conformal_vs_assays"] != "agree")
+                      & (nd["flags_vs_assays"] != "agree")]
+        print(f"    missed by ALL THREE: {len(miss_all)}"
+              + (f" -> {', '.join(miss_all['gene'])}" if len(miss_all) else
+                 "  (every top-1 miss is covered by another output)"))
+    thin = w[w["model_top1_margin"] < 0.05]
+    print(f"[evidence] top-1 margin over the runner-up: median {w['model_top1_margin'].median():.3f}; "
+          f"{len(thin)} receptor(s) below 0.05"
+          + (f" -> {', '.join(thin['gene'])} (top-1 is a coin flip there, do not read it as a claim)"
+             if len(thin) else ""))
     # A disagreement with a ligand-stimulated measurement weighs more than one with a
     # constitutive-activity reading, so rank them rather than reporting a bare count.
     dis = w[w["model_vs_assays"] == "disagree"]
@@ -206,9 +238,17 @@ def main(a):
             tag = " **[constitutive activity, no ligand]**" if m["constitutive_activity_assay"] else ""
             lig = f", ligand {m['ligand_class']}" if m["ligand_class"] else ""
             block.append(f"    - {m['assay']}: {m['detected']}{lig} - doi:{m['doi'] or 'none given'}{tag}")
-        block += ["", f"- agreement: model/GtoPdb **{r['model_vs_gtopdb']}**, "
-                      f"model/assays **{r['model_vs_assays']}**, "
-                      f"GtoPdb/assays **{r['gtopdb_vs_assays']}**", ""]
+        thin = (" **top-1 is a coin flip here - do not read it as a claim**"
+                if r["model_top1_margin"] < 0.05 else "")
+        block += ["", f"- top-1 margin over the runner-up: {r['model_top1_margin']}{thin}",
+                  f"- vs GtoPdb: top-1 **{r['model_vs_gtopdb']}**",
+                  f"- vs assays: top-1 **{r['top1_vs_assays']}**, "
+                  f"conformal set **{r['conformal_vs_assays']}**, "
+                  f"family flags **{r['flags_vs_assays']}**"
+                  + ("   (top-1 misses where another output does not)"
+                     if r["top1_vs_assays"] == "disagree"
+                     and "agree" in (r["conformal_vs_assays"], r["flags_vs_assays"]) else ""),
+                  f"- GtoPdb vs assays: **{r['gtopdb_vs_assays']}**", ""]
         md += block
         if r["entry_name"] in shown and (a.receptor or a.disagreements or len(sel) <= 12):
             print("\n".join(block))

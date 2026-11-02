@@ -9,7 +9,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gq/11  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Martemyanov-FreeGβγ-Nluc: Gq/11, ligand Phys - doi:10.1016/j.celrep.2023.113173
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.9663
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR101  (gpr101_human, Q96P66)
 
@@ -17,7 +20,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.3004
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR12  (gpr12_human, P47775)
 
@@ -25,7 +31,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gi/o|Gs  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=86>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7947
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR132  (gpr132_human, Q9UNW8)
 
@@ -34,7 +43,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **disagree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.1146
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **disagree**, conformal set **agree**, family flags **agree**   (top-1 misses where another output does not)
+- GtoPdb vs assays: **n/a**
 
 ## GPR135  (gpr135_human, Q8IZ08)
 
@@ -43,7 +55,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7495
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR139  (gpr139_human, Q6DWJ6)
 
@@ -52,7 +67,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.4635
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR141  (gpr141_human, Q7Z602)
 
@@ -60,7 +78,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.797
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR142  (gpr142_human, Q7Z601)
 
@@ -69,7 +90,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5207
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR146  (gpr146_human, Q96CH1)
 
@@ -78,7 +102,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.2389
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR148  (gpr148_human, Q8TDV2)
 
@@ -87,7 +114,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.3233
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR149  (gpr149_human, Q86SP6)
 
@@ -96,7 +126,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5595
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR15  (gpr15_human, P49685)
 
@@ -104,7 +137,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=87>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.6237
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR150  (gpr150_human, Q8NGU9)
 
@@ -113,7 +149,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.4461
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR151  (gpr151_human, Q8TDV0)
 
@@ -122,7 +161,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8099
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR152  (gpr152_human, Q8TDT2)
 
@@ -131,7 +173,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.4758
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR153  (gpr153_human, Q6NV75)
 
@@ -140,7 +185,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.1292
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR160  (gpr160_human, Q9UJ42)
 
@@ -149,7 +197,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8315
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR161  (gpr161_human, Q8N6U8)
 
@@ -157,7 +208,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.694
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR162  (gpr162_human, Q16538)
 
@@ -166,7 +220,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7318
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR17  (gpr17_human, Q13304)
 
@@ -174,7 +231,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gi/o, secondary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=88>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7261
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR171  (gpr171_human, O14626)
 
@@ -183,7 +243,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7201
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR173  (gpr173_human, Q9NS66)
 
@@ -192,7 +255,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8845
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR174  (gpr174_human, Q9BXC1)
 
@@ -201,7 +267,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o|Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.312
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR176  (gpr176_human, Q14439)
 
@@ -209,7 +278,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.2101
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR183  (gpr183_human, P32249)
 
@@ -218,7 +290,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: G12/13|Gi/o|Gq/11, ligand Phys - doi:10.7554/eLife.74101
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.0666
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR19  (gpr19_human, Q15760)
 
@@ -227,7 +302,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8077
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR20  (gpr20_human, Q99678)
 
@@ -236,7 +314,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.056
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **disagree**, family flags **disagree**
+- GtoPdb vs assays: **agree**
 
 ## GPR21  (gpr21_human, Q99679)
 
@@ -245,7 +326,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gq/11|Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gq/11|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8933
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR22  (gpr22_human, Q99680)
 
@@ -254,7 +338,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.917
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR25  (gpr25_human, O00155)
 
@@ -263,7 +350,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8839
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR26  (gpr26_human, Q8NDV2)
 
@@ -272,7 +362,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o|Gq/11|Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o|Gq/11|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.071
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR27  (gpr27_human, Q9NS67)
 
@@ -281,7 +374,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **disagree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.376
+- vs GtoPdb: top-1 **disagree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR3  (gpr3_human, P46089)
 
@@ -289,7 +385,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gs  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=83>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8989
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR31  (gpr31_human, O00270)
 
@@ -298,7 +397,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.3216
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR32  (gpr32_human, O75388)
 
@@ -307,7 +409,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.9521
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR33  (gpr33_human, Q49SQ1)
 
@@ -315,7 +420,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gi/o  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=100>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.9816
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR34  (gpr34_human, Q9UPC5)
 
@@ -324,7 +432,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.7122
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR35  (gpr35_human, Q9HC97)
 
@@ -334,7 +445,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Lambert-RGB-GDP_Efficacy: G12/13, ligand Surrogate - doi:10.1073/pnas.1905993116
     - Lambert-RGB-GDP_Econst: none - doi:10.1073/pnas.1905993116 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **disagree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.4887
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **disagree**, conformal set **disagree**, family flags **agree**   (top-1 misses where another output does not)
+- GtoPdb vs assays: **n/a**
 
 ## GPR37  (gpr37_human, O15354)
 
@@ -342,7 +456,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gi/o  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=103>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.9145
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR37L1  (gpr37l1_human, O60883)
 
@@ -351,7 +468,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.932
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR39  (gpr39_human, O43194)
 
@@ -360,7 +480,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: G12/13|Gi/o|Gq/11, ligand Phys - doi:10.7554/eLife.74101
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.6823
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR4  (gpr4_human, P46093)
 
@@ -370,7 +493,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Bouvier-GEMTA: Gi/o|Gq/11|Gs, ligand Phys - doi:10.7554/eLife.74101
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.337
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR42  (gpr42_human, O15529)
 
@@ -378,7 +504,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=228>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8622
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR45  (gpr45_human, Q9Y5Y3)
 
@@ -387,7 +516,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.27
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR50  (gpr50_human, Q13585)
 
@@ -395,7 +527,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.9234
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR52  (gpr52_human, Q9Y2T5)
 
@@ -405,7 +540,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Lambert-RGB-GDP_Econst: Gq/11|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
     - Martemyanov-FreeGβγ-Nluc: Gi/o|Gq/11|Gs, ligand Surr - doi:10.1016/j.celrep.2023.113173
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7855
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR6  (gpr6_human, P46095)
 
@@ -413,7 +551,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary Gi/o|Gs  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=85>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **agree**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7385
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR61  (gpr61_human, Q9BZJ8)
 
@@ -422,7 +563,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **disagree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5582
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **disagree**, conformal set **disagree**, family flags **agree**   (top-1 misses where another output does not)
+- GtoPdb vs assays: **n/a**
 
 ## GPR62  (gpr62_human, Q9BZJ7)
 
@@ -431,7 +575,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o|Gq/11|Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o|Gq/11|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.4521
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR63  (gpr63_human, Q9BZJ6)
 
@@ -440,7 +587,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7123
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR65  (gpr65_human, Q8IYL9)
 
@@ -450,7 +600,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Bouvier-GEMTA: G12/13|Gi/o|Gs, ligand Phys - doi:10.7554/eLife.74101
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **disagree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.003 **top-1 is a coin flip here - do not read it as a claim**
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **disagree**, conformal set **agree**, family flags **agree**   (top-1 misses where another output does not)
+- GtoPdb vs assays: **n/a**
 
 ## GPR68  (gpr68_human, Q15743)
 
@@ -460,7 +613,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Bouvier-GEMTA: G12/13|Gi/o|Gq/11|Gs, ligand Phys - doi:10.7554/eLife.74101
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.1653
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR75  (gpr75_human, O95800)
 
@@ -469,7 +625,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **disagree**, model/assays **agree**, GtoPdb/assays **disagree**
+- top-1 margin over the runner-up: 0.9255
+- vs GtoPdb: top-1 **disagree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **disagree**
 
 ## GPR78  (gpr78_human, Q96P69)
 
@@ -478,7 +637,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.6171
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR82  (gpr82_human, Q96P67)
 
@@ -487,7 +649,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8414
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR83  (gpr83_human, Q9NYM4)
 
@@ -495,7 +660,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=119>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8564
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR84  (gpr84_human, Q9NQS5)
 
@@ -504,7 +672,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: Gi/o, ligand Phys - doi:10.7554/eLife.74101
 
-- agreement: model/GtoPdb **agree**, model/assays **agree**, GtoPdb/assays **agree**
+- top-1 margin over the runner-up: 0.8163
+- vs GtoPdb: top-1 **agree**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **agree**
 
 ## GPR85  (gpr85_human, P60893)
 
@@ -513,7 +684,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7716
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## GPR87  (gpr87_human, Q9BY21)
 
@@ -522,7 +696,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8803
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## GPR88  (gpr88_human, Q9GZN0)
 
@@ -531,7 +708,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8125
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## LGR4  (lgr4_human, Q9BXB1)
 
@@ -539,7 +719,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=147>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.26
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## LGR5  (lgr5_human, O75473)
 
@@ -547,7 +730,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=148>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.1645
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## LGR6  (lgr6_human, Q9HBX8)
 
@@ -555,7 +741,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=149>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.2921
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MAS1  (mas1_human, P04201)
 
@@ -563,7 +752,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7862
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MAS1L  (mas1l_human, P35410)
 
@@ -571,7 +763,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=151>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.3358
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRD  (mrgprd_human, Q8TDS7)
 
@@ -580,7 +775,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.717
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRE  (mrgpre_human, Q86SM8)
 
@@ -589,7 +787,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5143
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRF  (mrgprf_human, Q96AM1)
 
@@ -598,7 +799,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.8709
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRG  (mrgprg_human, Q86SM5)
 
@@ -607,7 +811,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5352
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRX1  (mrgprx1_human, Q96LB2)
 
@@ -615,7 +822,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.3283
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRX2  (mrgprx2_human, Q96LB1)
 
@@ -623,7 +833,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.2559
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRX3  (mrgprx3_human, Q96LB0)
 
@@ -631,7 +844,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.2921
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## MRGPRX4  (mrgprx4_human, Q96LA9)
 
@@ -639,7 +855,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.5191
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
 
 ## P2RY10  (p2ry10_human, O00398)
 
@@ -649,7 +868,10 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
     - Lambert-RGB-GDP_Efficacy: G12/13|Gi/o, ligand Physiological - doi:10.1073/pnas.1905993116
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o - doi:10.1073/pnas.1905993116 **[constitutive activity, no ligand]**
 
-- agreement: model/GtoPdb **n/a**, model/assays **agree**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.1183
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
+- GtoPdb vs assays: **n/a**
 
 ## P2RY8  (p2ry8_human, Q86VZ1)
 
@@ -657,4 +879,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 - **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=164>
 - **assays**: never assayed
 
-- agreement: model/GtoPdb **n/a**, model/assays **n/a**, GtoPdb/assays **n/a**
+- top-1 margin over the runner-up: 0.7691
+- vs GtoPdb: top-1 **n/a**
+- vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
+- GtoPdb vs assays: **n/a**
