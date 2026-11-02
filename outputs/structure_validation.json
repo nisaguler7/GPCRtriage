@@ -1,0 +1,54 @@
+{
+  "n": 18,
+  "n_orphans_with_any_structure": 19,
+  "chance_single_guess": 0.3194444444444444,
+  "sources": {
+    "model top-1": {
+      "n_comparable": 18,
+      "agree": 13,
+      "rate": 0.7222222222222222,
+      "ci95": [
+        0.491,
+        0.875
+      ]
+    },
+    "model flags": {
+      "n_comparable": 18,
+      "agree": 13,
+      "rate": 0.7222222222222222,
+      "ci95": [
+        0.491,
+        0.875
+      ]
+    },
+    "conformal set": {
+      "n_comparable": 18,
+      "agree": 12,
+      "rate": 0.6666666666666666,
+      "ci95": [
+        0.437,
+        0.837
+      ]
+    },
+    "GtoPdb": {
+      "n_comparable": 9,
+      "agree": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.701,
+        1.0
+      ]
+    },
+    "assays": {
+      "n_comparable": 12,
+      "agree": 10,
+      "rate": 0.8333333333333334,
+      "ci95": [
+        0.552,
+        0.953
+      ]
+    }
+  },
+  "unmapped_entities": {},
+  "caveat": "A structure shows one complex that was engineered to form, so an observed partner means 'can bind', not 'only binds'; absence from the PDB is not evidence against a family. n=18, so quote the intervals."
+}

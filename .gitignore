@@ -54,3 +54,5 @@ outputs/*
 # The representations the evidence report's homology agent searches: a few megabytes, written from
 # the feature store by `python -m data.report_bundle`. Listed last so it survives the *.npz rule.
 !outputs/report_bundle.npz
+!outputs/structure_validation.json
+!outputs/structure_validation.csv

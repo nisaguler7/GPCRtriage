@@ -69,6 +69,21 @@ def assay_rows(acc: str) -> pd.DataFrame:
     return e[e["uniprot_id"] == acc].copy()
 
 
+def structure_observations() -> dict:
+    """{entry_name: (families observed, 'Gs: 8U8F,8WW2; ...')} from evaluate_structures.py.
+
+    A fourth source, and the only one that observes the partner rather than inferring or measuring
+    it. Written by evaluate_structures.py; absent until that has been run.
+    """
+    p = OUTPUT_DIR / "structure_validation.csv"
+    if not p.exists():
+        return {}
+    s = pd.read_csv(p)
+    return {r["entry_name"]: (set(str(r["observed"]).split("|")) - {"", "nan"},
+                              str(r["observed_pdb"] or ""))
+            for _, r in s.iterrows()}
+
+
 def _agree(a: set, b: set) -> str:
     if not a or not b:
         return "n/a"
@@ -88,6 +103,7 @@ def main(a):
             "GPCR-G_protein_couplings.xlsx")
 
     gto = gtopdb_annotation(xlsx)
+    struct = structure_observations()
     acc_of = {o["entry_name"]: o["accession"] for o in load_orphan_list()}
     exp_all = pd.read_csv(EXP_PATH) if EXP_PATH.exists() else pd.DataFrame()
     pred = pd.read_csv(PRED_PATH)
@@ -132,6 +148,7 @@ def main(a):
         # detection as a negative label. Keep them apart in the output too.
         status = ("never_assayed" if not assays else
                   "detected" if det else "assayed_nothing_detected")
+        sobs, spdb = struct.get(name, (set(), ""))
         wide.append({
             "entry_name": name, "gene": gene, "uniprot_id": acc,
             "model_prediction": "|".join(sorted(model)), "model_tier": int(p["tier"]),
@@ -141,6 +158,8 @@ def main(a):
             "gtopdb_primary": "|".join(sorted(gprim)) or "",
             "gtopdb_secondary": "|".join(sorted(gsec)) or "",
             "gtopdb_family": g.get("family", ""), "gtopdb_url": g.get("url", ""),
+            "structure_observed": "|".join(sorted(sobs)) or "", "structure_pdb": spdb,
+            "structure_vs_top1": _agree(model, sobs),
             "assay_detected": "|".join(sorted(det)) or "", "assay_status": status,
             "assay_n_measurements": len(assays), "assay_n_labs": len(labs),
             "assay_n_ligand_stimulated": len(stimulated),
@@ -223,6 +242,11 @@ def main(a):
                  f"- **model**: {r['model_prediction']}  (tier {r['model_tier']}, confidence "
                  f"{r['model_confidence']}, conformal set {{{r['model_conformal_set']}}}, "
                  f"family flags {r['model_family_flags'] or 'none'})",
+                 f"- **structure**: "
+                 + (f"{r['structure_observed']} OBSERVED in a complex - {r['structure_pdb']}"
+                    if r["structure_observed"] else "no G protein complex structure")
+                 + ("   (one engineered complex per structure: 'can bind', not 'only binds')"
+                    if r["structure_observed"] else ""),
                  f"- **GtoPdb**: primary {r['gtopdb_primary'] or 'not annotated'}"
                  + (f", secondary {r['gtopdb_secondary']}" if r["gtopdb_secondary"] else "")
                  + (f"  <{r['gtopdb_url']}>" if r["gtopdb_url"] else ""),
