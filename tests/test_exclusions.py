@@ -63,7 +63,7 @@ if resolved.exists():
 
 # 4. the artefacts a reader or the application would take a prediction from
 for name in ("orphan_predictions.csv", "orphan_family_shortlist.csv", "external_validation.csv",
-             "retrospective.csv"):
+             "retrospective.csv", "orphan_gtopdb_validation.csv"):
     p = OUTPUT_DIR / name
     if not p.exists():
         continue

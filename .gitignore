@@ -41,6 +41,8 @@ outputs/*
 !outputs/external_validation.json
 !outputs/support_sensitivity.json
 !outputs/pairwise_separability.json
+!outputs/orphan_gtopdb_validation.json
+!outputs/orphan_gtopdb_validation.csv
 # utils/fusion.py reads this at inference: without it the tier-1 homology condition is skipped, so a
 # fresh clone must have it.
 !outputs/tier_threshold.json

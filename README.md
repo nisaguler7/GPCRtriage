@@ -37,10 +37,21 @@ defensible claim is "this representation is reasonable", not "this representatio
   Both are in the pre-declared main set; they overlap by only ~4 of 10 residues, so neither replaces
   the other. `python -m data.audit_contact_positions` reports that overlap and whether every position
   resolved in the GPCRdb numbering.
-* `python evaluate_retrospective.py`  - time-split validation: fit on an archived label snapshot
-  (`data/label_snapshot_<YEAR>.csv`) and score on the receptors curated only afterwards. Needs a real
-  archived GtoPdb/GproteinDb release; the script prints how to build one and refuses to guess. Also
-  reports label churn between the snapshot and today.
+* `python evaluate_orphan_gtopdb.py`  - held-out validation that needs no snapshot. In GtoPdb
+  "orphan" means no known endogenous **ligand**, not unknown coupling: 17 of our 76 orphans carry a
+  curated primary transducer while still sitting in the orphan family. They are excluded from
+  training, so they are already held out. Strict hit **0.824, CI95 [0.59, 0.94]** (n=17) against the
+  trivial always-Gi/o rule at **0.647, CI95 [0.41, 0.83]** - above it, but the intervals overlap, so
+  encouraging rather than decisive, and the script says so itself. Tier 1 scores 0.875 (n=8) and
+  tier 2 0.750 (n=8). Not independent of `evaluate_external.py`: 11 of the 17 also appear in
+  `data/experimental_coupling.csv`, which the script counts and prints. The most informative row is
+  the failure - GPR75, tier 1, confidence 0.950, predicted Gi/o where GtoPdb says Gq/11.
+* `python evaluate_retrospective.py`  - time-split validation against an archived label snapshot.
+  **Not possible with GtoPdb data, and that is measured**: GPCRdb's git history does hold archived
+  coupling files back to 2016, but against the 2019-04-04 snapshot the blind set is 0 and not one of
+  the 184 shared receptors changed its primary coupling set in seven and a half years. The script's
+  docstring lists the exact paths and commits so nobody repeats the search. Kept for a future source
+  whose labels do grow.
 * `python evaluate_external.py`       - orphan predictions vs. experimental coupling assays.
 * `python -m models.tier_threshold`   - tries to learn tier 1's homology cut from cross-validation and
   writes `outputs/tier_threshold.json`. Run it after `train.py` and BEFORE `predict_orphans.py`, and

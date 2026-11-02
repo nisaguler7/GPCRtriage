@@ -1,0 +1,56 @@
+{
+  "n": 17,
+  "xlsx": "GPCR-G_protein_couplings.xlsx",
+  "strict_hit": 0.8235294117647058,
+  "strict_hit_ci95": [
+    0.59,
+    0.938
+  ],
+  "lenient_hit": 0.8823529411764706,
+  "lenient_hit_ci95": [
+    0.657,
+    0.967
+  ],
+  "conformal_overlap": 0.8235294117647058,
+  "flag_overlap": 0.7647058823529411,
+  "chance_random_guess": 0.3235294117647059,
+  "always_Gi/o": 0.6470588235294118,
+  "always_Gi/o_ci95": [
+    0.413,
+    0.827
+  ],
+  "beats_always_Gi/o": true,
+  "by_tier": {
+    "1": {
+      "n": 8,
+      "strict_hit": 0.875,
+      "strict_hit_ci95": [
+        0.529,
+        0.978
+      ]
+    },
+    "2": {
+      "n": 8,
+      "strict_hit": 0.75,
+      "strict_hit_ci95": [
+        0.409,
+        0.929
+      ]
+    },
+    "3": {
+      "n": 1,
+      "strict_hit": 1.0,
+      "strict_hit_ci95": [
+        0.207,
+        1.0
+      ]
+    }
+  },
+  "independence": {
+    "available": true,
+    "n_scored": 17,
+    "n_also_in_experimental": 11,
+    "fraction": 0.647
+  },
+  "caveat": "GtoPdb curates these annotations from published work and data/experimental_coupling.csv holds some of the same datasets, so this test is not fully independent of evaluate_external.py. With n around 17 the Wilson interval overlaps the always-Gi/o baseline; report the interval, not the point."
+}

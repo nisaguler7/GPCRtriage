@@ -2,6 +2,38 @@
 evaluate_retrospective.py - time-split validation: train on a PAST label snapshot, score on the
 receptors whose coupling was curated only afterwards.
 
+!! THIS TEST IS NOT POSSIBLE WITH GtoPdb DATA. Measured, not assumed - do not repeat the search. !!
+
+    GPCRdb keeps its data in a public git repository, so archived coupling files are recoverable:
+      github.com/protwis/gpcrdb_data (blobless clone: --filter=blob:none --no-checkout, ~1.4 MB)
+        g_protein_data/160512_Gprotein_crossclass.csv     2016-05
+        g_protein_data/171001_Gprotein_crossclass.csv     2017-10-05  b375020
+        g_protein_data/190401_iuphar_coupling_data.csv    2019-04-04  706b30b   <- removed in ea1a855
+        g_protein_data/200416_iuphar_coupling_data.csv    2020-04-16
+        g_protein_data/GPCR-G_protein_couplings.xlsx      2021-09-01 onwards    ea1a855
+    The 2019 and 2020 CSVs are ideal in form: EntryName already matches our entry_name, and
+    PrimaryTransducer/SecondaryTransducer are the free-text GtoPdb strings that
+    data.fetch_verified_labels.map_transduction already parses, so no new mapping is needed.
+
+    But against the 2019-04-04 snapshot (and identically against 2020-04-16):
+        known Class A, non-orphan, mappable primary, THEN : 185
+        labelled today                                    : 184
+        BLIND SET (labelled today, unknown then)          : 0
+        primary coupling changed, compared as SETS         : 0 / 184
+    GtoPdb's Class A primary coupling annotation has not moved in seven and a half years. The blind
+    set is empty for every available snapshot, so there is nothing to score. Note the labels must be
+    compared as sets: 'Gq/11|Gi/o' -> 'Gi/o|Gq/11' is a reordering, and comparing strings makes 29
+    receptors look like they changed when none did. Entry names also need care across that span -
+    GPCRdb used gp101_human where we use gpr101_human.
+
+    Two consequences worth reporting rather than hiding:
+      * the labels are not a moving target, so these results will not drift with the source version,
+        and the label-churn check below (the ChEMBL v21/v27/v35 analogue) has nothing to report;
+      * there is correspondingly no "future" data from this source to validate against.
+    evaluate_orphan_gtopdb.py took over the purpose instead: GtoPdb annotates a primary coupling for
+    17 of our orphans, which are excluded from training and therefore held out already - no snapshot
+    required. The script below is kept for a future source whose labels DO grow.
+
     python evaluate_retrospective.py                       # auto-discovers data/label_snapshot_*.csv
     python evaluate_retrospective.py --snapshot data/label_snapshot_2018.csv
     python evaluate_retrospective.py --axis lr|ml          # logistic axis (default) or XGBoost+homology
