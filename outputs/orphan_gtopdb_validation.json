@@ -46,11 +46,12 @@
       ]
     }
   },
-  "independence": {
-    "available": true,
-    "n_scored": 17,
-    "n_also_in_experimental": 11,
-    "fraction": 0.647
+  "assay_verdicts": {
+    "no_assay_data": 8,
+    "backs_both": 8,
+    "backs_model": 1
   },
-  "caveat": "GtoPdb curates these annotations from published work and data/experimental_coupling.csv holds some of the same datasets, so this test is not fully independent of evaluate_external.py. With n around 17 the Wilson interval overlaps the always-Gi/o baseline; report the interval, not the point."
+  "n_with_assay_data": 9,
+  "contested_misses": 1,
+  "caveat": "GtoPdb curates these annotations from published work and data/experimental_coupling.csv holds some of the same datasets, so this test is not fully independent of evaluate_external.py - n_with_assay_data says how many receptors the two share. With n around 17 the Wilson interval overlaps the always-Gi/o baseline; report the interval, not the point. A miss whose assay_verdict is backs_model is a contested receptor, not a model error."
 }

@@ -69,19 +69,33 @@ def gtopdb_orphan_truth(xlsx: Path, orphan_names: set[str]) -> dict:
     return out
 
 
-def experimental_overlap(names: set[str]) -> dict:
-    """How many of the scored orphans also appear in data/experimental_coupling.csv (which
-    evaluate_external.py scores against), so the two tests' overlap is stated, not assumed."""
+def assay_detections() -> dict:
+    """{uniprot_id: set of families any assay detected} from data/experimental_coupling.csv."""
     p = DATA_DIR / "experimental_coupling.csv"
     if not p.exists():
-        return {"available": False}
+        return {}
     exp = pd.read_csv(p)
-    from data.data_fetcher import load_orphan_list
-    acc = {o["entry_name"]: o["accession"] for o in load_orphan_list()}
-    want = {acc[n] for n in names if acc.get(n)}
-    present = set(exp.loc[exp["is_orphan"] == True, "uniprot_id"]) & want      # noqa: E712
-    return {"available": True, "n_scored": len(names), "n_also_in_experimental": len(present),
-            "fraction": round(len(present) / max(len(names), 1), 3)}
+    out = {}
+    for acc, g in exp.groupby("uniprot_id"):
+        det = {c for c in GPROTEIN_CLASSES if (g[c] == 1).any()}
+        if det:
+            out[acc] = det
+    return out
+
+
+def _verdict(pred: str, prim: set, det: set | None) -> str:
+    """Does the assay data back the model, GtoPdb, both or neither?
+
+    A 'miss' against GtoPdb is only a model error if something independent agrees with GtoPdb. GPR75
+    is the case that forced this column: the model called Gi/o at confidence 0.950, GtoPdb curates
+    Gq/11, and the assay data in this project reports Gi/o - so the receptor is contested, not simply
+    predicted wrongly. Reporting a bare hit rate would have hidden that.
+    """
+    if not det:
+        return "no_assay_data"
+    m, g = pred in det, bool(prim & det)
+    return ("backs_both" if m and g else "backs_model" if m else
+            "backs_gtopdb" if g else "backs_neither")
 
 
 def main(a):
@@ -97,7 +111,10 @@ def main(a):
     if not PRED_PATH.exists():
         raise SystemExit(f"{PRED_PATH} not found. Run `python predict_orphans.py` first.")
 
-    orphan_names = {o["entry_name"] for o in load_orphan_list()}
+    orphans = load_orphan_list()
+    orphan_names = {o["entry_name"] for o in orphans}
+    acc_of = {o["entry_name"]: o["accession"] for o in orphans}
+    det_of = assay_detections()
     truth = gtopdb_orphan_truth(xlsx, orphan_names)
     pred = pd.read_csv(PRED_PATH)
     pred = pred[pred["status"] == "predicted"].set_index("entry_name")
@@ -112,7 +129,10 @@ def main(a):
         cls = str(p["predicted_class"])
         cset = {c for c in GPROTEIN_CLASSES if c in str(p["conformal_set"])}
         cand = {c for c in GPROTEIN_CLASSES if c in str(p.get("family_candidates", "") or "")}
+        det = det_of.get(acc_of.get(name, ""), set())
         rows.append({"entry_name": name, "gene": p["gene"], "tier": int(p["tier"]),
+                     "assay_detected": "|".join(sorted(det)),
+                     "assay_verdict": _verdict(cls, prim, det),
                      "predicted": cls, "confidence": round(float(p["confidence"]), 4),
                      "gtopdb_primary": "|".join(sorted(prim)),
                      "gtopdb_secondary": "|".join(sorted(sec)),
@@ -141,11 +161,15 @@ def main(a):
         "by_tier": {int(t): {"n": len(g), "strict_hit": float(g["strict_hit"].mean()),
                              "strict_hit_ci95": wilson(int(g["strict_hit"].sum()), len(g))}
                     for t, g in d.groupby("tier")},
-        "independence": experimental_overlap(set(d["entry_name"])),
+        "assay_verdicts": {k: int(v) for k, v in d["assay_verdict"].value_counts().items()},
+        "n_with_assay_data": int((d["assay_verdict"] != "no_assay_data").sum()),
+        "contested_misses": int(((~d["strict_hit"]) & (d["assay_verdict"] == "backs_model")).sum()),
         "caveat": ("GtoPdb curates these annotations from published work and "
                    "data/experimental_coupling.csv holds some of the same datasets, so this test is "
-                   "not fully independent of evaluate_external.py. With n around 17 the Wilson "
-                   "interval overlaps the always-Gi/o baseline; report the interval, not the point."),
+                   "not fully independent of evaluate_external.py - n_with_assay_data says how many "
+                   "receptors the two share. With n around 17 the Wilson interval overlaps the "
+                   "always-Gi/o baseline; report the interval, not the point. A miss whose "
+                   "assay_verdict is backs_model is a contested receptor, not a model error."),
     }
     OUTPUT_DIR.mkdir(exist_ok=True)
     d.to_csv(OUTPUT_DIR / "orphan_gtopdb_validation.csv", index=False)
@@ -177,14 +201,21 @@ def main(a):
     if len(wrong):
         print("\nmisses, most confident first:")
         for r in wrong.itertuples():
+            note = ("   (it is GtoPdb's SECONDARY)" if r.lenient_hit else "")
+            if r.assay_verdict == "backs_model":
+                note += "   (CONTESTED: the assay data reports what the model predicted)"
+            elif r.assay_verdict == "backs_gtopdb":
+                note += "   (the assay data agrees with GtoPdb: a real model error)"
             print(f"  {r.gene:<10} tier {r.tier}  predicted {r.predicted:<7} "
-                  f"GtoPdb {r.gtopdb_primary:<22} confidence {r.confidence:.3f}"
-                  + ("   (it is GtoPdb's SECONDARY)" if r.lenient_hit else ""))
-    ind = s["independence"]
-    if ind.get("available"):
-        print(f"\nindependence: {ind['n_also_in_experimental']}/{ind['n_scored']} of these receptors "
-              f"also appear in data/experimental_coupling.csv, which evaluate_external.py scores "
-              f"against - the two tests are not independent.")
+                  f"GtoPdb {r.gtopdb_primary:<22} assays {r.assay_detected or '-':<10} "
+                  f"confidence {r.confidence:.3f}{note}")
+    print(f"\nassay cross-check: {s['assay_verdicts']}")
+    print(f"  {s['n_with_assay_data']}/{n} of these receptors also have assay data, so this test is "
+          "NOT independent of evaluate_external.py.")
+    if s["contested_misses"]:
+        print(f"  {s['contested_misses']} of the {int((~d['strict_hit']).sum())} misses are CONTESTED "
+              "- the assay data reports the model's class, not GtoPdb's. The strict hit rate above "
+              "treats them as errors, so it is a lower bound.")
     print(f"\n-> {OUTPUT_DIR / 'orphan_gtopdb_validation.csv'}")
     print(f"-> {OUTPUT_DIR / 'orphan_gtopdb_validation.json'}")
 

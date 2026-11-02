@@ -43,9 +43,15 @@ defensible claim is "this representation is reasonable", not "this representatio
   training, so they are already held out. Strict hit **0.824, CI95 [0.59, 0.94]** (n=17) against the
   trivial always-Gi/o rule at **0.647, CI95 [0.41, 0.83]** - above it, but the intervals overlap, so
   encouraging rather than decisive, and the script says so itself. Tier 1 scores 0.875 (n=8) and
-  tier 2 0.750 (n=8). Not independent of `evaluate_external.py`: 11 of the 17 also appear in
-  `data/experimental_coupling.csv`, which the script counts and prints. The most informative row is
-  the failure - GPR75, tier 1, confidence 0.950, predicted Gi/o where GtoPdb says Gq/11.
+  tier 2 0.750 (n=8). Not independent of `evaluate_external.py`: 9 of the 17 also carry assay
+  detections in `data/experimental_coupling.csv`, which the script counts and prints.
+
+  The script cross-checks every receptor against that assay data, because a miss against GtoPdb is
+  only a model error if something independent agrees with GtoPdb. Of the three misses, **one is
+  contested** - GPR75, tier 1, confidence 0.950, predicted Gi/o where GtoPdb curates Gq/11 but the
+  assay data in this project reports **Gi/o** - and the other two have no assay data at all, so they
+  are unadjudicated. **No miss is confirmed as a model error by independent data**, which makes 0.824
+  a lower bound. Report it that way; do not present GPR75 as a confident failure.
 * `python evaluate_retrospective.py`  - time-split validation against an archived label snapshot.
   **Not possible with GtoPdb data, and that is measured**: GPCRdb's git history does hold archived
   coupling files back to 2016, but against the 2019-04-04 snapshot the blind set is 0 and not one of
