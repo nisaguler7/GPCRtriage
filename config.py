@@ -107,6 +107,13 @@ PSEUDO_LABEL_SIM_THRESHOLD = 0.85
 CONFIDENCE_HIGH_THRESHOLD  = 0.75
 CONFORMAL_ALPHA            = 0.1
 CONFORMAL_MIN_CALIB        = 30   # refuse to calibrate on fewer labelled receptors
+# A family is flagged for a receptor only if its CALIBRATED score clears the threshold whose
+# out-of-fold false-positive rate is at most this. Declared in advance, and it replaced a Youden
+# threshold (max TPR-FPR): Youden ignores the base rate, and models/family_calibration.py measured
+# the consequence - at the Youden point the Gq/11 flag had precision 0.62 against a 0.63 base rate
+# and G12/13 0.20 against 0.18, i.e. no information, while Gi/o admitted half the negatives
+# (FPR 0.51). Controlling the false-positive rate makes a flag rarer but meaningful.
+FAMILY_FLAG_MAX_FPR        = 0.10
 HOMOLOGY_TOP_K             = 5
 
 # ── Language model for the evidence-report layer ───────────────────────────────

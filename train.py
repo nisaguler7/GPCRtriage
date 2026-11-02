@@ -119,10 +119,15 @@ def main(a):
     heads.save()
     summary["multilabel"] = {"n_positives": dict(zip(GPROTEIN_CLASSES, P.sum(0).astype(int).tolist())),
                              "n_experimental_only": int(((st["Yexp"] > 0) & ((Y + Ys) == 0)).sum()),
-                             "families": mlab["metrics"]}
+                             "families": mlab["metrics"],
+                             "families_calibrated": mlab.get("metrics_calibrated"),
+                             "flag_rule": (f"calibrated score >= the threshold whose out-of-fold FPR is "
+                                           f"within config.FAMILY_FLAG_MAX_FPR, and CV AUROC above the "
+                                           f"family's permutation null")}
     print("[multilabel] positives per family:", summary["multilabel"]["n_positives"],
           "| experimental-only positives (not curated in GtoPdb):", summary["multilabel"]["n_experimental_only"])
-    print(format_multilabel(mlab["metrics"]))
+    # the calibrated metrics carry the operating point actually used for flagging
+    print(format_multilabel(mlab.get("metrics_calibrated", mlab["metrics"])))
     print("[multilabel] families flagged for orphans:", [GPROTEIN_CLASSES[c] for c in heads.thresholds],
           "| never flagged (no CV signal):", heads.unflagged)
 
@@ -188,7 +193,7 @@ def main(a):
     print("\n########## PRIMARY RESULT: per-family (multi-label) ##########")
     print("This is the headline. It is the only view that can express a receptor coupling to several")
     print("G proteins (29 of the labelled receptors do) and the only one in which G12/13 exists at all.")
-    print(format_multilabel(mlab["metrics"]))
+    print(format_multilabel(mlab.get("metrics_calibrated", mlab["metrics"])))
     cf = summary.get("conformal", {})
     if cf:
         print(f"conformal sets: empirical coverage {cf.get('coverage_mean', float('nan')):.3f} "

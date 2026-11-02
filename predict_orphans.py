@@ -102,7 +102,8 @@ def main():
     print("\n--- PRIMARY: per-family flags (the result) ---")
     print("A receptor can be flagged for several families, which is what the biology does and what a "
           "single class cannot say.")
-    print("flagged per family (score >= the CV Youden threshold, flagged families only):",
+    print("flagged per family (calibrated score >= the FPR-controlled CV threshold; "
+          "families with no CV signal are never flagged):",
           {n: int(ok["family_candidates"].fillna("").str.contains(n, regex=False).sum())
            for n in GPROTEIN_CLASSES})
     print("mean conformal set size:", round(float(

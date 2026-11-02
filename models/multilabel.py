@@ -6,9 +6,16 @@ be flagged for several - which is what the biology does: 29 of the 184 labelled 
 than one primary coupling, and one has all four. It is also the only view in which G12/13 exists,
 because no receptor has G12/13 as its ONLY primary coupling and a top-1 argmax therefore can never
 emit it (models/evaluation.py, primary_class / metrics).
-Measured against the assay data on the orphans, the family flags overlap 26 of 28 receptors where
-the top-1 argmax manages 24 and the conformal set 25, and no receptor is missed by all three
-(evidence_table.py). Report these numbers; report top-1 beside them as a convenience, never alone.
+Against the assay data on the orphans the flags overlap 26 of 28 receptors, top-1 24 and the
+conformal set 25, with none missed by all three - but that is NOT a quality ranking: per family
+named, top-1 is the most efficient, and the conformal set's 25 is not above chance (evidence_table.py
+and the README carry the permutation test). The case for this module being primary is structural, not
+that number. Report these numbers; report top-1 beside them as a convenience, never alone.
+
+The heads are CALIBRATED: class_weight='balanced' leaves the raw scores far from the base rate
+(ECE 0.19-0.36 before calibration), so FamilyHeads.calibrate fits a per-family isotonic map on the
+out-of-fold scores and flagging uses an FPR-controlled threshold instead of Youden. See
+models/family_calibration.py for the measurement and config.FAMILY_FLAG_MAX_FPR for the budget.
 
 Multi-label "family heads": one independent binary classifier per G protein family
 (does this receptor couple to Gs? Gi/o? Gq/11? G12/13?). A receptor can couple to several families, so
@@ -28,7 +35,8 @@ import joblib
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from config import MODEL_DIR, GPROTEIN_CLASSES, NUM_CLASSES, RANDOM_SEED
+from config import (MODEL_DIR, GPROTEIN_CLASSES, NUM_CLASSES, RANDOM_SEED,
+                    FAMILY_FLAG_MAX_FPR)
 
 HEADS_PATH = MODEL_DIR / "family_heads.pkl"
 
@@ -41,6 +49,7 @@ class FamilyHeads:
     def __init__(self, C: float = 0.3, min_pos: int = 3):
         self.C, self.min_pos = C, min_pos
         self.sc, self.models, self.prior, self.thresholds = None, {}, None, {}
+        self.calibrators = {}
 
     def fit(self, X: np.ndarray, P: np.ndarray):
         from sklearn.linear_model import LogisticRegression
@@ -56,12 +65,39 @@ class FamilyHeads:
                 self.models[c] = m.fit(Z, y)
         return self
 
-    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+    def calibrate(self, oof: np.ndarray, P: np.ndarray, min_each: int = 8):
+        """Fit a per-family isotonic map on OUT-OF-FOLD scores.
+
+        The raw heads use class_weight='balanced', so their scores are deliberately not calibrated to
+        the base rate; models/family_calibration.py measured ECE 0.19-0.36. Isotonic must be fitted on
+        out-of-fold scores, never on in-sample ones - on training scores it would be near-perfect and
+        useless. Isotonic is monotone, so AUROC and the permutation-null comparison are unchanged by
+        it; only the probability scale and the thresholds move.
+        """
+        from sklearn.isotonic import IsotonicRegression
+        self.calibrators = {}
+        for c in range(P.shape[1]):
+            y = (P[:, c] > 0).astype(float)
+            if y.sum() >= min_each and (1.0 - y).sum() >= min_each:
+                self.calibrators[c] = IsotonicRegression(
+                    out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(oof[:, c], y)
+        return self
+
+    def apply_calibration(self, raw: np.ndarray) -> np.ndarray:
+        """Map raw head scores through the fitted isotonic maps (identity where none was fitted)."""
+        out = np.asarray(raw, dtype=float).copy()
+        for c, iso in self.calibrators.items():
+            out[:, c] = iso.predict(out[:, c])
+        return out
+
+    def predict_proba(self, X: np.ndarray, calibrated: bool = True) -> np.ndarray:
+        """Calibrated per-family probabilities. calibrated=False returns the raw head scores, which
+        is what multilabel_cv needs from a fold-fitted head (it has no calibrators yet anyway)."""
         Z = self.sc.transform(X)
         out = np.tile(self.prior, (len(X), 1)).astype(float)
         for c, m in self.models.items():
             out[:, c] = m.predict_proba(Z)[:, 1]
-        return out
+        return self.apply_calibration(out) if calibrated else out
 
     def save(self, path: Path = HEADS_PATH):
         joblib.dump(self, path)
@@ -104,7 +140,25 @@ def _family_metrics(oof: np.ndarray, P: np.ndarray, n_perm: int = 200) -> dict:
             prec_j = float((predj & y).sum() / max(predj.sum(), 1))
         else:
             prec_j = float("nan")
+        # The threshold that FLAGS: the highest-TPR point whose out-of-fold FPR is within the
+        # declared config.FAMILY_FLAG_MAX_FPR. Youden maximises TPR-FPR and ignores the base rate,
+        # which is how Gq/11 and G12/13 ended up with flags at their own prevalence.
+        ok = np.flatnonzero(fpr <= FAMILY_FLAG_MAX_FPR)
+        t_ctl = None
+        if len(ok):
+            kc = int(ok[np.argmax(tpr[ok])])
+            if np.isfinite(thr[kc]) and tpr[kc] > 0:
+                t_ctl = float(thr[kc])
+        if t_ctl is not None:
+            predc = oof[:, c] >= t_ctl
+            prec_c = float((predc & y).sum() / max(predc.sum(), 1))
+            tpr_c, fpr_c = float(tpr[kc]), float(fpr[kc])
+        else:
+            prec_c = tpr_c = fpr_c = float("nan")
         out[name] = {"n_pos": int(y.sum()), "prevalence": float(y.mean()), "auroc": auc,
+                     "fpr_controlled_threshold": t_ctl, "max_fpr": FAMILY_FLAG_MAX_FPR,
+                     "tpr_at_fpr": tpr_c, "fpr_at_fpr": fpr_c, "precision_at_fpr": prec_c,
+                     "enrichment_at_fpr": float(prec_c / y.mean()) if t_ctl is not None else float("nan"),
                      "youden_threshold": tj, "tpr_at_youden": float(tpr[k]), "fpr_at_youden": float(fpr[k]),
                      "precision_at_youden": prec_j, "enrichment_at_youden": float(prec_j / y.mean()) if tj is not None else float("nan"),
                      "auroc_null95": float(np.percentile(null, 95)), "ap": ap,
@@ -126,35 +180,61 @@ def multilabel_cv(X: np.ndarray, P: np.ndarray, Y_primary: np.ndarray, groups: n
 
 
 def format_multilabel(m: dict) -> str:
+    """m: the metrics dict. Pass mlab['metrics_calibrated'] to see the operating point actually used."""
     lines = [f"{'family':<8}{'n_pos':>6}{'prev':>7}{'AUROC':>8}{'null95':>8}{'AP':>7}{'AP/prev':>9}"
-             f"{'thrJ':>7}{'TPR':>6}{'FPR':>6}{'prec':>6}{'enrich':>8}"]
+             f"{'thr':>7}{'TPR':>6}{'FPR':>6}{'prec':>6}{'enrich':>8}"]
     for k, v in m.items():
         flag = "" if v["auroc"] > v["auroc_null95"] else "  [NOT above chance: not flagged]"
-        tj = v.get("youden_threshold")
+        t = v.get("fpr_controlled_threshold")
+        if t is None and v["auroc"] > v["auroc_null95"]:
+            flag = f"  [no threshold keeps FPR <= {v.get('max_fpr', float('nan')):.2f}: not flagged]"
         lines.append(f"{k:<8}{v['n_pos']:>6}{v['prevalence']:>7.2f}{v['auroc']:>8.2f}{v['auroc_null95']:>8.2f}"
                      f"{v['ap']:>7.2f}{v['ap_lift']:>9.2f}"
-                     f"{(tj if tj is not None else float('nan')):>7.2f}{v.get('tpr_at_youden', float('nan')):>6.2f}"
-                     f"{v.get('fpr_at_youden', float('nan')):>6.2f}{v.get('precision_at_youden', float('nan')):>6.2f}"
-                     f"{v.get('enrichment_at_youden', float('nan')):>8.2f}{flag}")
-    lines.append("thrJ = Youden threshold (max TPR-FPR) on out-of-fold scores; prec = precision at thrJ; "
-                 "enrich = prec / prevalence (>1 means the flag is enriched over the base rate)")
+                     f"{(t if t is not None else float('nan')):>7.2f}{v.get('tpr_at_fpr', float('nan')):>6.2f}"
+                     f"{v.get('fpr_at_fpr', float('nan')):>6.2f}{v.get('precision_at_fpr', float('nan')):>6.2f}"
+                     f"{v.get('enrichment_at_fpr', float('nan')):>8.2f}{flag}")
+    lines.append(f"thr = the threshold whose out-of-fold FPR is within config.FAMILY_FLAG_MAX_FPR, at the "
+                 f"highest TPR available there (it replaced a Youden threshold, which ignores the base "
+                 f"rate); prec = precision at thr; enrich = prec / prevalence, and enrich <= 1 means the "
+                 f"flag says nothing beyond the base rate.")
     return "\n".join(lines)
 
 
 def fit_heads(X: np.ndarray, P: np.ndarray, Y: np.ndarray, G: np.ndarray, n_splits: int, repeats: int):
-    """Grouped CV, final fit on all labelled receptors, candidate thresholds. A family is FLAGGED for an orphan
-    only if its CV AUROC exceeds the permutation null (95th percentile) and the orphan's score reaches the
-    Youden threshold; families without CV signal are never flagged. -> (heads, multilabel_cv result)"""
+    """Grouped CV, final fit on all labelled receptors, isotonic calibration, flagging thresholds.
+
+    A family is FLAGGED for an orphan only if (a) its CV AUROC exceeds its own permutation null and
+    (b) the orphan's CALIBRATED score clears the threshold whose out-of-fold false-positive rate is
+    within config.FAMILY_FLAG_MAX_FPR. Families without CV signal, or with no threshold that keeps
+    any true positives inside that FPR budget, are never flagged.
+
+    Order matters: the isotonic maps are fitted on the out-of-fold scores, and the thresholds are then
+    read off the CALIBRATED out-of-fold scores - which is the same scale predict_proba returns, so
+    downstream comparisons stay valid.
+
+    Which AUROC to quote: the RAW one, from mlab['metrics']. Isotonic is monotone and so preserves
+    the ranking, but it maps scores onto plateaus, and those ties shift roc_auc_score slightly (here
+    Gs 0.81 -> 0.83, G12/13 0.71 -> 0.76). That shift is an artefact of tie handling, not better
+    ranking, so the raw figure is the honest one for "does this family rank above its null"; the
+    calibrated metrics are for the operating point. -> (heads, multilabel_cv result)
+    """
     mlab = multilabel_cv(X, P, Y, G, n_splits, repeats)
     heads = FamilyHeads().fit(X, P)
+    heads.calibrate(mlab["oof"], P)
+    cal = heads.apply_calibration(mlab["oof"])
+    mlab["oof_calibrated"] = cal
+    mlab["metrics_calibrated"] = _family_metrics(cal, P)
     heads.thresholds, heads.unflagged = {}, []
     for c, name in enumerate(GPROTEIN_CLASSES):
-        m = mlab["metrics"].get(name)
-        if m and m["auroc"] > m["auroc_null95"] and m.get("youden_threshold") is not None:
-            heads.thresholds[c] = m["youden_threshold"]
+        raw, m = mlab["metrics"].get(name), mlab["metrics_calibrated"].get(name)
+        above_null = bool(raw and raw["auroc"] > raw["auroc_null95"])
+        t = m.get("fpr_controlled_threshold") if m else None
+        if above_null and t is not None:
+            heads.thresholds[c] = t
         else:
             heads.unflagged.append(name)
     heads.cv_metrics = mlab["metrics"]
+    heads.cv_metrics_calibrated = mlab["metrics_calibrated"]
     return heads, mlab
 
 
@@ -184,9 +264,16 @@ if __name__ == "__main__":
         from models import multilabel as _ml
         heads, mlab = _ml.fit_heads(st["no_embs"], P, st["Y"], st["groups"], CV_FOLDS, CV_REPEATS)
         heads.save()
-        print(format_multilabel(mlab["metrics"]))
+        # metrics_calibrated, not metrics: the thresholds stored on `heads` live on the calibrated
+        # scale, so printing the raw-scale table here showed a different (meaningless) threshold -
+        # Gi/o read 1.00 while the one actually in use is 0.86.
+        print(format_multilabel(mlab["metrics_calibrated"]))
         print("flagged families (CV AUROC above null):", [GPROTEIN_CLASSES[c] for c in heads.thresholds],
               "| never flagged:", heads.unflagged)
         print(f"-> {HEADS_PATH}  (run `python predict_orphans.py` to refresh family_candidates)")
     else:
+        # No --refit, so nothing is calibrated here: this is the RAW-scale report. The thresholds in
+        # it are not the ones the pipeline flags with; run --refit (or see outputs/cv_summary.json ->
+        # multilabel.families_calibrated) for those.
+        print("RAW-scale report (no calibration fitted; thresholds here are not the ones in use):")
         print(format_multilabel(multilabel_cv(st["no_embs"], P, st["Y"], st["groups"], CV_FOLDS, CV_REPEATS)["metrics"]))
