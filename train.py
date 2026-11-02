@@ -23,7 +23,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from config import (OUTPUT_DIR, CV_FOLDS, CV_REPEATS, MAML_META_STEPS, GPROTEIN_CLASSES,
-                    ESM_MODEL_NAME, SELECTED_REPR)
+                    ESM_MODEL_NAME, SELECTED_REPR, CONFORMAL_ALPHA)
 
 
 def main(a):
@@ -80,7 +80,15 @@ def main(a):
     print(f"[data] feature representation: {st['repr']} (dim {X.shape[1]})")
     summary = {"representation": st["repr"], "provenance": st["provenance"], "esm_model": st["esm_model"], "n_labelled": int(len(Y)),
                "class_counts": dict(zip(GPROTEIN_CLASSES, Y.sum(0).astype(int).tolist())),
-               "single_primary_counts": single_counts, "not_top1_predictable": top1_blind, "axes": {}}
+               "single_primary_counts": single_counts, "not_top1_predictable": top1_blind, "axes": {},
+               # The reporting hierarchy, recorded in the artefact so a reader of this file alone
+               # cannot mistake the top-1 numbers for the result. See the README.
+               "primary_metric": "per-family AUROC / AP (multi-label), under 'multilabel'",
+               "calibrated_statement": "conformal sets, under 'conformal'",
+               "secondary_metric": ("top-1 hit and macro-F1, under 'axes' - a convenience. macro-F1 "
+                                    "is averaged only over classes that have a single-primary "
+                                    "receptor (see macro_f1_classes), and a class listed in "
+                                    "not_top1_predictable cannot be a top-1 output at all.")}
     quick = a.quick
 
     # 1) DL
@@ -173,7 +181,20 @@ def main(a):
     np.savez(OUTPUT_DIR / "oof_axes.npz", Y=Y, Ys=Ys, groups=G, nn_sim=nn_sim,
              **{f"oof_{k}": v for k, v in oofs.items()})
 
-    print("\n================ grouped-CV summary (macro-F1) ================")
+    print("\n########## PRIMARY RESULT: per-family (multi-label) ##########")
+    print("This is the headline. It is the only view that can express a receptor coupling to several")
+    print("G proteins (29 of the labelled receptors do) and the only one in which G12/13 exists at all.")
+    print(format_multilabel(mlab["metrics"]))
+    cf = summary.get("conformal", {})
+    if cf:
+        print(f"conformal sets: empirical coverage {cf.get('coverage_mean', float('nan')):.3f} "
+              f"(target {1 - CONFORMAL_ALPHA:.2f}), mean set size "
+              f"{cf.get('mean_set_size', float('nan')):.2f} - the calibrated statement.")
+
+    print("\n===== SECONDARY: top-1 / macro-F1 (a convenience; see the caveats below) =====")
+    print(f"macro-F1 here is averaged over {len(summary['single_primary_counts']) - len(top1_blind)} "
+          f"of the {len(GPROTEIN_CLASSES)} classes; {top1_blind or 'none'} cannot be a top-1 output "
+          "and is absent from it.")
     print(f"majority baseline : {base:.3f}")
     for k, v in {**summary["baselines"], **summary["axes"]}.items():
         if k != "majority":

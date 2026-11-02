@@ -1,5 +1,31 @@
 # AgentGPCR - Class A orphan GPCR deorphanization (drug repurposing removed)
 
+## Reporting hierarchy - read this before quoting any number
+1. **Primary: the per-family (multi-label) output.** One independent head per G protein family, so a
+   receptor can be flagged for several. This is what the biology does - **29 of the 184 labelled
+   receptors have more than one primary coupling, and one has all four** - and it is the only view in
+   which **G12/13 exists at all**: no receptor has G12/13 as its *only* primary coupling, so a top-1
+   argmax can never emit it. Report per-family AUROC / AP against each family's own permutation null.
+2. **Calibrated statement: the conformal set.** Empirical coverage 0.899 against a 0.90 target, mean
+   set size 1.64. This is the only output that carries a guarantee.
+3. **Secondary: top-1 and macro-F1 - a convenience.** One class, forced. macro-F1 is averaged over
+   the **3** classes that have a single-primary receptor, not 4 (`macro_f1_classes` in
+   `cv_summary.json` names them). Never quote top-1 without the per-family numbers beside it.
+
+Measured on the 28 orphans with assay detections, the three outputs overlap the assays 24 / 25 / 26
+times respectively, and **no receptor is missed by all three** - every top-1 miss is covered by the
+conformal set or the family flags (`evidence_table.py`). The single-class reduction is the weak step.
+
+Switching the headline this way makes some numbers *worse*, which is the right reason to do it:
+per-family AUROC is Gs 0.810, G12/13 0.706, Gi/o 0.674, Gq/11 0.648, while top-1 accuracy reads
+0.745 - because top-1 collects a free ride from Gi/o being the majority class and the per-family
+view does not give it.
+
+Two things deliberately **not** changed with it, so neither looks like an oversight: the fusion
+weights are still derived from macro-F1 (a top-1 metric), and the tier definition is still built on
+top-1 agreement across the axes. Re-deriving either is an open decision requiring retraining and
+recalibration - see `utils/fusion.py`.
+
 ## Run order (Windows PowerShell or Linux)
 1. `pip install -r requirements.txt`   (use a CUDA build of torch from pytorch.org for the RTX GPU)
 2. `python -m utils.hardware`   -> prints your CPU/GPU/VRAM/RAM and a recommended ESM-2 size

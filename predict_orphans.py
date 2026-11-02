@@ -25,11 +25,20 @@ def main():
     from models.ml_model import load_models, predict_orphan
     from utils.fusion import batch_fuse
 
-    st = load_feature_store()
     import os
     rj = OUTPUT_DIR / "representation.json"
-    if rj.exists():
-        trained = json.loads(rj.read_text())
+    # Restore the trained representation when AGENTGPCR_REPR is unset, the way agentgpcr.py,
+    # data/report_bundle.py and diag_nn.py already do. This script used to only CHECK and refuse,
+    # which was safe but made it the one place that still needed the variable set by hand - and
+    # train.py now falls back to config.SELECTED_REPR, so the two disagreed. An explicitly set
+    # variable still wins, and a genuine mismatch is still refused below.
+    trained = json.loads(rj.read_text()) if rj.exists() else None
+    if trained and not os.environ.get("AGENTGPCR_REPR"):
+        os.environ["AGENTGPCR_REPR"] = trained["repr"]
+        print(f"[predict] AGENTGPCR_REPR unset -> using the trained representation "
+              f"'{trained['repr']}' from {rj.name}")
+    st = load_feature_store()
+    if trained:
         if trained["repr"] != st["repr"] or trained["dim"] != st["o_embs"].shape[1]:
             raise SystemExit(f"Models were trained with representation '{trained['repr']}' (dim {trained['dim']}) but "
                              f"this run uses '{st['repr']}' (dim {st['o_embs'].shape[1]}). Set "
@@ -90,16 +99,26 @@ def main():
     (OUTPUT_DIR / "orphan_predictions.json").write_text(json.dumps(js, indent=2, default=float))
     ok = df[df.status == "predicted"]
     print(f"\n{len(ok)} predicted, {len(df) - len(ok)} not predictable")
+    print("\n--- PRIMARY: per-family flags (the result) ---")
+    print("A receptor can be flagged for several families, which is what the biology does and what a "
+          "single class cannot say.")
+    print("flagged per family (score >= the CV Youden threshold, flagged families only):",
+          {n: int(ok["family_candidates"].fillna("").str.contains(n, regex=False).sum())
+           for n in GPROTEIN_CLASSES})
+    print("mean conformal set size:", round(float(
+        ok["conformal_set"].apply(lambda s: sum(c in str(s) for c in GPROTEIN_CLASSES)).mean()), 2),
+        "- the conformal set is the calibrated statement")
+    print("\n--- SECONDARY: top-1 (a convenience) ---")
+    print("One class, forced; G12/13 can never appear here. Do not quote it without the per-family "
+          "numbers beside it.")
     print("tier counts      :", ok["tier"].value_counts().sort_index().to_dict())
-    print("predicted classes:", ok["predicted_class"].value_counts().to_dict())
+    print("top-1 classes    :", ok["predicted_class"].value_counts().to_dict())
     unflagged = getattr(fh, "unflagged", None)
     if unflagged is None:
         print("NOTE: family heads were saved by an older version (F1-optimal thresholds); run "
               "`python -m models.multilabel --refit` and then this script again.")
     elif unflagged:
         print("families never flagged (CV AUROC not above the permutation null):", unflagged)
-    print("multi-label candidates per family (score >= CV Youden threshold, flagged families only):",
-          {n: int(ok["family_candidates"].fillna("").str.contains(n, regex=False).sum()) for n in GPROTEIN_CLASSES})
     print("\ntop 5 orphans per family by family score (rank among %d predicted orphans; * = also flagged by the threshold)" % len(ok))
     for name in GPROTEIN_CLASSES:
         t = short[short.family == name].head(5)

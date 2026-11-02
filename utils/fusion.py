@@ -8,8 +8,17 @@ Axes fused (each gives a probability vector over Gs / Gi/o / Gq/11 / G12/13):
   ml     homology-aware XGBoost                    models/ml_model.py
   expr   expression-similarity vote (optional)     models/expression_similarity.py
 
+`predicted_class` here is the TOP-1 CONVENIENCE, not the pipeline's primary output. It forces one
+class on a receptor that may couple to several, and it can never emit G12/13 (no receptor has G12/13
+as its only primary coupling). The primary output is the per-family multi-label head
+(models/multilabel.py); `conformal_set` is the calibrated statement. Keep that order in anything a
+reader sees.
+
 Weights are NOT hand-set: train.py writes outputs/fusion_weights.json, proportional to each axis's
 grouped-CV macro-F1 gain over the majority baseline (axes that do not beat it get weight 0).
+NOTE: that rule is derived from a top-1 metric, which is now the secondary output. It was declared
+in advance and has NOT been changed, so the weights below still come from macro-F1; re-deriving them
+from per-family AUROC gain is a deliberate open decision, not an oversight.
 
 Tiers (deterministic, documented in the paper)
   Tier 1  all active supervised axes agree on the top class AND the conformal set is exactly that one

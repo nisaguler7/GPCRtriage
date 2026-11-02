@@ -1053,7 +1053,7 @@ class ReceptorDetail(QWidget):
 
         fam = r["predicted_class"]
         hero.body.addSpacing(4)
-        hero.body.addWidget(label("PREDICTED COUPLING", "eyebrow"))
+        hero.body.addWidget(label("TOP-1 COUPLING (A CONVENIENCE)", "eyebrow"))
         big = label(fam, "big")
         big.setStyleSheet(f"color:{p['fam'].get(fam, p['accent'])};")
         hero.body.addWidget(big)
@@ -1061,6 +1061,14 @@ class ReceptorDetail(QWidget):
         cm = Bars(p, label_w=0, value_w=120)
         cm.set_rows([("", conf, p["fam"].get(fam, p["accent"]), f"confidence {conf:.2f}")])
         hero.body.addWidget(cm)
+        # Top-1 is the pipeline's weakest output and is shown as a convenience, not as the result:
+        # it forces one class where receptors couple to several (29 of 184 labelled receptors have
+        # more than one primary coupling) and it cannot express G12/13 at all. The per-family table
+        # further down is the primary output - see the README's reporting hierarchy.
+        hero.body.addWidget(label(
+            "One class, forced. Receptors couple to several G proteins, and G12/13 can never appear "
+            "here. The per-family scores below are the primary result; the conformal set is the "
+            "calibrated statement.", "cardsub", wrap=True))
         t = int(r["tier"])
         hero.body.addWidget(label(f"Tier {t} means: {TIERS[t]}.", "cardsub", wrap=True))
         acts = QHBoxLayout()

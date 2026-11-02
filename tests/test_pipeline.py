@@ -15,9 +15,15 @@ which only the real verified labels + grouped CV in train.py can show.
 """
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 os.environ["AGENTGPCR_QUIET"] = "1"
+# Point every output path at a scratch directory BEFORE config is imported. Without this, MODEL_DIR
+# resolved to the real models/checkpoints/ and the MAML section below overwrote the trained
+# maml_head.pt with its 64-dimension synthetic one - silently, until predict_orphans.py next tried
+# to load it and failed on a shape mismatch. The other test modules already do this.
+os.environ.setdefault("AGENTGPCR_WORKDIR", tempfile.mkdtemp(prefix="agentgpcr_unit_"))
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import numpy as np
 

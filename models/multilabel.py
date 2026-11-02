@@ -1,5 +1,15 @@
 """
 models/multilabel.py
+
+THIS IS THE PIPELINE'S PRIMARY OUTPUT. One independent head per G protein family, so a receptor can
+be flagged for several - which is what the biology does: 29 of the 184 labelled receptors have more
+than one primary coupling, and one has all four. It is also the only view in which G12/13 exists,
+because no receptor has G12/13 as its ONLY primary coupling and a top-1 argmax therefore can never
+emit it (models/evaluation.py, primary_class / metrics).
+Measured against the assay data on the orphans, the family flags overlap 26 of 28 receptors where
+the top-1 argmax manages 24 and the conformal set 25, and no receptor is missed by all three
+(evidence_table.py). Report these numbers; report top-1 beside them as a convenience, never alone.
+
 Multi-label "family heads": one independent binary classifier per G protein family
 (does this receptor couple to Gs? Gi/o? Gq/11? G12/13?). A receptor can couple to several families, so
 the single-label argmax used elsewhere throws information away and can never rank a rare family such as
