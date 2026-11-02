@@ -1,0 +1,68 @@
+{
+  "representation": "ICL2+TM5in+TM6in",
+  "esm_model": "esm2_t33_650M_UR50D",
+  "reference_axis": "lr",
+  "repeats": 3,
+  "bootstrap": 1000,
+  "permutations": 400,
+  "single_primary_counts": {
+    "Gs": 25,
+    "Gi/o": 82,
+    "Gq/11": 48,
+    "G12/13": 0
+  },
+  "classes_excluded": {
+    "G12/13": 0
+  },
+  "pairs": {
+    "Gs vs Gi/o": {
+      "n": 107,
+      "n_Gs": 25,
+      "n_Gi/o": 82,
+      "auroc": 0.8892682926829268,
+      "auroc_ci95": [
+        0.7548631959633169,
+        0.9683800183292259
+      ],
+      "auroc_null95": 0.6044146341463414,
+      "above_null": true,
+      "balanced_accuracy": 0.7695121951219512,
+      "auroc_hardest_quartile": 0.7352941176470589,
+      "auroc_4way_restriction": 0.92,
+      "dedicated_beats_4way": false
+    },
+    "Gs vs Gq/11": {
+      "n": 73,
+      "n_Gs": 25,
+      "n_Gq/11": 48,
+      "auroc": 0.8033333333333333,
+      "auroc_ci95": [
+        0.6539722222222222,
+        0.9266223473084886
+      ],
+      "auroc_null95": 0.6092499999999998,
+      "above_null": true,
+      "balanced_accuracy": 0.6983333333333333,
+      "auroc_hardest_quartile": 0.75,
+      "auroc_4way_restriction": 0.8566666666666667,
+      "dedicated_beats_4way": false
+    },
+    "Gi/o vs Gq/11": {
+      "n": 130,
+      "n_Gi/o": 82,
+      "n_Gq/11": 48,
+      "auroc": 0.8508638211382114,
+      "auroc_ci95": [
+        0.7308987749838813,
+        0.9376846432552954
+      ],
+      "auroc_null95": 0.5849212398373983,
+      "above_null": true,
+      "balanced_accuracy": 0.7652439024390244,
+      "auroc_hardest_quartile": 0.788888888888889,
+      "auroc_4way_restriction": 0.8142784552845529,
+      "dedicated_beats_4way": true
+    }
+  },
+  "note": "Receptors whose ONLY primary coupling is one of the two classes. '4-way' is the existing multi-class model scored on the same pair as p(a)/(p(a)+p(b)) from its saved out-of-fold probabilities; a dedicated head earns its place only by beating it. 'hardQ' is the lower quartile by distance to the nearest out-of-fold relative - the orphan case."
+}

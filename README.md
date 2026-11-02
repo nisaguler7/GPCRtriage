@@ -54,6 +54,24 @@ defensible claim is "this representation is reasonable", not "this representatio
   monotone in the cut, so treat any future "significant" cut with suspicion.
 * `python -m models.homology_strata_report` - re-cuts the far/near strata from the saved out-of-fold
   predictions without retraining, and keeps `cv_summary.json` in step.
+* `python -m models.pairwise_separability` - what the model actually separates, pair by pair, since a
+  4-way macro-F1 averages an easy separation over hard ones and over one that is impossible. Result
+  (`outputs/pairwise_separability.json`):
+
+  | pair | n | dedicated AUROC [95% family bootstrap] | null95 | hardest quartile | existing 4-way model |
+  | --- | --- | --- | --- | --- | --- |
+  | Gs vs Gi/o | 107 | 0.889 [0.755, 0.968] | 0.604 | 0.735 | **0.920** |
+  | Gs vs Gq/11 | 73 | 0.803 [0.654, 0.927] | 0.609 | 0.750 | **0.857** |
+  | Gi/o vs Gq/11 | 130 | **0.851** [0.731, 0.938] | 0.585 | 0.789 | 0.814 |
+
+  **No binary head was added to the pipeline, because the data does not justify one.** The existing
+  multi-class model already separates Gs/Gi/o and Gs/Gq/11 better than a head trained on that pair
+  alone - it sees 184 receptors instead of 107, and the third class provides contrast, so this is a
+  multi-task benefit rather than an unfair comparison. Only Gi/o vs Gq/11 gains (+0.037), and that
+  sits well inside the bootstrap interval. Treat the table as a diagnostic to report, not a model to
+  build. Gs vs Gi/o is the most separable pair, which is the same ordering Gentile et al. (JACS Au
+  2026) find from structure networks; their 97.3 % / 90.9 % are classification accuracies on
+  experimental complexes, so they are not comparable to an AUROC on sequence - only the ordering is.
 
 ## Things you must check on the first real run
 * `data/raw/unmapped_transduction.tsv`  - GtoPdb transduction strings the mapper did not recognise (never guessed)

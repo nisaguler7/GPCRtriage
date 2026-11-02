@@ -40,6 +40,7 @@ outputs/*
 !outputs/tier_calibration.json
 !outputs/external_validation.json
 !outputs/support_sensitivity.json
+!outputs/pairwise_separability.json
 # utils/fusion.py reads this at inference: without it the tier-1 homology condition is skipped, so a
 # fresh clone must have it.
 !outputs/tier_threshold.json
