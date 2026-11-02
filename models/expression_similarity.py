@@ -8,9 +8,28 @@ log2(value+1). Similarity between two receptors = Spearman correlation of those 
 available the per-resource similarities are averaged over the resources that contain BOTH
 receptors. Receptors absent from every resource get NaN (reported, never imputed).
 
-IMPORTANT (scientific caveat, stated in the paper): co-expression is an indirect,
-weak signal for G-protein coupling. It is therefore evaluated like every other axis
-(`expression_knn_cv`) and enters fusion with a weight derived from that cross-validated skill.
+RESULT: this axis does not work, and that is a finding, not a bug.
+
+Measured on 184 labelled Class A receptors with the ICL2+TM5in+TM6in representation (see
+outputs/cv_summary.json):
+    macro-F1 0.373  against its OWN permutation null of 0.394  -> below chance
+    top-1 0.543     (the kNN-on-sequence baseline reaches 0.571)
+    fusion weight 0.000, assigned by the rule in train.py, not by hand
+    "NOT above chance" in all three homology strata, including the hardest quartile
+This is NOT a coverage problem: 258 of 259 receptors have an expression profile. Co-expression
+genuinely does not predict which G protein a Class A receptor couples to, at least at the
+tissue-level resolution of HPA consensus RNA data.
+
+The axis is deliberately KEPT rather than deleted:
+  * a negative result that was measured the same way as the positive ones is worth reporting, and
+    it is the only axis here that is independent of sequence - so its failure bounds what the
+    sequence-based axes could be accused of merely rediscovering;
+  * it is the live demonstration that the fusion rule can zero an axis out, which is the claim the
+    weighting scheme rests on;
+  * agents/specialist_agents.py reports it to the reader labelled as weak, indirect evidence, and
+    that honesty is only meaningful if the number behind it is shown.
+Do not quietly re-weight it. If a future run gives it a non-zero weight, check whether the
+permutation null was computed on the same out-of-fold matrix before believing it.
 """
 from __future__ import annotations
 import sys

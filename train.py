@@ -180,6 +180,11 @@ def main(a):
             sig = "" if "significant_vs_null" not in v else ("  [> null95]" if v["significant_vs_null"] else "  [NOT above chance]")
             print(f"{k:<18}: macro-F1={v.get('macro_f1', float('nan')):.3f}  top1={v['top1_hit']:.3f}{sig}")
     print("fusion weights    :", {k: round(g, 3) for k, g in gains.items()})
+    zeroed = [k for k, g in gains.items() if g == 0.0]
+    if zeroed:
+        print(f"  {zeroed} scored at or below their own permutation null and were zeroed BY THE RULE, "
+              "not by hand. A measured negative result: report it, do not re-weight it "
+              "(models/expression_similarity.py explains why the expression axis is kept anyway).")
 
     print("\n========== by distance to the nearest labelled relative (the orphan case) ==========")
     print("far_half / below_threshold is the stratum an orphan actually falls in.")

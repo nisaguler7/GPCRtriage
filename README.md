@@ -68,7 +68,15 @@ defensible claim is "this representation is reasonable", not "this representatio
   can ever output it and it is outside macro-F1 - which is therefore averaged over 3 classes, as
   `macro_f1_classes` in cv_summary.json now states. Report G12/13 from the per-family heads only
   (multi-label AUROC 0.71 vs null 0.58 there); do not quote a top-1 number for it.
-* `outputs/cv_summary.json` - an axis marked "NOT above chance" gets fusion weight 0
+* `outputs/cv_summary.json` - an axis marked "NOT above chance" gets fusion weight 0. Currently that
+  is the **expression axis**, and it is a reportable negative result rather than something to fix:
+  macro-F1 0.373 against its own permutation null of 0.394, top-1 0.543 (the sequence kNN baseline
+  reaches 0.571), below chance in all three homology strata, weight 0.000 assigned by the rule. Not a
+  coverage problem - 258 of 259 receptors have a profile. Tissue-level co-expression simply does not
+  predict which G protein a Class A receptor couples to. The axis is kept deliberately: it is the only
+  axis independent of sequence, so its failure bounds what the sequence axes could be accused of
+  rediscovering, and it demonstrates that the weighting rule really can zero an axis out.
+  `models/expression_similarity.py` carries the full reasoning; do not quietly re-weight it.
 * the "by distance to the nearest labelled relative" table train.py prints (and
   `cv_summary.json -> homology_strata`). An orphan has no labelled sibling, so the `hardest_quartile`
   and `far_half` rows - not the pooled score - are what an axis delivers in use. An axis whose far

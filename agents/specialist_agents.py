@@ -56,7 +56,12 @@ class HomologyAgent:
 
 
 class ExpressionSimilarityAgent:
-    """Receptor-to-receptor expression-pattern similarity from the feature store (models/expression_similarity.py)."""
+    """Receptor-to-receptor expression-pattern similarity from the feature store.
+
+    Reports a measured negative result: the expression axis scores below its own permutation null and
+    is zeroed by the fusion rule. The neighbour it names is context for the reader, not support for
+    the prediction - models/expression_similarity.py carries the numbers and why the axis is kept.
+    """
     name = "ExpressionSimilarityAgent"
 
     def __init__(self, S, names, genes, label_idx, Y, coverage=None):
@@ -81,7 +86,9 @@ class ExpressionSimilarityAgent:
                 "summary": (f"Most similar expression pattern among labelled receptors: "
                             f"{neighbors[0]['entry_name']} (rho={neighbors[0]['expression_spearman']}, "
                             f"{neighbors[0]['gprotein_class']}); expression-weighted vote favours {top}. "
-                            "Co-expression is weak, indirect evidence."
+                            "Co-expression did NOT predict coupling in cross-validation - this axis "
+                            "scored below its own permutation null and carries fusion weight 0 "
+                            "(outputs/cv_summary.json). Treat the neighbour as context, not evidence."
                             if neighbors else "No labelled receptor with a comparable expression profile.")}
 
 
