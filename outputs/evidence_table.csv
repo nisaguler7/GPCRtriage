@@ -1,0 +1,76 @@
+entry_name,gene,uniprot_id,model_prediction,model_tier,model_confidence,model_conformal_set,model_family_flags,gtopdb_primary,gtopdb_secondary,gtopdb_family,gtopdb_url,assay_detected,assay_status,assay_n_measurements,assay_n_labs,assay_n_ligand_stimulated,assay_dois,model_vs_gtopdb,model_vs_assays,gtopdb_vs_assays
+bb3_human,BB3 receptor,P32247,Gq/11,1,0.9814,Gq/11,Gq/11,,,,,Gq/11,detected,1,1,1,10.1016/j.celrep.2023.113173,n/a,agree,n/a
+gpr101_human,GPR101,Q96P66,Gs,2,0.5569,Gi/o|Gq/11|Gs,Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr12_human,GPR12,P47775,Gs,1,0.8776,Gs,G12/13|Gs,Gi/o|Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=86,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr132_human,GPR132,Q9UNW8,Gq/11,2,0.5467,Gi/o,G12/13|Gi/o,,,,,G12/13|Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,n/a,disagree,n/a
+gpr135_human,GPR135,Q8IZ08,Gq/11,2,0.8294,Gi/o|Gq/11,G12/13|Gq/11|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr139_human,GPR139,Q6DWJ6,Gi/o,1,0.6318,Gi/o,G12/13|Gi/o,,,,,G12/13|Gi/o|Gq/11,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr141_human,GPR141,Q7Z602,Gi/o,2,0.8923,Gi/o|Gq/11,Gi/o|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr142_human,GPR142,Q7Z601,Gi/o,2,0.7067,Gi/o|Gq/11,G12/13|Gi/o,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr146_human,GPR146,Q96CH1,Gi/o,2,0.5855,Gi/o|Gq/11,,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr148_human,GPR148,Q8TDV2,Gs,2,0.6203,Gi/o|Gs,Gq/11|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr149_human,GPR149,Q86SP6,Gi/o,1,0.6823,Gi/o,,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr15_human,GPR15,P49685,Gi/o,1,0.7993,Gi/o,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=87,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr150_human,GPR150,Q8NGU9,Gs,2,0.6452,Gi/o|Gq/11,Gi/o|Gq/11|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr151_human,GPR151,Q8TDV0,Gi/o,1,0.901,Gi/o,Gi/o|Gq/11,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr152_human,GPR152,Q8TDT2,Gi/o,1,0.6948,Gi/o,Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr153_human,GPR153,Q6NV75,Gs,3,0.5527,Gi/o|Gs,G12/13|Gi/o|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr160_human,GPR160,Q9UJ42,Gi/o,1,0.9072,Gi/o,Gi/o,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr161_human,GPR161,Q8N6U8,Gs,2,0.8153,Gi/o|Gq/11,G12/13|Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr162_human,GPR162,Q16538,Gi/o,2,0.8543,Gi/o|Gs,G12/13|Gi/o|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr17_human,GPR17,Q13304,Gq/11,2,0.8129,Gi/o|Gq/11,G12/13|Gi/o|Gq/11,Gi/o,Gq/11,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=88,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr171_human,GPR171,O14626,Gi/o,2,0.8403,Gi/o|Gq/11,Gi/o,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr173_human,GPR173,Q9NS66,Gs,1,0.9285,Gs,Gi/o|Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr174_human,GPR174,Q9BXC1,Gi/o,2,0.52,Gi/o|Gq/11,Gi/o|Gq/11,,,,,G12/13|Gi/o|Gs,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr176_human,GPR176,Q14439,Gq/11,3,0.5473,Gi/o|Gs,Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr183_human,GPR183,P32249,Gq/11,2,0.4864,Gi/o|Gq/11,G12/13|Gi/o|Gq/11,,,,,G12/13|Gi/o|Gq/11,detected,1,1,1,10.7554/eLife.74101,n/a,agree,n/a
+gpr19_human,GPR19,Q15760,Gq/11,2,0.8949,Gi/o|Gq/11,G12/13|Gi/o|Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=90,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr20_human,GPR20,Q99678,Gi/o,3,0.3741,Gq/11,G12/13,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=91,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,agree,agree,agree
+gpr21_human,GPR21,Q99679,Gs,1,0.9302,Gs,G12/13|Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=92,Gq/11|Gs,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr22_human,GPR22,Q99680,Gi/o,1,0.9516,Gi/o,Gi/o,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=93,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,agree,agree,agree
+gpr25_human,GPR25,O00155,Gi/o,1,0.9265,Gi/o,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=95,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr26_human,GPR26,Q8NDV2,Gs,2,0.4801,Gi/o|Gq/11|Gs,Gs,Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=96,Gi/o|Gq/11|Gs,detected,1,1,0,10.1371/journal.pone.0247743,agree,agree,agree
+gpr27_human,GPR27,Q9NS67,Gs,2,0.6527,Gi/o|Gs,Gi/o|Gs,Gq/11,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=97,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,disagree,n/a,n/a
+gpr3_human,GPR3,P46089,Gs,1,0.9342,Gs,Gs,Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=83,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr31_human,GPR31,O00270,Gi/o,2,0.6456,Gi/o|Gq/11,Gq/11,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=98,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,agree,n/a,n/a
+gpr32_human,GPR32,O75388,Gi/o,1,0.9725,Gi/o,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=99,Gi/o|Gq/11,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr33_human,GPR33,Q49SQ1,Gi/o,1,0.9888,Gi/o,Gi/o,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=100,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr34_human,GPR34,Q9UPC5,Gi/o,2,0.831,Gi/o|Gq/11,G12/13|Gi/o,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=101,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,agree,agree,agree
+gpr35_human,GPR35,Q9HC97,Gq/11,1,0.661,Gq/11,G12/13|Gq/11,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=102,G12/13,detected,2,1,1,10.1073/pnas.1905993116,n/a,disagree,n/a
+gpr37_human,GPR37,O15354,Gi/o,1,0.9542,Gi/o,Gi/o,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=103,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr37l1_human,GPR37L1,O60883,Gi/o,1,0.9631,Gi/o,Gi/o|Gq/11,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr39_human,GPR39,O43194,Gq/11,1,0.8141,Gq/11,G12/13|Gq/11|Gs,Gq/11,G12/13|Gs,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=105,G12/13|Gi/o|Gq/11,detected,1,1,1,10.7554/eLife.74101,agree,agree,agree
+gpr4_human,GPR4,P46093,Gq/11,2,0.6162,Gi/o,G12/13|Gi/o|Gq/11|Gs,G12/13|Gi/o|Gq/11|Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=84,G12/13|Gi/o|Gq/11|Gs,detected,2,2,1,10.1371/journal.pone.0247743|10.7554/eLife.74101,agree,agree,agree
+gpr42_human,GPR42,O15529,Gi/o,2,0.9237,Gi/o|Gq/11,Gi/o,,,Free fatty acid receptors,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=228,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr45_human,GPR45,Q9Y5Y3,Gs,3,0.5539,Gq/11|Gs,Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=106,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr50_human,GPR50,Q13585,Gi/o,1,0.952,Gi/o,Gi/o|Gq/11,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr52_human,GPR52,Q9Y2T5,Gs,2,0.8645,Gi/o|Gs,Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=108,Gi/o|Gq/11|Gs,detected,2,2,1,10.1016/j.celrep.2023.113173|10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr6_human,GPR6,P46095,Gs,1,0.8521,Gs,Gq/11|Gs,Gi/o|Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=85,,never_assayed,0,0,0,,agree,n/a,n/a
+gpr61_human,GPR61,Q9BZJ8,Gs,2,0.7221,Gi/o|Gs,G12/13|Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=110,Gq/11,detected,1,1,0,10.1371/journal.pone.0247743,n/a,disagree,n/a
+gpr62_human,GPR62,Q9BZJ7,Gs,2,0.6807,Gi/o,Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=111,Gi/o|Gq/11|Gs,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr63_human,GPR63,Q9BZJ6,Gs,2,0.809,Gq/11|Gs,Gi/o|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=112,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr65_human,GPR65,Q8IYL9,Gq/11,2,0.4393,Gi/o,G12/13|Gi/o|Gq/11,,,,,G12/13|Gi/o|Gs,detected,2,2,1,10.1371/journal.pone.0247743|10.7554/eLife.74101,n/a,disagree,n/a
+gpr68_human,GPR68,Q15743,Gq/11,3,0.4925,Gi/o,G12/13|Gi/o|Gq/11|Gs,,,,,G12/13|Gi/o|Gq/11|Gs,detected,2,2,1,10.1371/journal.pone.0247743|10.7554/eLife.74101,n/a,agree,n/a
+gpr75_human,GPR75,O95800,Gi/o,1,0.95,Gi/o,Gi/o,Gq/11,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=115,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,disagree,agree,disagree
+gpr78_human,GPR78,Q96P69,Gs,2,0.7372,Gi/o|Gs,Gs,Gs,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=116,Gs,detected,1,1,0,10.1371/journal.pone.0247743,agree,agree,agree
+gpr82_human,GPR82,Q96P67,Gi/o,2,0.91,Gi/o|Gq/11,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=118,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr83_human,GPR83,Q9NYM4,Gq/11,2,0.9225,Gi/o|Gq/11,Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=119,,never_assayed,0,0,0,,n/a,n/a,n/a
+gpr84_human,GPR84,Q9NQS5,Gi/o,2,0.8805,Gi/o|Gq/11,Gi/o|Gq/11,Gi/o,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=120,Gi/o,detected,1,1,1,10.7554/eLife.74101,agree,agree,agree
+gpr85_human,GPR85,P60893,Gs,1,0.8508,Gs,Gi/o|Gq/11|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=121,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+gpr87_human,GPR87,Q9BY21,Gi/o,1,0.9356,Gi/o,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=122,Gi/o|Gq/11,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+gpr88_human,GPR88,Q9GZN0,Gi/o,2,0.8872,Gi/o|Gs,Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=123,Gi/o,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+lgr4_human,LGR4,Q9BXB1,Gi/o,2,0.5863,Gi/o|Gs,Gi/o|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=147,,never_assayed,0,0,0,,n/a,n/a,n/a
+lgr5_human,LGR5,O75473,Gs,3,0.5225,Gi/o|Gs,Gi/o|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=148,,never_assayed,0,0,0,,n/a,n/a,n/a
+lgr6_human,LGR6,Q9HBX8,Gs,2,0.6027,Gi/o|Gq/11,Gi/o|Gs,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=149,,never_assayed,0,0,0,,n/a,n/a,n/a
+mas1_human,MAS1,P04201,Gi/o,1,0.8755,Gi/o,Gi/o,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+mas1l_human,MAS1L,P35410,Gi/o,3,0.5983,Gi/o|Gq/11,,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=151,,never_assayed,0,0,0,,n/a,n/a,n/a
+mrgprd_human,MRGPRD,Q8TDS7,Gi/o,1,0.8199,Gi/o,,,,,,G12/13|Gi/o|Gq/11,detected,1,1,0,10.1371/journal.pone.0247743,n/a,agree,n/a
+mrgpre_human,MRGPRE,Q86SM8,Gi/o,2,0.6727,Gi/o|Gq/11,Gi/o,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+mrgprf_human,MRGPRF,Q96AM1,Gi/o,1,0.9102,Gi/o,Gi/o,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+mrgprg_human,MRGPRG,Q86SM5,Gi/o,2,0.6724,Gi/o|Gq/11,Gs,,,,,,assayed_nothing_detected,1,1,0,10.1371/journal.pone.0247743,n/a,n/a,n/a
+mrgprx1_human,MRGPRX1,Q96LB2,Gi/o,2,0.6117,Gi/o|Gq/11,Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+mrgprx2_human,MRGPRX2,Q96LB1,Gi/o,2,0.5674,Gi/o|Gq/11|Gs,Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+mrgprx3_human,MRGPRX3,Q96LB0,Gi/o,2,0.5918,Gi/o|Gq/11,Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+mrgprx4_human,MRGPRX4,Q96LA9,Gi/o,2,0.7022,Gi/o|Gq/11,Gq/11|Gs,,,,,,never_assayed,0,0,0,,n/a,n/a,n/a
+p2ry10_human,P2RY10,O00398,Gi/o,3,0.5349,Gi/o|Gq/11,G12/13|Gq/11,,,,,G12/13|Gi/o,detected,2,1,1,10.1073/pnas.1905993116,n/a,agree,n/a
+p2ry8_human,P2RY8,Q86VZ1,Gq/11,2,0.8722,Gi/o|Gq/11,G12/13|Gi/o,,,Class A orphans,https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=164,,never_assayed,0,0,0,,n/a,n/a,n/a

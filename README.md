@@ -37,6 +37,22 @@ defensible claim is "this representation is reasonable", not "this representatio
   Both are in the pre-declared main set; they overlap by only ~4 of 10 residues, so neither replaces
   the other. `python -m data.audit_contact_positions` reports that overlap and whether every position
   resolved in the GPCRdb numbering.
+* `python evidence_table.py`          - what each source says about each receptor, side by side,
+  with citations. Three sources are kept separate and never merged into one "truth": the model's
+  fused prediction (tier, confidence, conformal set, family flags), GtoPdb's curated primary and
+  secondary with its object URL, and **every individual assay** with its laboratory, detected
+  families, DOI and whether a physiological or surrogate ligand was used.
+  `--receptor GPR75`, `--disagreements`. Writes `outputs/evidence_table.csv` (wide),
+  `outputs/evidence_sources.csv` (one row per assay, with the DOI - the citable form) and
+  `outputs/evidence_table.md` (per-receptor dossier for the supplement).
+
+  Why per-assay rather than a merged set: collapsing the assays makes one ligand-free reading look
+  like settled fact. Over the 75 predicted orphans - model/GtoPdb 15 agree, 2 disagree, 58 GtoPdb
+  silent; model/assays 24 agree, 4 disagree, 47 never measured - **2 of those 4 disagreements rest on
+  constitutive activity alone** (GPR132, GPR61) and only 2 involve a ligand-stimulated measurement
+  (GPR35 surrogate, GPR65 physiological). The script ranks them for you. It also separates
+  `never_assayed` (24) from `assayed_nothing_detected` (23), which are different facts - the second
+  is a negative measurement, and absence of detection is never treated as a negative label here.
 * `python evaluate_orphan_gtopdb.py`  - held-out validation that needs no snapshot. In GtoPdb
   "orphan" means no known endogenous **ligand**, not unknown coupling: 17 of our 76 orphans carry a
   curated primary transducer while still sitting in the orphan family. They are excluded from
