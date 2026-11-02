@@ -121,9 +121,9 @@ IDX_TO_CLASS     = {i: c for c, i in CLASS_TO_IDX.items()}
 # ── Confidence tier labels ─────────────────────────────────────────────────────
 # Worded from the rule utils/fusion.py applies (batch_fuse); change both together.
 TIER_LABELS = {
-    1: "all four supervised axes agree, the conformal set is exactly that family, and homology "
-       "support to the labelled set clears the cross-validated cut above which out-of-fold accuracy "
-       "was 95% against 75% below it (outputs/tier_threshold.json)",
+    1: "all four supervised axes agree and the conformal set is exactly that family. A homology-support "
+       "condition was tested and dropped: out-of-fold accuracy did not separate at any similarity cut "
+       "(models/tier_threshold.py; it is re-applied automatically if a future run finds a cut)",
     2: "at least three of the four supervised axes agree on the family",
     3: "fewer than three of the four supervised axes agree on the family",
 }

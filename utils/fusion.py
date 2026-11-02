@@ -12,13 +12,18 @@ Weights are NOT hand-set: train.py writes outputs/fusion_weights.json, proportio
 grouped-CV macro-F1 gain over the majority baseline (axes that do not beat it get weight 0).
 
 Tiers (deterministic, documented in the paper)
-  Tier 1  all active supervised axes agree on the top class AND the conformal set is exactly that
-          one class AND the similarity to the nearest labelled receptor clears the cross-validated
-          homology cut from outputs/tier_threshold.json (models/tier_threshold.py; similarity on
-          centred/scaled embeddings). Until that file exists the homology condition is not evaluated.
-          It replaced a "top quartile of labelled-labelled similarities" rule that no orphan could
-          satisfy, because that reference distribution was built from family mates - see
-          nn_similarity_percentiles below.
+  Tier 1  all active supervised axes agree on the top class AND the conformal set is exactly that one
+          class AND, IF outputs/tier_threshold.json names a cut, the similarity to the nearest labelled
+          receptor clears it (models/tier_threshold.py).
+          History, because the condition has now been wrong twice: it began as "top quartile of
+          labelled-labelled similarities", which no orphan could reach because that reference
+          distribution is built from family mates (median orphan percentile 0.08, 0/75 at tier 1 - see
+          nn_similarity_percentiles below). It was replaced by a cut learned from cross-validation,
+          which on one run looked significant at the top decile (+0.202, CI excluding 0) and on the
+          next did not (+0.117, CI including 0) - the effect was never monotone in the cut and did not
+          survive a change of the reference axis. tier_threshold.py's pre-declared rule now reports no
+          admissible cut, so the condition is skipped and tier 1 rests on unanimity plus a singleton
+          conformal set. Every record carries homology_cut / homology_ok so this is auditable.
   Tier 2  at least 3 of the 4 supervised axes (dl, lr, maml, ml) vote for the fused top class
   Tier 3  otherwise (the expression axis never counts as a vote)
 The plain-language wording shown to readers is config.TIER_LABELS; keep it in step with this rule.

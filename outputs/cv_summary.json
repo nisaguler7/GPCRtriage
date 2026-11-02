@@ -9,6 +9,15 @@
     "Gq/11": 72,
     "G12/13": 11
   },
+  "single_primary_counts": {
+    "Gs": 25,
+    "Gi/o": 82,
+    "Gq/11": 48,
+    "G12/13": 0
+  },
+  "not_top1_predictable": [
+    "G12/13"
+  ],
   "axes": {
     "dl": {
       "n": 184,
@@ -16,6 +25,15 @@
       "top1_any_hit": 0.8097826086956522,
       "macro_f1": 0.7184135271010157,
       "bal_acc": 0.7176897018970189,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -83,21 +101,30 @@
           "n_predicted": 0
         }
       },
-      "top1_hit_repeat_mean": 0.7355072463768115,
-      "top1_hit_repeat_sd": 0.026747867862741647,
-      "macro_f1_repeat_mean": 0.5919919680340265,
-      "macro_f1_repeat_sd": 0.06732724867133676,
-      "bal_acc_repeat_mean": 0.7084146341463414,
-      "bal_acc_repeat_sd": 0.016761534959048474,
-      "null95_macro_f1": 0.34021875756198283,
+      "top1_hit_repeat_mean": 0.7373188405797101,
+      "top1_hit_repeat_sd": 0.02887206059874859,
+      "macro_f1_repeat_mean": 0.7155846111387255,
+      "macro_f1_repeat_sd": 0.020288783677510493,
+      "bal_acc_repeat_mean": 0.709769647696477,
+      "bal_acc_repeat_sd": 0.018299567943825,
+      "null95_macro_f1": 0.4028931271384102,
       "significant_vs_null": true
     },
     "lr": {
       "n": 184,
-      "top1_hit": 0.7717391304347826,
-      "top1_any_hit": 0.8206521739130435,
-      "macro_f1": 0.7297036357758296,
-      "bal_acc": 0.7218021680216803,
+      "top1_hit": 0.7445652173913043,
+      "top1_any_hit": 0.8043478260869565,
+      "macro_f1": 0.709096143398365,
+      "bal_acc": 0.6962737127371273,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -109,15 +136,15 @@
         "cols": "predicted",
         "matrix": [
           [
-            16,
+            15,
             4,
-            5,
+            6,
             0
           ],
           [
-            5,
-            67,
-            10,
+            3,
+            64,
+            15,
             0
           ],
           [
@@ -138,24 +165,24 @@
       "per_class": {
         "Gs": {
           "n": 38,
-          "recall_top1": 0.47368421052631576,
-          "precision": 0.7272727272727273,
-          "f1": 0.5737051792828685,
-          "n_predicted": 22
+          "recall_top1": 0.42105263157894735,
+          "precision": 0.7894736842105263,
+          "f1": 0.5491990846681922,
+          "n_predicted": 19
         },
         "Gi/o": {
           "n": 105,
-          "recall_top1": 0.7904761904761904,
-          "precision": 0.7976190476190477,
-          "f1": 0.794031555650746,
-          "n_predicted": 84
+          "recall_top1": 0.7428571428571429,
+          "precision": 0.7901234567901234,
+          "f1": 0.7657616198803497,
+          "n_predicted": 81
         },
         "Gq/11": {
           "n": 72,
-          "recall_top1": 0.5694444444444444,
-          "precision": 0.6938775510204082,
-          "f1": 0.6255328696432577,
-          "n_predicted": 49
+          "recall_top1": 0.5972222222222222,
+          "precision": 0.6181818181818182,
+          "f1": 0.6075212964886765,
+          "n_predicted": 55
         },
         "G12/13": {
           "n": 11,
@@ -165,21 +192,30 @@
           "n_predicted": 0
         }
       },
-      "top1_hit_repeat_mean": 0.7572463768115941,
-      "top1_hit_repeat_sd": 0.018474708382582583,
-      "macro_f1_repeat_mean": 0.7055339563929697,
-      "macro_f1_repeat_sd": 0.019636347223340317,
-      "bal_acc_repeat_mean": 0.7013392050587174,
-      "bal_acc_repeat_sd": 0.01824030217768029,
-      "null95_macro_f1": 0.4040501381378834,
+      "top1_hit_repeat_mean": 0.7246376811594203,
+      "top1_hit_repeat_sd": 0.011167416672045207,
+      "macro_f1_repeat_mean": 0.6847548556237478,
+      "macro_f1_repeat_sd": 0.006588985289026355,
+      "bal_acc_repeat_mean": 0.672520325203252,
+      "bal_acc_repeat_sd": 0.006177913305385225,
+      "null95_macro_f1": 0.39856304674438847,
       "significant_vs_null": true
     },
     "maml": {
       "n": 184,
-      "top1_hit": 0.7010869565217391,
-      "top1_any_hit": 0.7663043478260869,
-      "macro_f1": 0.6595988019339433,
-      "bal_acc": 0.6509756097560976,
+      "top1_hit": 0.6902173913043478,
+      "top1_any_hit": 0.75,
+      "macro_f1": 0.6539050052844951,
+      "bal_acc": 0.6492344173441734,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -191,21 +227,21 @@
         "cols": "predicted",
         "matrix": [
           [
-            13,
-            6,
+            14,
+            5,
             6,
             0
           ],
           [
-            3,
-            56,
-            23,
+            4,
+            54,
+            24,
             0
           ],
           [
             1,
-            11,
-            36,
+            12,
+            35,
             0
           ],
           [
@@ -220,23 +256,23 @@
       "per_class": {
         "Gs": {
           "n": 38,
-          "recall_top1": 0.3684210526315789,
-          "precision": 0.7647058823529411,
-          "f1": 0.49726775956284147,
-          "n_predicted": 17
+          "recall_top1": 0.39473684210526316,
+          "precision": 0.7368421052631579,
+          "f1": 0.5140758873929009,
+          "n_predicted": 19
         },
         "Gi/o": {
           "n": 105,
-          "recall_top1": 0.6666666666666666,
-          "precision": 0.7671232876712328,
-          "f1": 0.713375796178344,
-          "n_predicted": 73
+          "recall_top1": 0.6571428571428571,
+          "precision": 0.7605633802816901,
+          "f1": 0.7050808969628157,
+          "n_predicted": 71
         },
         "Gq/11": {
           "n": 72,
-          "recall_top1": 0.625,
-          "precision": 0.5538461538461539,
-          "f1": 0.5872756933115824,
+          "recall_top1": 0.5972222222222222,
+          "precision": 0.5384615384615384,
+          "f1": 0.566321730950141,
           "n_predicted": 65
         },
         "G12/13": {
@@ -247,21 +283,30 @@
           "n_predicted": 0
         }
       },
-      "top1_hit_repeat_mean": 0.6992753623188405,
-      "top1_hit_repeat_sd": 0.022771386032566197,
-      "macro_f1_repeat_mean": 0.5914176761632693,
-      "macro_f1_repeat_sd": 0.09914582832286463,
-      "bal_acc_repeat_mean": 0.6351422764227642,
-      "bal_acc_repeat_sd": 0.03141763405905686,
-      "null95_macro_f1": 0.391460995079609,
+      "top1_hit_repeat_mean": 0.6865942028985508,
+      "top1_hit_repeat_sd": 0.012809905456278038,
+      "macro_f1_repeat_mean": 0.6471220343462399,
+      "macro_f1_repeat_sd": 0.01926123672838477,
+      "bal_acc_repeat_mean": 0.6384507678410118,
+      "bal_acc_repeat_sd": 0.01905443477017935,
+      "null95_macro_f1": 0.3975191043063442,
       "significant_vs_null": true
     },
     "ml": {
       "n": 184,
-      "top1_hit": 0.7065217391304348,
-      "top1_any_hit": 0.7771739130434783,
-      "macro_f1": 0.647472339385048,
-      "bal_acc": 0.6238753387533875,
+      "top1_hit": 0.7010869565217391,
+      "top1_any_hit": 0.7717391304347826,
+      "macro_f1": 0.6448647477988216,
+      "bal_acc": 0.622689701897019,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -280,14 +325,14 @@
           ],
           [
             2,
-            63,
-            17,
+            61,
+            19,
             0
           ],
           [
             1,
-            19,
-            28,
+            18,
+            29,
             0
           ],
           [
@@ -309,17 +354,17 @@
         },
         "Gi/o": {
           "n": 105,
-          "recall_top1": 0.7523809523809524,
-          "precision": 0.7078651685393258,
-          "f1": 0.7294445258683863,
-          "n_predicted": 89
+          "recall_top1": 0.7333333333333333,
+          "precision": 0.7093023255813954,
+          "f1": 0.7211176786673832,
+          "n_predicted": 86
         },
         "Gq/11": {
           "n": 72,
-          "recall_top1": 0.5138888888888888,
-          "precision": 0.56,
-          "f1": 0.5359544749094672,
-          "n_predicted": 50
+          "recall_top1": 0.5277777777777778,
+          "precision": 0.5471698113207547,
+          "f1": 0.5372988785958069,
+          "n_predicted": 53
         },
         "G12/13": {
           "n": 11,
@@ -329,13 +374,13 @@
           "n_predicted": 0
         }
       },
-      "top1_hit_repeat_mean": 0.6793478260869565,
-      "top1_hit_repeat_sd": 0.03465783780744382,
-      "macro_f1_repeat_mean": 0.5712553231864989,
-      "macro_f1_repeat_sd": 0.036086966723624166,
-      "bal_acc_repeat_mean": 0.6149141824751582,
-      "bal_acc_repeat_sd": 0.052174154173668164,
-      "null95_macro_f1": 0.4078739518632412,
+      "top1_hit_repeat_mean": 0.684782608695652,
+      "top1_hit_repeat_sd": 0.04370412348483631,
+      "macro_f1_repeat_mean": 0.6387514880499701,
+      "macro_f1_repeat_sd": 0.05206191272336897,
+      "bal_acc_repeat_mean": 0.6235930442637759,
+      "bal_acc_repeat_sd": 0.05488064285451484,
+      "null95_macro_f1": 0.4003337422811107,
       "significant_vs_null": true
     },
     "expr": {
@@ -343,6 +388,15 @@
       "top1_hit": 0.5434782608695652,
       "macro_f1": 0.37337665534386844,
       "bal_acc": 0.3793089430894309,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -427,6 +481,15 @@
       "top1_any_hit": 0.6793478260869565,
       "macro_f1": 0.23066104078762306,
       "bal_acc": 0.3333333333333333,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -507,6 +570,15 @@
       "top1_any_hit": 0.6630434782608695,
       "macro_f1": 0.5441693121693122,
       "bal_acc": 0.5482859078590786,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -576,17 +648,26 @@
       },
       "top1_hit_repeat_mean": 0.5742753623188407,
       "top1_hit_repeat_sd": 0.01426450701813735,
-      "macro_f1_repeat_mean": 0.47027195091107105,
-      "macro_f1_repeat_sd": 0.07038251048618233,
+      "macro_f1_repeat_mean": 0.5638180309328173,
+      "macro_f1_repeat_sd": 0.013139048754972247,
       "bal_acc_repeat_mean": 0.563570460704607,
       "bal_acc_repeat_sd": 0.0150307622712538
     },
     "logreg": {
       "n": 184,
-      "top1_hit": 0.7717391304347826,
-      "top1_any_hit": 0.8206521739130435,
-      "macro_f1": 0.7297036357758296,
-      "bal_acc": 0.7218021680216803,
+      "top1_hit": 0.7445652173913043,
+      "top1_any_hit": 0.8043478260869565,
+      "macro_f1": 0.709096143398365,
+      "bal_acc": 0.6962737127371273,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
       "confusion": {
         "labels": [
           "Gs",
@@ -598,15 +679,15 @@
         "cols": "predicted",
         "matrix": [
           [
-            16,
+            15,
             4,
-            5,
+            6,
             0
           ],
           [
-            5,
-            67,
-            10,
+            3,
+            64,
+            15,
             0
           ],
           [
@@ -627,24 +708,24 @@
       "per_class": {
         "Gs": {
           "n": 38,
-          "recall_top1": 0.47368421052631576,
-          "precision": 0.7272727272727273,
-          "f1": 0.5737051792828685,
-          "n_predicted": 22
+          "recall_top1": 0.42105263157894735,
+          "precision": 0.7894736842105263,
+          "f1": 0.5491990846681922,
+          "n_predicted": 19
         },
         "Gi/o": {
           "n": 105,
-          "recall_top1": 0.7904761904761904,
-          "precision": 0.7976190476190477,
-          "f1": 0.794031555650746,
-          "n_predicted": 84
+          "recall_top1": 0.7428571428571429,
+          "precision": 0.7901234567901234,
+          "f1": 0.7657616198803497,
+          "n_predicted": 81
         },
         "Gq/11": {
           "n": 72,
-          "recall_top1": 0.5694444444444444,
-          "precision": 0.6938775510204082,
-          "f1": 0.6255328696432577,
-          "n_predicted": 49
+          "recall_top1": 0.5972222222222222,
+          "precision": 0.6181818181818182,
+          "f1": 0.6075212964886765,
+          "n_predicted": 55
         },
         "G12/13": {
           "n": 11,
@@ -654,12 +735,12 @@
           "n_predicted": 0
         }
       },
-      "top1_hit_repeat_mean": 0.7572463768115941,
-      "top1_hit_repeat_sd": 0.018474708382582583,
-      "macro_f1_repeat_mean": 0.7055339563929697,
-      "macro_f1_repeat_sd": 0.019636347223340317,
-      "bal_acc_repeat_mean": 0.7013392050587174,
-      "bal_acc_repeat_sd": 0.01824030217768029
+      "top1_hit_repeat_mean": 0.7246376811594203,
+      "top1_hit_repeat_sd": 0.011167416672045207,
+      "macro_f1_repeat_mean": 0.6847548556237478,
+      "macro_f1_repeat_sd": 0.006588985289026355,
+      "bal_acc_repeat_mean": 0.672520325203252,
+      "bal_acc_repeat_sd": 0.006177913305385225
     }
   },
   "multilabel": {
@@ -674,33 +755,33 @@
       "Gs": {
         "n_pos": 57,
         "prevalence": 0.30978260869565216,
-        "auroc": 0.8093659345213426,
-        "youden_threshold": 0.5487556556860606,
+        "auroc": 0.8099184970299766,
+        "youden_threshold": 0.553392638762792,
         "tpr_at_youden": 0.6666666666666666,
-        "fpr_at_youden": 0.18110236220472442,
-        "precision_at_youden": 0.6229508196721312,
-        "enrichment_at_youden": 2.010928961748634,
-        "auroc_null95": 0.5726274347285536,
-        "ap": 0.7138048025847662,
-        "ap_lift": 2.304211994308719,
-        "threshold": 0.5487556556860606,
-        "f1_at_threshold": 0.6440677966101694,
-        "precision_at_threshold": 0.6229508196721312,
+        "fpr_at_youden": 0.16535433070866143,
+        "precision_at_youden": 0.6440677966101694,
+        "enrichment_at_youden": 2.07909604519774,
+        "auroc_null95": 0.572323525348805,
+        "ap": 0.7145465364105874,
+        "ap_lift": 2.3066063631499665,
+        "threshold": 0.553392638762792,
+        "f1_at_threshold": 0.6551724137931034,
+        "precision_at_threshold": 0.6440677966101694,
         "recall_at_threshold": 0.6666666666666666
       },
       "Gi/o": {
         "n_pos": 137,
         "prevalence": 0.7445652173913043,
-        "auroc": 0.6735517937567945,
-        "youden_threshold": 0.9035419821739197,
-        "tpr_at_youden": 0.708029197080292,
-        "fpr_at_youden": 0.44680851063829785,
-        "precision_at_youden": 0.8220338983050848,
-        "enrichment_at_youden": 1.104045527650625,
-        "auroc_null95": 0.5892607547755863,
-        "ap": 0.8498357613200308,
-        "ap_lift": 1.1413852560794575,
-        "threshold": 0.051015034317970276,
+        "auroc": 0.6737070973753688,
+        "youden_threshold": 0.8730768362681071,
+        "tpr_at_youden": 0.7372262773722628,
+        "fpr_at_youden": 0.46808510638297873,
+        "precision_at_youden": 0.8211382113821138,
+        "enrichment_at_youden": 1.102842561272328,
+        "auroc_null95": 0.589128746699798,
+        "ap": 0.8497481484299046,
+        "ap_lift": 1.1412675862124266,
+        "threshold": 0.05031602457165718,
         "f1_at_threshold": 0.8653846153846154,
         "precision_at_threshold": 0.7714285714285715,
         "recall_at_threshold": 0.9854014598540146
@@ -708,16 +789,16 @@
       "Gq/11": {
         "n_pos": 116,
         "prevalence": 0.6304347826086957,
-        "auroc": 0.6474391480730223,
-        "youden_threshold": 0.9177296360333761,
+        "auroc": 0.6478194726166329,
+        "youden_threshold": 0.9190304478009542,
         "tpr_at_youden": 0.5086206896551724,
         "fpr_at_youden": 0.27941176470588236,
         "precision_at_youden": 0.7564102564102564,
         "enrichment_at_youden": 1.1998231653404066,
-        "auroc_null95": 0.5752408722109534,
-        "ap": 0.750462135510372,
-        "ap_lift": 1.1903882149474865,
-        "threshold": 0.07459681232770284,
+        "auroc_null95": 0.575348630831643,
+        "ap": 0.7505169418618604,
+        "ap_lift": 1.1904751491601921,
+        "threshold": 0.07484565675258636,
         "f1_at_threshold": 0.7915194346289752,
         "precision_at_threshold": 0.6706586826347305,
         "recall_at_threshold": 0.9655172413793104
@@ -725,16 +806,16 @@
       "G12/13": {
         "n_pos": 34,
         "prevalence": 0.18478260869565216,
-        "auroc": 0.7074509803921569,
-        "youden_threshold": 0.10298703921337922,
+        "auroc": 0.7064705882352941,
+        "youden_threshold": 0.10345884412527084,
         "tpr_at_youden": 0.6176470588235294,
         "fpr_at_youden": 0.25333333333333335,
         "precision_at_youden": 0.3559322033898305,
         "enrichment_at_youden": 1.926221335992024,
-        "auroc_null95": 0.5840294117647058,
-        "ap": 0.42953817110904635,
-        "ap_lift": 2.324559514237192,
-        "threshold": 0.24038199086984,
+        "auroc_null95": 0.583656862745098,
+        "ap": 0.4290963138241309,
+        "ap_lift": 2.3221682865776496,
+        "threshold": 0.23944222927093506,
         "f1_at_threshold": 0.4722222222222222,
         "precision_at_threshold": 0.4473684210526316,
         "recall_at_threshold": 0.5
@@ -743,17 +824,17 @@
   },
   "conformal": {
     "target": 0.9,
-    "coverage_mean": 0.9002411145991708,
-    "coverage_sd": 0.08341644855301651,
-    "mean_set_size": 1.6196420233300028,
+    "coverage_mean": 0.8987319048546669,
+    "coverage_sd": 0.08906231382472961,
+    "mean_set_size": 1.636254110289916,
     "empty_set_rate": 0.0,
     "n_checks": 25
   },
   "homology_strata": {
     "dl": {
       "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
-      "median_nn_sim": 0.5171400358279545,
-      "q1_nn_sim": 0.43781358003616333,
+      "median_nn_sim": 0.5173032184441884,
+      "q1_nn_sim": 0.4377035399278005,
       "threshold_context_only": 0.85,
       "n_total": 184,
       "n_below_threshold": 184,
@@ -764,6 +845,15 @@
           "top1_any_hit": 0.6739130434782609,
           "macro_f1": 0.553989337670552,
           "bal_acc": 0.5566137566137567,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -831,12 +921,12 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.38466307931188226,
+          "nn_sim_mean": 0.38464797752490937,
           "nn_sim_range": [
-            0.31125717361768085,
-            0.4339163899421692
+            0.31098970770835876,
+            0.43409307797749835
           ],
-          "null95_macro_f1": 0.3795191158900834,
+          "null95_macro_f1": 0.45679716937781445,
           "null95_top1": 0.5217391304347826,
           "above_null": true
         },
@@ -846,6 +936,15 @@
           "top1_any_hit": 0.782608695652174,
           "macro_f1": 0.6986574810104221,
           "bal_acc": 0.7071759259259259,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -913,12 +1012,12 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.4337544172354367,
+          "nn_sim_mean": 0.4337347214636596,
           "nn_sim_range": [
-            0.31125717361768085,
-            0.516757051150004
+            0.31098970770835876,
+            0.5167574882507324
           ],
-          "null95_macro_f1": 0.35865185120247794,
+          "null95_macro_f1": 0.40640232043760016,
           "null95_top1": 0.48967391304347807,
           "above_null": true
         },
@@ -928,6 +1027,15 @@
           "top1_any_hit": 0.8369565217391305,
           "macro_f1": 0.6825951825951826,
           "bal_acc": 0.6589682539682539,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -995,10 +1103,10 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.5868995332199595,
+          "nn_sim_mean": 0.5869048408408095,
           "nn_sim_range": [
-            0.5175230205059052,
-            0.7902355790138245
+            0.5178489486376444,
+            0.7904825409253439
           ],
           "null95_macro_f1": 0.4092134368899074,
           "null95_top1": 0.5869565217391305,
@@ -1006,10 +1114,859 @@
         }
       }
     },
+    "lr": {
+      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
+      "median_nn_sim": 0.5173032184441884,
+      "q1_nn_sim": 0.4377035399278005,
+      "threshold_context_only": 0.85,
+      "n_total": 184,
+      "n_below_threshold": 184,
+      "strata": {
+        "hardest_quartile": {
+          "n": 46,
+          "top1_hit": 0.6304347826086957,
+          "top1_any_hit": 0.7391304347826086,
+          "macro_f1": 0.6288005190952911,
+          "bal_acc": 0.6248677248677249,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                5,
+                3,
+                1,
+                0
+              ],
+              [
+                2,
+                8,
+                5,
+                0
+              ],
+              [
+                0,
+                3,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 14,
+              "recall_top1": 0.42857142857142855,
+              "precision": 0.7142857142857143,
+              "f1": 0.5357142857142858,
+              "n_predicted": 7
+            },
+            "Gi/o": {
+              "n": 23,
+              "recall_top1": 0.4782608695652174,
+              "precision": 0.5714285714285714,
+              "f1": 0.5207100591715976,
+              "n_predicted": 14
+            },
+            "Gq/11": {
+              "n": 20,
+              "recall_top1": 0.6,
+              "precision": 0.6470588235294118,
+              "f1": 0.6226415094339622,
+              "n_predicted": 17
+            },
+            "G12/13": {
+              "n": 1,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.38464797752490937,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.43409307797749835
+          ],
+          "null95_macro_f1": 0.4591929132506626,
+          "null95_top1": 0.5434782608695652,
+          "above_null": true
+        },
+        "far_half": {
+          "n": 92,
+          "top1_hit": 0.7282608695652174,
+          "top1_any_hit": 0.8043478260869565,
+          "macro_f1": 0.734485294117647,
+          "bal_acc": 0.7303240740740741,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                13,
+                3,
+                2,
+                0
+              ],
+              [
+                3,
+                23,
+                6,
+                0
+              ],
+              [
+                0,
+                6,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 29,
+              "recall_top1": 0.4827586206896552,
+              "precision": 0.8125,
+              "f1": 0.6056572379367721,
+              "n_predicted": 16
+            },
+            "Gi/o": {
+              "n": 47,
+              "recall_top1": 0.6595744680851063,
+              "precision": 0.71875,
+              "f1": 0.6878919440424506,
+              "n_predicted": 32
+            },
+            "Gq/11": {
+              "n": 39,
+              "recall_top1": 0.5641025641025641,
+              "precision": 0.6923076923076923,
+              "f1": 0.6216640502354788,
+              "n_predicted": 26
+            },
+            "G12/13": {
+              "n": 4,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.4337347214636596,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.5167574882507324
+          ],
+          "null95_macro_f1": 0.4134268679474424,
+          "null95_top1": 0.5114130434782608,
+          "above_null": true
+        },
+        "near_half": {
+          "n": 92,
+          "top1_hit": 0.7608695652173914,
+          "top1_any_hit": 0.8043478260869565,
+          "macro_f1": 0.6106854710628294,
+          "bal_acc": 0.5907936507936508,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                2,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                41,
+                9,
+                0
+              ],
+              [
+                1,
+                7,
+                16,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 9,
+              "recall_top1": 0.2222222222222222,
+              "precision": 0.6666666666666666,
+              "f1": 0.3333333333333333,
+              "n_predicted": 3
+            },
+            "Gi/o": {
+              "n": 58,
+              "recall_top1": 0.8103448275862069,
+              "precision": 0.8367346938775511,
+              "f1": 0.8233283486434522,
+              "n_predicted": 49
+            },
+            "Gq/11": {
+              "n": 33,
+              "recall_top1": 0.6363636363636364,
+              "precision": 0.5517241379310345,
+              "f1": 0.5910290237467019,
+              "n_predicted": 29
+            },
+            "G12/13": {
+              "n": 7,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.5869048408408095,
+          "nn_sim_range": [
+            0.5178489486376444,
+            0.7904825409253439
+          ],
+          "null95_macro_f1": 0.42524699501007607,
+          "null95_top1": 0.5978260869565217,
+          "above_null": true
+        }
+      }
+    },
+    "maml": {
+      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
+      "median_nn_sim": 0.5173032184441884,
+      "q1_nn_sim": 0.4377035399278005,
+      "threshold_context_only": 0.85,
+      "n_total": 184,
+      "n_below_threshold": 184,
+      "strata": {
+        "hardest_quartile": {
+          "n": 46,
+          "top1_hit": 0.6086956521739131,
+          "top1_any_hit": 0.6956521739130435,
+          "macro_f1": 0.6083333333333333,
+          "bal_acc": 0.6010582010582012,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                5,
+                3,
+                1,
+                0
+              ],
+              [
+                2,
+                8,
+                5,
+                0
+              ],
+              [
+                0,
+                4,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 14,
+              "recall_top1": 0.42857142857142855,
+              "precision": 0.7142857142857143,
+              "f1": 0.5357142857142858,
+              "n_predicted": 7
+            },
+            "Gi/o": {
+              "n": 23,
+              "recall_top1": 0.4782608695652174,
+              "precision": 0.5333333333333333,
+              "f1": 0.504297994269341,
+              "n_predicted": 15
+            },
+            "Gq/11": {
+              "n": 20,
+              "recall_top1": 0.55,
+              "precision": 0.625,
+              "f1": 0.5851063829787234,
+              "n_predicted": 16
+            },
+            "G12/13": {
+              "n": 1,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.38464797752490937,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.43409307797749835
+          ],
+          "null95_macro_f1": 0.47900862068965516,
+          "null95_top1": 0.5652173913043478,
+          "above_null": true
+        },
+        "far_half": {
+          "n": 92,
+          "top1_hit": 0.6847826086956522,
+          "top1_any_hit": 0.7608695652173914,
+          "macro_f1": 0.6811171118571497,
+          "bal_acc": 0.6805555555555555,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                12,
+                4,
+                2,
+                0
+              ],
+              [
+                4,
+                20,
+                8,
+                0
+              ],
+              [
+                0,
+                6,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 29,
+              "recall_top1": 0.4482758620689655,
+              "precision": 0.75,
+              "f1": 0.5611510791366906,
+              "n_predicted": 16
+            },
+            "Gi/o": {
+              "n": 47,
+              "recall_top1": 0.5957446808510638,
+              "precision": 0.6666666666666666,
+              "f1": 0.6292134831460674,
+              "n_predicted": 30
+            },
+            "Gq/11": {
+              "n": 39,
+              "recall_top1": 0.5641025641025641,
+              "precision": 0.6428571428571429,
+              "f1": 0.6009104704097117,
+              "n_predicted": 28
+            },
+            "G12/13": {
+              "n": 4,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.4337347214636596,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.5167574882507324
+          ],
+          "null95_macro_f1": 0.410437509448465,
+          "null95_top1": 0.5108695652173914,
+          "above_null": true
+        },
+        "near_half": {
+          "n": 92,
+          "top1_hit": 0.6956521739130435,
+          "top1_any_hit": 0.7391304347826086,
+          "macro_f1": 0.5682099321443583,
+          "bal_acc": 0.5580158730158731,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                2,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                34,
+                16,
+                0
+              ],
+              [
+                1,
+                6,
+                17,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 9,
+              "recall_top1": 0.2222222222222222,
+              "precision": 0.6666666666666666,
+              "f1": 0.3333333333333333,
+              "n_predicted": 3
+            },
+            "Gi/o": {
+              "n": 58,
+              "recall_top1": 0.7068965517241379,
+              "precision": 0.8292682926829268,
+              "f1": 0.7632083219271831,
+              "n_predicted": 41
+            },
+            "Gq/11": {
+              "n": 33,
+              "recall_top1": 0.6363636363636364,
+              "precision": 0.4594594594594595,
+              "f1": 0.5336322869955157,
+              "n_predicted": 37
+            },
+            "G12/13": {
+              "n": 7,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.5869048408408095,
+          "nn_sim_range": [
+            0.5178489486376444,
+            0.7904825409253439
+          ],
+          "null95_macro_f1": 0.403080891548461,
+          "null95_top1": 0.5652173913043478,
+          "above_null": true
+        }
+      }
+    },
+    "ml": {
+      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
+      "median_nn_sim": 0.5173032184441884,
+      "q1_nn_sim": 0.4377035399278005,
+      "threshold_context_only": 0.85,
+      "n_total": 184,
+      "n_below_threshold": 184,
+      "strata": {
+        "hardest_quartile": {
+          "n": 46,
+          "top1_hit": 0.6304347826086957,
+          "top1_any_hit": 0.7391304347826086,
+          "macro_f1": 0.5914750957854406,
+          "bal_acc": 0.5788359788359788,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                5,
+                3,
+                1,
+                0
+              ],
+              [
+                1,
+                7,
+                7,
+                0
+              ],
+              [
+                0,
+                4,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 14,
+              "recall_top1": 0.42857142857142855,
+              "precision": 0.8333333333333334,
+              "f1": 0.5660377358490566,
+              "n_predicted": 6
+            },
+            "Gi/o": {
+              "n": 23,
+              "recall_top1": 0.5217391304347826,
+              "precision": 0.5,
+              "f1": 0.5106382978723404,
+              "n_predicted": 14
+            },
+            "Gq/11": {
+              "n": 20,
+              "recall_top1": 0.55,
+              "precision": 0.5555555555555556,
+              "f1": 0.5527638190954774,
+              "n_predicted": 18
+            },
+            "G12/13": {
+              "n": 1,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.38464797752490937,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.43409307797749835
+          ],
+          "null95_macro_f1": 0.4584561549870226,
+          "null95_top1": 0.5652173913043478,
+          "above_null": true
+        },
+        "far_half": {
+          "n": 92,
+          "top1_hit": 0.6739130434782609,
+          "top1_any_hit": 0.7608695652173914,
+          "macro_f1": 0.646523125379184,
+          "bal_acc": 0.6307870370370371,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                11,
+                6,
+                1,
+                0
+              ],
+              [
+                2,
+                21,
+                9,
+                0
+              ],
+              [
+                0,
+                9,
+                15,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 29,
+              "recall_top1": 0.41379310344827586,
+              "precision": 0.8461538461538461,
+              "f1": 0.5557894736842105,
+              "n_predicted": 13
+            },
+            "Gi/o": {
+              "n": 47,
+              "recall_top1": 0.6595744680851063,
+              "precision": 0.5833333333333334,
+              "f1": 0.6191155492154065,
+              "n_predicted": 36
+            },
+            "Gq/11": {
+              "n": 39,
+              "recall_top1": 0.48717948717948717,
+              "precision": 0.6,
+              "f1": 0.5377358490566038,
+              "n_predicted": 25
+            },
+            "G12/13": {
+              "n": 4,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.4337347214636596,
+          "nn_sim_range": [
+            0.31098970770835876,
+            0.5167574882507324
+          ],
+          "null95_macro_f1": 0.40585724144730345,
+          "null95_top1": 0.5217391304347826,
+          "above_null": true
+        },
+        "near_half": {
+          "n": 92,
+          "top1_hit": 0.7282608695652174,
+          "top1_any_hit": 0.782608695652174,
+          "macro_f1": 0.5794871794871795,
+          "bal_acc": 0.5563492063492065,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
+          "confusion": {
+            "labels": [
+              "Gs",
+              "Gi/o",
+              "Gq/11",
+              "G12/13"
+            ],
+            "rows": "true",
+            "cols": "predicted",
+            "matrix": [
+              [
+                2,
+                1,
+                4,
+                0
+              ],
+              [
+                0,
+                40,
+                10,
+                0
+              ],
+              [
+                1,
+                9,
+                14,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "note": "receptors with exactly one primary class"
+          },
+          "per_class": {
+            "Gs": {
+              "n": 9,
+              "recall_top1": 0.2222222222222222,
+              "precision": 0.6666666666666666,
+              "f1": 0.3333333333333333,
+              "n_predicted": 3
+            },
+            "Gi/o": {
+              "n": 58,
+              "recall_top1": 0.7931034482758621,
+              "precision": 0.8,
+              "f1": 0.7965367965367965,
+              "n_predicted": 50
+            },
+            "Gq/11": {
+              "n": 33,
+              "recall_top1": 0.5757575757575758,
+              "precision": 0.5,
+              "f1": 0.5352112676056339,
+              "n_predicted": 28
+            },
+            "G12/13": {
+              "n": 7,
+              "recall_top1": 0.0,
+              "precision": NaN,
+              "f1": 0.0,
+              "n_predicted": 0
+            }
+          },
+          "nn_sim_mean": 0.5869048408408095,
+          "nn_sim_range": [
+            0.5178489486376444,
+            0.7904825409253439
+          ],
+          "null95_macro_f1": 0.4199441487932054,
+          "null95_top1": 0.5869565217391305,
+          "above_null": true
+        }
+      }
+    },
     "expr": {
       "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
-      "median_nn_sim": 0.5171400358279545,
-      "q1_nn_sim": 0.43781358003616333,
+      "median_nn_sim": 0.5173032184441884,
+      "q1_nn_sim": 0.4377035399278005,
       "threshold_context_only": 0.85,
       "n_total": 184,
       "n_below_threshold": 184,
@@ -1020,6 +1977,15 @@
           "top1_any_hit": 0.6304347826086957,
           "macro_f1": 0.39266225473122024,
           "bal_acc": 0.40529100529100526,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -1087,10 +2053,10 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.38466307931188226,
+          "nn_sim_mean": 0.38464797752490937,
           "nn_sim_range": [
-            0.31125717361768085,
-            0.4339163899421692
+            0.31098970770835876,
+            0.43409307797749835
           ],
           "null95_macro_f1": 0.4268203734870401,
           "null95_top1": 0.5652173913043478,
@@ -1102,6 +2068,15 @@
           "top1_any_hit": 0.5978260869565217,
           "macro_f1": 0.3462654495263191,
           "bal_acc": 0.36921296296296297,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -1169,10 +2144,10 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.4337544172354367,
+          "nn_sim_mean": 0.4337347214636596,
           "nn_sim_range": [
-            0.31125717361768085,
-            0.516757051150004
+            0.31098970770835876,
+            0.5167574882507324
           ],
           "null95_macro_f1": 0.41164673221218084,
           "null95_top1": 0.5543478260869565,
@@ -1184,6 +2159,15 @@
           "top1_any_hit": 0.6956521739130435,
           "macro_f1": 0.391434561245882,
           "bal_acc": 0.3915079365079365,
+          "macro_f1_classes": [
+            "Gs",
+            "Gi/o",
+            "Gq/11"
+          ],
+          "macro_f1_n_classes": 3,
+          "classes_without_single_primary": [
+            "G12/13"
+          ],
           "confusion": {
             "labels": [
               "Gs",
@@ -1251,782 +2235,14 @@
               "n_predicted": 0
             }
           },
-          "nn_sim_mean": 0.5868995332199595,
+          "nn_sim_mean": 0.5869048408408095,
           "nn_sim_range": [
-            0.5175230205059052,
-            0.7902355790138245
+            0.5178489486376444,
+            0.7904825409253439
           ],
           "null95_macro_f1": 0.4193872793872793,
           "null95_top1": 0.5869565217391305,
           "above_null": false
-        }
-      }
-    },
-    "lr": {
-      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
-      "median_nn_sim": 0.5171400358279545,
-      "q1_nn_sim": 0.43781358003616333,
-      "threshold_context_only": 0.85,
-      "n_total": 184,
-      "n_below_threshold": 184,
-      "strata": {
-        "hardest_quartile": {
-          "n": 46,
-          "top1_hit": 0.6956521739130435,
-          "top1_any_hit": 0.782608695652174,
-          "macro_f1": 0.6547619047619048,
-          "bal_acc": 0.6455026455026456,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                5,
-                3,
-                1,
-                0
-              ],
-              [
-                2,
-                10,
-                3,
-                0
-              ],
-              [
-                0,
-                4,
-                10,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 14,
-              "recall_top1": 0.5,
-              "precision": 0.7142857142857143,
-              "f1": 0.588235294117647,
-              "n_predicted": 7
-            },
-            "Gi/o": {
-              "n": 23,
-              "recall_top1": 0.6086956521739131,
-              "precision": 0.5882352941176471,
-              "f1": 0.5982905982905983,
-              "n_predicted": 17
-            },
-            "Gq/11": {
-              "n": 20,
-              "recall_top1": 0.55,
-              "precision": 0.7142857142857143,
-              "f1": 0.6214689265536724,
-              "n_predicted": 14
-            },
-            "G12/13": {
-              "n": 1,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.38466307931188226,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.4339163899421692
-          ],
-          "null95_macro_f1": 0.45258587584088134,
-          "null95_top1": 0.5434782608695652,
-          "above_null": true
-        },
-        "far_half": {
-          "n": 92,
-          "top1_hit": 0.75,
-          "top1_any_hit": 0.8260869565217391,
-          "macro_f1": 0.7138294711824124,
-          "bal_acc": 0.7083333333333334,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                12,
-                3,
-                3,
-                0
-              ],
-              [
-                4,
-                24,
-                4,
-                0
-              ],
-              [
-                0,
-                7,
-                17,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 29,
-              "recall_top1": 0.4827586206896552,
-              "precision": 0.75,
-              "f1": 0.5874125874125874,
-              "n_predicted": 16
-            },
-            "Gi/o": {
-              "n": 47,
-              "recall_top1": 0.7021276595744681,
-              "precision": 0.7058823529411765,
-              "f1": 0.7040000000000001,
-              "n_predicted": 34
-            },
-            "Gq/11": {
-              "n": 39,
-              "recall_top1": 0.5641025641025641,
-              "precision": 0.7083333333333334,
-              "f1": 0.6280436607892528,
-              "n_predicted": 24
-            },
-            "G12/13": {
-              "n": 4,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.4337544172354367,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.516757051150004
-          ],
-          "null95_macro_f1": 0.41584872771419296,
-          "null95_top1": 0.5114130434782608,
-          "above_null": true
-        },
-        "near_half": {
-          "n": 92,
-          "top1_hit": 0.7934782608695652,
-          "top1_any_hit": 0.8152173913043478,
-          "macro_f1": 0.7230873888016744,
-          "bal_acc": 0.7132539682539684,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                4,
-                1,
-                2,
-                0
-              ],
-              [
-                1,
-                43,
-                6,
-                0
-              ],
-              [
-                1,
-                6,
-                17,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 9,
-              "recall_top1": 0.4444444444444444,
-              "precision": 0.6666666666666666,
-              "f1": 0.5333333333333333,
-              "n_predicted": 6
-            },
-            "Gi/o": {
-              "n": 58,
-              "recall_top1": 0.8620689655172413,
-              "precision": 0.86,
-              "f1": 0.8610332398878653,
-              "n_predicted": 50
-            },
-            "Gq/11": {
-              "n": 33,
-              "recall_top1": 0.5757575757575758,
-              "precision": 0.68,
-              "f1": 0.6235521235521236,
-              "n_predicted": 25
-            },
-            "G12/13": {
-              "n": 7,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.5868995332199595,
-          "nn_sim_range": [
-            0.5175230205059052,
-            0.7902355790138245
-          ],
-          "null95_macro_f1": 0.40772025990747723,
-          "null95_top1": 0.5978260869565217,
-          "above_null": true
-        }
-      }
-    },
-    "maml": {
-      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
-      "median_nn_sim": 0.5171400358279545,
-      "q1_nn_sim": 0.43781358003616333,
-      "threshold_context_only": 0.85,
-      "n_total": 184,
-      "n_below_threshold": 184,
-      "strata": {
-        "hardest_quartile": {
-          "n": 46,
-          "top1_hit": 0.5869565217391305,
-          "top1_any_hit": 0.6739130434782609,
-          "macro_f1": 0.572043010752688,
-          "bal_acc": 0.564021164021164,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                4,
-                4,
-                1,
-                0
-              ],
-              [
-                2,
-                8,
-                5,
-                0
-              ],
-              [
-                0,
-                4,
-                10,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 14,
-              "recall_top1": 0.35714285714285715,
-              "precision": 0.6666666666666666,
-              "f1": 0.46511627906976744,
-              "n_predicted": 6
-            },
-            "Gi/o": {
-              "n": 23,
-              "recall_top1": 0.4782608695652174,
-              "precision": 0.5,
-              "f1": 0.4888888888888889,
-              "n_predicted": 16
-            },
-            "Gq/11": {
-              "n": 20,
-              "recall_top1": 0.55,
-              "precision": 0.625,
-              "f1": 0.5851063829787234,
-              "n_predicted": 16
-            },
-            "G12/13": {
-              "n": 1,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.38466307931188226,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.4339163899421692
-          ],
-          "null95_macro_f1": 0.46168413342348413,
-          "null95_top1": 0.5434782608695652,
-          "above_null": true
-        },
-        "far_half": {
-          "n": 92,
-          "top1_hit": 0.6956521739130435,
-          "top1_any_hit": 0.7717391304347826,
-          "macro_f1": 0.6786858974358975,
-          "bal_acc": 0.6724537037037037,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                11,
-                5,
-                2,
-                0
-              ],
-              [
-                3,
-                21,
-                8,
-                0
-              ],
-              [
-                0,
-                6,
-                18,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 29,
-              "recall_top1": 0.41379310344827586,
-              "precision": 0.7857142857142857,
-              "f1": 0.542094455852156,
-              "n_predicted": 14
-            },
-            "Gi/o": {
-              "n": 47,
-              "recall_top1": 0.6170212765957447,
-              "precision": 0.65625,
-              "f1": 0.6360313315926893,
-              "n_predicted": 32
-            },
-            "Gq/11": {
-              "n": 39,
-              "recall_top1": 0.5897435897435898,
-              "precision": 0.6428571428571429,
-              "f1": 0.6151560178306092,
-              "n_predicted": 28
-            },
-            "G12/13": {
-              "n": 4,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.4337544172354367,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.516757051150004
-          ],
-          "null95_macro_f1": 0.4122870699861474,
-          "null95_top1": 0.5108695652173914,
-          "above_null": true
-        },
-        "near_half": {
-          "n": 92,
-          "top1_hit": 0.7065217391304348,
-          "top1_any_hit": 0.7608695652173914,
-          "macro_f1": 0.5864649012189996,
-          "bal_acc": 0.5785714285714286,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                2,
-                1,
-                4,
-                0
-              ],
-              [
-                0,
-                35,
-                15,
-                0
-              ],
-              [
-                1,
-                5,
-                18,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 9,
-              "recall_top1": 0.2222222222222222,
-              "precision": 0.6666666666666666,
-              "f1": 0.3333333333333333,
-              "n_predicted": 3
-            },
-            "Gi/o": {
-              "n": 58,
-              "recall_top1": 0.7068965517241379,
-              "precision": 0.8536585365853658,
-              "f1": 0.7733764483966586,
-              "n_predicted": 41
-            },
-            "Gq/11": {
-              "n": 33,
-              "recall_top1": 0.6666666666666666,
-              "precision": 0.4864864864864865,
-              "f1": 0.5625,
-              "n_predicted": 37
-            },
-            "G12/13": {
-              "n": 7,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.5868995332199595,
-          "nn_sim_range": [
-            0.5175230205059052,
-            0.7902355790138245
-          ],
-          "null95_macro_f1": 0.40819152546975124,
-          "null95_top1": 0.5543478260869565,
-          "above_null": true
-        }
-      }
-    },
-    "ml": {
-      "rule": "Receptors are stratified by the highest centred cosine to the labelled receptors of the fold that held them out (their nearest out-of-fold relative). The cuts are QUANTILES of that similarity, not absolute values: far_half / near_half at the median, plus hardest_quartile (the bottom 25 %). The far / hardest stratum IS the orphan scenario - an orphan has no labelled sibling - so that number, not the pooled one, is what the axis delivers in use; a pooled score can look healthy while the far stratum sits at chance. NOTE the strata overlap by design (hardest_quartile is a subset of far_half), so their n's do not add up to the total. An absolute cut was tried first and was useless: grouped CV removes a receptor's whole family, so in CV essentially nobody is above PSEUDO_LABEL_SIM_THRESHOLD and the split degenerated to one stratum. That constant is reported below as context only (n_below_threshold) and is never a cut.",
-      "median_nn_sim": 0.5171400358279545,
-      "q1_nn_sim": 0.43781358003616333,
-      "threshold_context_only": 0.85,
-      "n_total": 184,
-      "n_below_threshold": 184,
-      "strata": {
-        "hardest_quartile": {
-          "n": 46,
-          "top1_hit": 0.6086956521739131,
-          "top1_any_hit": 0.717391304347826,
-          "macro_f1": 0.5914750957854406,
-          "bal_acc": 0.5788359788359788,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                5,
-                3,
-                1,
-                0
-              ],
-              [
-                1,
-                7,
-                7,
-                0
-              ],
-              [
-                0,
-                4,
-                10,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 14,
-              "recall_top1": 0.42857142857142855,
-              "precision": 0.8333333333333334,
-              "f1": 0.5660377358490566,
-              "n_predicted": 6
-            },
-            "Gi/o": {
-              "n": 23,
-              "recall_top1": 0.4782608695652174,
-              "precision": 0.5,
-              "f1": 0.4888888888888889,
-              "n_predicted": 14
-            },
-            "Gq/11": {
-              "n": 20,
-              "recall_top1": 0.55,
-              "precision": 0.5555555555555556,
-              "f1": 0.5527638190954774,
-              "n_predicted": 18
-            },
-            "G12/13": {
-              "n": 1,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.38466307931188226,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.4339163899421692
-          ],
-          "null95_macro_f1": 0.46093189964157705,
-          "null95_top1": 0.5445652173913039,
-          "above_null": true
-        },
-        "far_half": {
-          "n": 92,
-          "top1_hit": 0.6847826086956522,
-          "top1_any_hit": 0.7717391304347826,
-          "macro_f1": 0.6611419467571179,
-          "bal_acc": 0.6458333333333334,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                12,
-                5,
-                1,
-                0
-              ],
-              [
-                2,
-                22,
-                8,
-                0
-              ],
-              [
-                0,
-                10,
-                14,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 29,
-              "recall_top1": 0.4482758620689655,
-              "precision": 0.8571428571428571,
-              "f1": 0.5886792452830188,
-              "n_predicted": 14
-            },
-            "Gi/o": {
-              "n": 47,
-              "recall_top1": 0.6808510638297872,
-              "precision": 0.5945945945945946,
-              "f1": 0.6348061316501352,
-              "n_predicted": 37
-            },
-            "Gq/11": {
-              "n": 39,
-              "recall_top1": 0.46153846153846156,
-              "precision": 0.6086956521739131,
-              "f1": 0.525,
-              "n_predicted": 23
-            },
-            "G12/13": {
-              "n": 4,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.4337544172354367,
-          "nn_sim_range": [
-            0.31125717361768085,
-            0.516757051150004
-          ],
-          "null95_macro_f1": 0.4139388590475546,
-          "null95_top1": 0.5217391304347826,
-          "above_null": true
-        },
-        "near_half": {
-          "n": 92,
-          "top1_hit": 0.7282608695652174,
-          "top1_any_hit": 0.782608695652174,
-          "macro_f1": 0.5250544662309368,
-          "bal_acc": 0.5153968253968254,
-          "confusion": {
-            "labels": [
-              "Gs",
-              "Gi/o",
-              "Gq/11",
-              "G12/13"
-            ],
-            "rows": "true",
-            "cols": "predicted",
-            "matrix": [
-              [
-                1,
-                2,
-                4,
-                0
-              ],
-              [
-                0,
-                41,
-                9,
-                0
-              ],
-              [
-                1,
-                9,
-                14,
-                0
-              ],
-              [
-                0,
-                0,
-                0,
-                0
-              ]
-            ],
-            "note": "receptors with exactly one primary class"
-          },
-          "per_class": {
-            "Gs": {
-              "n": 9,
-              "recall_top1": 0.1111111111111111,
-              "precision": 0.5,
-              "f1": 0.1818181818181818,
-              "n_predicted": 2
-            },
-            "Gi/o": {
-              "n": 58,
-              "recall_top1": 0.8103448275862069,
-              "precision": 0.7884615384615384,
-              "f1": 0.7992534218166736,
-              "n_predicted": 52
-            },
-            "Gq/11": {
-              "n": 33,
-              "recall_top1": 0.5757575757575758,
-              "precision": 0.5185185185185185,
-              "f1": 0.5456410256410257,
-              "n_predicted": 27
-            },
-            "G12/13": {
-              "n": 7,
-              "recall_top1": 0.0,
-              "precision": NaN,
-              "f1": 0.0,
-              "n_predicted": 0
-            }
-          },
-          "nn_sim_mean": 0.5868995332199595,
-          "nn_sim_range": [
-            0.5175230205059052,
-            0.7902355790138245
-          ],
-          "null95_macro_f1": 0.4143430796071058,
-          "null95_top1": 0.5874999999999999,
-          "above_null": true
         }
       }
     }

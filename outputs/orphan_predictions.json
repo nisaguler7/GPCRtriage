@@ -7,26 +7,26 @@
     "gene": "GPR20",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 3,
     "fused_probs": {
-      "Gs": 0.0964,
-      "Gi/o": 0.4734,
-      "Gq/11": 0.2964,
-      "G12/13": 0.1338
+      "Gs": 0.0235,
+      "Gi/o": 0.3741,
+      "Gq/11": 0.2843,
+      "G12/13": 0.3181
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.4734,
+    "confidence": 0.3741,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gi/o",
+      "lr": "G12/13",
       "maml": "Gi/o",
       "ml": "Gq/11",
       "expr": "Gq/11"
@@ -35,17 +35,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.16126559674739838
+      "uncertainty": 0.16390854120254517
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.6220315098762512,
+      "confidence": 0.6210430264472961,
       "nearest_neighbor": "lt4r2_human",
       "neighbor_sim": 0.5466971397399902,
       "neighbor_sim_percentile": 0.739,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -57,20 +57,20 @@
     "gene": "GPR22",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.0081,
-      "Gi/o": 0.9527,
-      "Gq/11": 0.0341,
-      "G12/13": 0.0051
+      "Gs": 0.0091,
+      "Gi/o": 0.9516,
+      "Gq/11": 0.0346,
+      "G12/13": 0.0048
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9527,
+    "confidence": 0.9516,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -85,17 +85,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.01344553753733635
+      "uncertainty": 0.013206269592046738
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.776271641254425,
+      "confidence": 0.7899827361106873,
       "nearest_neighbor": "acm4_human",
       "neighbor_sim": 0.4029131531715393,
       "neighbor_sim_percentile": 0.196,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -109,18 +109,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.5064,
-      "Gi/o": 0.3748,
-      "Gq/11": 0.1128,
-      "G12/13": 0.0061
+      "Gs": 0.4801,
+      "Gi/o": 0.4091,
+      "Gq/11": 0.1051,
+      "G12/13": 0.0057
     },
     "predicted_class": "Gs",
-    "confidence": 0.5064,
+    "confidence": 0.4801,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -135,17 +135,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.26604217290878296
+      "uncertainty": 0.26562681794166565
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.36850419640541077,
+      "confidence": 0.427651584148407,
       "nearest_neighbor": "hrh3_human",
       "neighbor_sim": 0.44390934705734253,
       "neighbor_sim_percentile": 0.359,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -159,18 +159,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0019,
-      "Gi/o": 0.9904,
-      "Gq/11": 0.0058,
-      "G12/13": 0.0019
+      "Gs": 0.0022,
+      "Gi/o": 0.9888,
+      "Gq/11": 0.0072,
+      "G12/13": 0.0018
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9904,
+    "confidence": 0.9888,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -185,17 +185,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.006562909111380577
+      "uncertainty": 0.006550864316523075
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.9597070217132568,
+      "confidence": 0.9608797430992126,
       "nearest_neighbor": "fpr3_human",
       "neighbor_sim": 0.7870162725448608,
       "neighbor_sim_percentile": 1.0,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -209,18 +209,18 @@
     "status": "predicted",
     "tier": 3,
     "fused_probs": {
-      "Gs": 0.611,
-      "Gi/o": 0.0737,
-      "Gq/11": 0.3085,
-      "G12/13": 0.0068
+      "Gs": 0.5539,
+      "Gi/o": 0.1544,
+      "Gq/11": 0.2839,
+      "G12/13": 0.0077
     },
     "predicted_class": "Gs",
-    "confidence": 0.611,
+    "confidence": 0.5539,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -235,17 +235,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.14312759041786194
+      "uncertainty": 0.14358238875865936
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.45628589391708374,
+      "confidence": 0.5337884426116943,
       "nearest_neighbor": "cnr1_human",
       "neighbor_sim": 0.3372073173522949,
       "neighbor_sim_percentile": 0.043,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -259,18 +259,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0088,
-      "Gi/o": 0.9568,
-      "Gq/11": 0.0289,
-      "G12/13": 0.0055
+      "Gs": 0.0125,
+      "Gi/o": 0.952,
+      "Gq/11": 0.0286,
+      "G12/13": 0.0069
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9568,
+    "confidence": 0.952,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -285,17 +285,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.02214592881500721
+      "uncertainty": 0.02204451523721218
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8351722359657288,
+      "confidence": 0.8426479697227478,
       "nearest_neighbor": "mtr1a_human",
       "neighbor_sim": 0.7317463159561157,
       "neighbor_sim_percentile": 0.973,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -309,18 +309,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.7171,
-      "Gi/o": 0.2174,
-      "Gq/11": 0.0397,
-      "G12/13": 0.0258
+      "Gs": 0.6807,
+      "Gi/o": 0.2286,
+      "Gq/11": 0.0402,
+      "G12/13": 0.0506
     },
     "predicted_class": "Gs",
-    "confidence": 0.7171,
+    "confidence": 0.6807,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -335,17 +335,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.2420341670513153
+      "uncertainty": 0.2382613867521286
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6967021226882935,
+      "confidence": 0.6620004773139954,
       "nearest_neighbor": "gpbar_human",
       "neighbor_sim": 0.6510496139526367,
       "neighbor_sim_percentile": 0.967,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -359,18 +359,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.7655,
+      "Gs": 0.7372,
       "Gi/o": 0.1201,
-      "Gq/11": 0.0934,
-      "G12/13": 0.0211
+      "Gq/11": 0.108,
+      "G12/13": 0.0347
     },
     "predicted_class": "Gs",
-    "confidence": 0.7655,
+    "confidence": 0.7372,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -385,19 +385,19 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.27442583441734314
+      "uncertainty": 0.26748690009117126
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.5144912004470825,
+      "confidence": 0.5412080883979797,
       "nearest_neighbor": "5ht6r_human",
       "neighbor_sim": 0.4824898838996887,
       "neighbor_sim_percentile": 0.527,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "deep"
   },
   {
     "orphan_idx": 8,
@@ -409,18 +409,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0145,
-      "Gi/o": 0.9097,
-      "Gq/11": 0.0688,
-      "G12/13": 0.007
+      "Gs": 0.0127,
+      "Gi/o": 0.91,
+      "Gq/11": 0.0686,
+      "G12/13": 0.0087
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9097,
+    "confidence": 0.91,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -435,17 +435,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.017411990091204643
+      "uncertainty": 0.01744058169424534
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6189532279968262,
+      "confidence": 0.6368993520736694,
       "nearest_neighbor": "p2y14_human",
       "neighbor_sim": 0.4698740243911743,
       "neighbor_sim_percentile": 0.489,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -459,18 +459,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0982,
-      "Gi/o": 0.0818,
-      "Gq/11": 0.8,
-      "G12/13": 0.02
+      "Gs": 0.0694,
+      "Gi/o": 0.0799,
+      "Gq/11": 0.8294,
+      "G12/13": 0.0214
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.8,
+    "confidence": 0.8294,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -485,17 +485,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.11010865867137909
+      "uncertainty": 0.10979370772838593
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.49756383895874023,
+      "confidence": 0.5335385799407959,
       "nearest_neighbor": "lpar2_human",
       "neighbor_sim": 0.29528120160102844,
       "neighbor_sim_percentile": 0.011,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -509,18 +509,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0071,
-      "Gi/o": 0.8533,
-      "Gq/11": 0.1347,
-      "G12/13": 0.0049
+      "Gs": 0.0068,
+      "Gi/o": 0.8923,
+      "Gq/11": 0.0953,
+      "G12/13": 0.0056
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8533,
+    "confidence": 0.8923,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -535,17 +535,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.014470991678535938
+      "uncertainty": 0.01406830083578825
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.705645740032196,
+      "confidence": 0.672642171382904,
       "nearest_neighbor": "hcar2_human",
       "neighbor_sim": 0.369054913520813,
       "neighbor_sim_percentile": 0.087,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -559,18 +559,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.7253,
-      "Gi/o": 0.0567,
-      "Gq/11": 0.2002,
-      "G12/13": 0.0178
+      "Gs": 0.6203,
+      "Gi/o": 0.0632,
+      "Gq/11": 0.297,
+      "G12/13": 0.0194
     },
     "predicted_class": "Gs",
-    "confidence": 0.7253,
+    "confidence": 0.6203,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -585,17 +585,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.14928090572357178
+      "uncertainty": 0.14867427945137024
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.5287770628929138,
+      "confidence": 0.4866260588169098,
       "nearest_neighbor": "oxer1_human",
       "neighbor_sim": 0.2979379892349243,
       "neighbor_sim_percentile": 0.011,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -607,45 +607,45 @@
     "gene": "GPR149",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.2682,
-      "Gi/o": 0.5733,
-      "Gq/11": 0.0662,
-      "G12/13": 0.0923
+      "Gs": 0.1228,
+      "Gi/o": 0.6823,
+      "Gq/11": 0.0753,
+      "G12/13": 0.1195
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5733,
+    "confidence": 0.6823,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gs",
+      "lr": "Gi/o",
       "maml": "Gi/o",
       "ml": "Gi/o",
       "expr": "Gi/o"
     },
     "conformal_set": "{Gi/o}",
-    "models_agree": false,
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.1259257197380066
+      "uncertainty": 0.1256008893251419
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5234311819076538,
+      "confidence": 0.5168619155883789,
       "nearest_neighbor": "s1pr4_human",
       "neighbor_sim": 0.38946759700775146,
       "neighbor_sim_percentile": 0.147,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -657,26 +657,26 @@
     "gene": "GPR150",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.6011,
-      "Gi/o": 0.1099,
-      "Gq/11": 0.252,
-      "G12/13": 0.0371
+      "Gs": 0.6452,
+      "Gi/o": 0.111,
+      "Gq/11": 0.1991,
+      "G12/13": 0.0446
     },
     "predicted_class": "Gs",
-    "confidence": 0.6011,
+    "confidence": 0.6452,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gs",
-      "lr": "Gq/11",
+      "lr": "Gs",
       "maml": "Gs",
       "ml": "Gi/o",
       "expr": "Gi/o"
@@ -685,17 +685,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.10478854179382324
+      "uncertainty": 0.10106600075960159
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.37123820185661316,
+      "confidence": 0.37218278646469116,
       "nearest_neighbor": "s1pr5_human",
       "neighbor_sim": 0.5639773011207581,
       "neighbor_sim_percentile": 0.783,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -707,45 +707,45 @@
     "gene": "GPR152",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.3837,
-      "Gi/o": 0.4288,
-      "Gq/11": 0.1802,
-      "G12/13": 0.0074
+      "Gs": 0.219,
+      "Gi/o": 0.6948,
+      "Gq/11": 0.0746,
+      "G12/13": 0.0116
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.4288,
+    "confidence": 0.6948,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gs",
-      "maml": "Gq/11",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
       "ml": "Gi/o",
       "expr": "Gq/11"
     },
     "conformal_set": "{Gi/o}",
-    "models_agree": false,
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.35824528336524963
+      "uncertainty": 0.3583543002605438
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7110719084739685,
+      "confidence": 0.6867867708206177,
       "nearest_neighbor": "lt4r2_human",
       "neighbor_sim": 0.4811648726463318,
       "neighbor_sim_percentile": 0.522,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -759,18 +759,18 @@
     "status": "predicted",
     "tier": 3,
     "fused_probs": {
-      "Gs": 0.6014,
-      "Gi/o": 0.3738,
-      "Gq/11": 0.0182,
-      "G12/13": 0.0067
+      "Gs": 0.5527,
+      "Gi/o": 0.4235,
+      "Gq/11": 0.0179,
+      "G12/13": 0.0058
     },
     "predicted_class": "Gs",
-    "confidence": 0.6014,
+    "confidence": 0.5527,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -785,17 +785,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.23486775159835815
+      "uncertainty": 0.23382093012332916
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.4575807452201843,
+      "confidence": 0.45821815729141235,
       "nearest_neighbor": "cnr1_human",
       "neighbor_sim": 0.45503562688827515,
       "neighbor_sim_percentile": 0.397,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -809,18 +809,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.8264,
-      "Gi/o": 0.1194,
-      "Gq/11": 0.0522,
+      "Gs": 0.8153,
+      "Gi/o": 0.1213,
+      "Gq/11": 0.0614,
       "G12/13": 0.002
     },
     "predicted_class": "Gs",
-    "confidence": 0.8264,
+    "confidence": 0.8153,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -835,17 +835,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.049270931631326675
+      "uncertainty": 0.049164026975631714
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.57291179895401,
+      "confidence": 0.5311198234558105,
       "nearest_neighbor": "5ht7r_human",
       "neighbor_sim": 0.5115989446640015,
       "neighbor_sim_percentile": 0.614,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -859,18 +859,18 @@
     "status": "predicted",
     "tier": 3,
     "fused_probs": {
-      "Gs": 0.1697,
-      "Gi/o": 0.351,
-      "Gq/11": 0.476,
-      "G12/13": 0.0034
+      "Gs": 0.1118,
+      "Gi/o": 0.3372,
+      "Gq/11": 0.5473,
+      "G12/13": 0.0038
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.476,
+    "confidence": 0.5473,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -885,17 +885,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.1770423948764801
+      "uncertainty": 0.1776166409254074
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5857784152030945,
+      "confidence": 0.5692325234413147,
       "nearest_neighbor": "drd1_human",
       "neighbor_sim": 0.44985079765319824,
       "neighbor_sim_percentile": 0.38,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -907,20 +907,20 @@
     "gene": "MRGPRF",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.0123,
-      "Gi/o": 0.9279,
-      "Gq/11": 0.0386,
-      "G12/13": 0.0212
+      "Gs": 0.012,
+      "Gi/o": 0.9102,
+      "Gq/11": 0.0393,
+      "G12/13": 0.0385
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9279,
+    "confidence": 0.9102,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -935,17 +935,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.16559450328350067
+      "uncertainty": 0.16633598506450653
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7760980725288391,
+      "confidence": 0.8055292367935181,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.47818851470947266,
       "neighbor_sim_percentile": 0.516,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -959,18 +959,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.1641,
-      "Gi/o": 0.6708,
-      "Gq/11": 0.1346,
-      "G12/13": 0.0304
+      "Gs": 0.1189,
+      "Gi/o": 0.6724,
+      "Gq/11": 0.1372,
+      "G12/13": 0.0715
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.6708,
+    "confidence": 0.6724,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -985,17 +985,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3065919280052185
+      "uncertainty": 0.3055456280708313
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.6125033497810364,
+      "confidence": 0.5859137773513794,
       "nearest_neighbor": "ffar1_human",
       "neighbor_sim": 0.5004642009735107,
       "neighbor_sim_percentile": 0.587,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -1009,18 +1009,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.3797,
-      "Gi/o": 0.5285,
-      "Gq/11": 0.0791,
-      "G12/13": 0.0127
+      "Gs": 0.2997,
+      "Gi/o": 0.5918,
+      "Gq/11": 0.0885,
+      "G12/13": 0.0199
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5285,
+    "confidence": 0.5918,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1035,17 +1035,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3819045126438141
+      "uncertainty": 0.3794616758823395
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.4062521457672119,
+      "confidence": 0.4032992720603943,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.39351901412010193,
       "neighbor_sim_percentile": 0.174,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -1057,20 +1057,20 @@
     "gene": "GPR21",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.9434,
-      "Gi/o": 0.0265,
-      "Gq/11": 0.0286,
-      "G12/13": 0.0015
+      "Gs": 0.9302,
+      "Gi/o": 0.0369,
+      "Gq/11": 0.031,
+      "G12/13": 0.0019
     },
     "predicted_class": "Gs",
-    "confidence": 0.9434,
+    "confidence": 0.9302,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1085,17 +1085,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.004398753866553307
+      "uncertainty": 0.004374637268483639
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.7227606773376465,
+      "confidence": 0.6864418387413025,
       "nearest_neighbor": "gp119_human",
       "neighbor_sim": 0.6028314232826233,
       "neighbor_sim_percentile": 0.891,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1109,18 +1109,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.6755,
-      "Gi/o": 0.2614,
-      "Gq/11": 0.0479,
-      "G12/13": 0.0151
+      "Gs": 0.6527,
+      "Gi/o": 0.2767,
+      "Gq/11": 0.0518,
+      "G12/13": 0.0187
     },
     "predicted_class": "Gs",
-    "confidence": 0.6755,
+    "confidence": 0.6527,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1135,17 +1135,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.22696323692798615
+      "uncertainty": 0.21931399405002594
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5350227355957031,
+      "confidence": 0.5180178880691528,
       "nearest_neighbor": "hrh3_human",
       "neighbor_sim": 0.4720304012298584,
       "neighbor_sim_percentile": 0.489,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -1159,18 +1159,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.8784,
-      "Gi/o": 0.0705,
-      "Gq/11": 0.0476,
-      "G12/13": 0.0035
+      "Gs": 0.8645,
+      "Gi/o": 0.079,
+      "Gq/11": 0.0527,
+      "G12/13": 0.0038
     },
     "predicted_class": "Gs",
-    "confidence": 0.8784,
+    "confidence": 0.8645,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1185,17 +1185,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.02181580662727356
+      "uncertainty": 0.020494388416409492
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.4665435552597046,
+      "confidence": 0.4850645363330841,
       "nearest_neighbor": "gp119_human",
       "neighbor_sim": 0.5445285439491272,
       "neighbor_sim_percentile": 0.739,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1207,20 +1207,20 @@
     "gene": "GPR85",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.8992,
-      "Gi/o": 0.0425,
-      "Gq/11": 0.0478,
-      "G12/13": 0.0105
+      "Gs": 0.8508,
+      "Gi/o": 0.0579,
+      "Gq/11": 0.0792,
+      "G12/13": 0.012
     },
     "predicted_class": "Gs",
-    "confidence": 0.8992,
+    "confidence": 0.8508,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1235,17 +1235,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.06323134154081345
+      "uncertainty": 0.06345595419406891
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.775937020778656,
+      "confidence": 0.7752145528793335,
       "nearest_neighbor": "cnr1_human",
       "neighbor_sim": 0.31857067346572876,
       "neighbor_sim_percentile": 0.016,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1259,18 +1259,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.073,
-      "Gi/o": 0.8963,
-      "Gq/11": 0.0176,
-      "G12/13": 0.0131
+      "Gs": 0.0747,
+      "Gi/o": 0.8872,
+      "Gq/11": 0.0229,
+      "G12/13": 0.0151
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8963,
+    "confidence": 0.8872,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1285,17 +1285,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.03523297235369682
+      "uncertainty": 0.03647070378065109
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6241429448127747,
+      "confidence": 0.5541372895240784,
       "nearest_neighbor": "mtr1b_human",
       "neighbor_sim": 0.4047297239303589,
       "neighbor_sim_percentile": 0.196,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1307,20 +1307,20 @@
     "gene": "GPR3",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.9355,
-      "Gi/o": 0.0277,
-      "Gq/11": 0.0341,
+      "Gs": 0.9342,
+      "Gi/o": 0.0278,
+      "Gq/11": 0.0353,
       "G12/13": 0.0027
     },
     "predicted_class": "Gs",
-    "confidence": 0.9355,
+    "confidence": 0.9342,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1335,17 +1335,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.10009492933750153
+      "uncertainty": 0.1007428765296936
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.8528152704238892,
+      "confidence": 0.848755419254303,
       "nearest_neighbor": "s1pr3_human",
       "neighbor_sim": 0.3305845260620117,
       "neighbor_sim_percentile": 0.038,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1357,26 +1357,26 @@
     "gene": "GPR4",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.0193,
-      "Gi/o": 0.4235,
-      "Gq/11": 0.4934,
-      "G12/13": 0.0638
+      "Gs": 0.0128,
+      "Gi/o": 0.2792,
+      "Gq/11": 0.6162,
+      "G12/13": 0.0918
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.4934,
+    "confidence": 0.6162,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gq/11",
-      "lr": "Gi/o",
+      "lr": "Gq/11",
       "maml": "Gq/11",
       "ml": "Gi/o",
       "expr": "Gi/o"
@@ -1385,17 +1385,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.12916547060012817
+      "uncertainty": 0.1301720142364502
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7425879836082458,
+      "confidence": 0.7665784358978271,
       "nearest_neighbor": "lpar5_human",
       "neighbor_sim": 0.5236058235168457,
       "neighbor_sim_percentile": 0.658,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -1407,20 +1407,20 @@
     "gene": "GPR6",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.8563,
-      "Gi/o": 0.0244,
-      "Gq/11": 0.1084,
-      "G12/13": 0.0109
+      "Gs": 0.8521,
+      "Gi/o": 0.023,
+      "Gq/11": 0.1136,
+      "G12/13": 0.0112
     },
     "predicted_class": "Gs",
-    "confidence": 0.8563,
+    "confidence": 0.8521,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1435,17 +1435,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.14430975914001465
+      "uncertainty": 0.14496152102947235
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.8070623874664307,
+      "confidence": 0.7858225107192993,
       "nearest_neighbor": "lpar2_human",
       "neighbor_sim": 0.3099631369113922,
       "neighbor_sim_percentile": 0.016,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1457,20 +1457,20 @@
     "gene": "GPR12",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.8591,
-      "Gi/o": 0.0417,
-      "Gq/11": 0.0947,
-      "G12/13": 0.0045
+      "Gs": 0.8776,
+      "Gi/o": 0.0354,
+      "Gq/11": 0.0829,
+      "G12/13": 0.004
     },
     "predicted_class": "Gs",
-    "confidence": 0.8591,
+    "confidence": 0.8776,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1485,17 +1485,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.07893287390470505
+      "uncertainty": 0.07872825115919113
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.7731218338012695,
+      "confidence": 0.800105631351471,
       "nearest_neighbor": "s1pr3_human",
       "neighbor_sim": 0.4220525622367859,
       "neighbor_sim_percentile": 0.239,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1509,18 +1509,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0171,
-      "Gi/o": 0.86,
-      "Gq/11": 0.1175,
-      "G12/13": 0.0054
+      "Gs": 0.0189,
+      "Gi/o": 0.7993,
+      "Gq/11": 0.1756,
+      "G12/13": 0.0063
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.86,
+    "confidence": 0.7993,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1535,17 +1535,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.046021830290555954
+      "uncertainty": 0.04589056223630905
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7804288268089294,
+      "confidence": 0.7788999676704407,
       "nearest_neighbor": "agtr1_human",
       "neighbor_sim": 0.6073858141899109,
       "neighbor_sim_percentile": 0.902,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1559,18 +1559,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0146,
-      "Gi/o": 0.0823,
-      "Gq/11": 0.8983,
-      "G12/13": 0.0047
+      "Gs": 0.0129,
+      "Gi/o": 0.0872,
+      "Gq/11": 0.8949,
+      "G12/13": 0.005
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.8983,
+    "confidence": 0.8949,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1585,17 +1585,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.0263688825070858
+      "uncertainty": 0.027043914422392845
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.5438020825386047,
+      "confidence": 0.5630536675453186,
       "nearest_neighbor": "npsr1_human",
       "neighbor_sim": 0.42915529012680054,
       "neighbor_sim_percentile": 0.272,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1609,18 +1609,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0043,
-      "Gi/o": 0.8853,
-      "Gq/11": 0.0875,
-      "G12/13": 0.023
+      "Gs": 0.004,
+      "Gi/o": 0.9265,
+      "Gq/11": 0.0426,
+      "G12/13": 0.027
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8853,
+    "confidence": 0.9265,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1635,17 +1635,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.05490736663341522
+      "uncertainty": 0.055513449013233185
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8052617907524109,
+      "confidence": 0.81086665391922,
       "nearest_neighbor": "lt4r2_human",
       "neighbor_sim": 0.6459234952926636,
       "neighbor_sim_percentile": 0.957,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1659,43 +1659,43 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0082,
-      "Gi/o": 0.6996,
-      "Gq/11": 0.2826,
-      "G12/13": 0.0096
+      "Gs": 0.0081,
+      "Gi/o": 0.6456,
+      "Gq/11": 0.324,
+      "G12/13": 0.0223
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.6996,
+    "confidence": 0.6456,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
       "lr": "Gi/o",
-      "maml": "Gq/11",
+      "maml": "Gi/o",
       "ml": "Gi/o",
       "expr": "Gi/o"
     },
     "conformal_set": "{Gi/o, Gq/11}",
-    "models_agree": false,
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.18056531250476837
+      "uncertainty": 0.1815180480480194
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6580883860588074,
+      "confidence": 0.6553654074668884,
       "nearest_neighbor": "lpar5_human",
       "neighbor_sim": 0.5399423837661743,
       "neighbor_sim_percentile": 0.723,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -1709,18 +1709,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0036,
-      "Gi/o": 0.9791,
-      "Gq/11": 0.0148,
-      "G12/13": 0.0025
+      "Gs": 0.0044,
+      "Gi/o": 0.9725,
+      "Gq/11": 0.0204,
+      "G12/13": 0.0027
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9791,
+    "confidence": 0.9725,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1735,17 +1735,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.0052214572206139565
+      "uncertainty": 0.005249865353107452
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.9042118787765503,
+      "confidence": 0.9037784934043884,
       "nearest_neighbor": "fpr3_human",
       "neighbor_sim": 0.7762473821640015,
       "neighbor_sim_percentile": 0.989,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1759,18 +1759,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0035,
-      "Gi/o": 0.8338,
-      "Gq/11": 0.1112,
-      "G12/13": 0.0514
+      "Gs": 0.003,
+      "Gi/o": 0.831,
+      "Gq/11": 0.1188,
+      "G12/13": 0.0472
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8338,
+    "confidence": 0.831,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1785,17 +1785,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.13221174478530884
+      "uncertainty": 0.12883447110652924
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7033954858779907,
+      "confidence": 0.730590283870697,
       "nearest_neighbor": "p2y14_human",
       "neighbor_sim": 0.4957660734653473,
       "neighbor_sim_percentile": 0.571,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -1807,170 +1807,20 @@
     "gene": "GPR35",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.2338,
-      "Gi/o": 0.1039,
-      "Gq/11": 0.5658,
-      "G12/13": 0.0965
+      "Gs": 0.0746,
+      "Gi/o": 0.092,
+      "Gq/11": 0.661,
+      "G12/13": 0.1723
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.5658,
+    "confidence": 0.661,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
-      "expr": 0.0
-    },
-    "weights_from_cv": true,
-    "axis_votes": {
-      "dl": "Gq/11",
-      "lr": "Gs",
-      "maml": "Gq/11",
-      "ml": "Gq/11",
-      "expr": "Gi/o"
-    },
-    "conformal_set": "{Gq/11}",
-    "models_agree": false,
-    "dl_output": {
-      "pred_class": "Gq/11",
-      "uncertainty": 0.12982177734375
-    },
-    "ml_output": {
-      "pred_class": "Gq/11",
-      "confidence": 0.7361498475074768,
-      "nearest_neighbor": "lt4r2_human",
-      "neighbor_sim": 0.5210690498352051,
-      "neighbor_sim_percentile": 0.658,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
-    },
-    "route": "deep"
-  },
-  {
-    "orphan_idx": 37,
-    "global_idx": 221,
-    "entry_name": "gpr37_human",
-    "uniprot_id": "O15354",
-    "gene": "GPR37",
-    "label_provenance": "verified",
-    "status": "predicted",
-    "tier": 2,
-    "fused_probs": {
-      "Gs": 0.0037,
-      "Gi/o": 0.9541,
-      "Gq/11": 0.0403,
-      "G12/13": 0.0019
-    },
-    "predicted_class": "Gi/o",
-    "confidence": 0.9541,
-    "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
-      "expr": 0.0
-    },
-    "weights_from_cv": true,
-    "axis_votes": {
-      "dl": "Gi/o",
-      "lr": "Gi/o",
-      "maml": "Gi/o",
-      "ml": "Gi/o",
-      "expr": "Gq/11"
-    },
-    "conformal_set": "{Gi/o}",
-    "models_agree": true,
-    "dl_output": {
-      "pred_class": "Gi/o",
-      "uncertainty": 0.012868493795394897
-    },
-    "ml_output": {
-      "pred_class": "Gi/o",
-      "confidence": 0.8799617886543274,
-      "nearest_neighbor": "mtr1b_human",
-      "neighbor_sim": 0.3614054024219513,
-      "neighbor_sim_percentile": 0.082,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
-    },
-    "route": "fast"
-  },
-  {
-    "orphan_idx": 38,
-    "global_idx": 222,
-    "entry_name": "gpr37l1_human",
-    "uniprot_id": "O60883",
-    "gene": "GPR37L1",
-    "label_provenance": "verified",
-    "status": "predicted",
-    "tier": 2,
-    "fused_probs": {
-      "Gs": 0.0024,
-      "Gi/o": 0.9574,
-      "Gq/11": 0.0364,
-      "G12/13": 0.0038
-    },
-    "predicted_class": "Gi/o",
-    "confidence": 0.9574,
-    "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
-      "expr": 0.0
-    },
-    "weights_from_cv": true,
-    "axis_votes": {
-      "dl": "Gi/o",
-      "lr": "Gi/o",
-      "maml": "Gi/o",
-      "ml": "Gi/o",
-      "expr": "Gq/11"
-    },
-    "conformal_set": "{Gi/o}",
-    "models_agree": true,
-    "dl_output": {
-      "pred_class": "Gi/o",
-      "uncertainty": 0.01758461818099022
-    },
-    "ml_output": {
-      "pred_class": "Gi/o",
-      "confidence": 0.8444700837135315,
-      "nearest_neighbor": "rl3r1_human",
-      "neighbor_sim": 0.35981518030166626,
-      "neighbor_sim_percentile": 0.082,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
-    },
-    "route": "fast"
-  },
-  {
-    "orphan_idx": 39,
-    "global_idx": 223,
-    "entry_name": "gpr39_human",
-    "uniprot_id": "O43194",
-    "gene": "GPR39",
-    "label_provenance": "verified",
-    "status": "predicted",
-    "tier": 2,
-    "fused_probs": {
-      "Gs": 0.0323,
-      "Gi/o": 0.1723,
-      "Gq/11": 0.7917,
-      "G12/13": 0.0036
-    },
-    "predicted_class": "Gq/11",
-    "confidence": 0.7917,
-    "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -1985,17 +1835,167 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.126320943236351
+      "uncertainty": 0.12933781743049622
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.7193290591239929,
+      "confidence": 0.7145251035690308,
+      "nearest_neighbor": "lt4r2_human",
+      "neighbor_sim": 0.5210690498352051,
+      "neighbor_sim_percentile": 0.658,
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
+    },
+    "route": "deep"
+  },
+  {
+    "orphan_idx": 37,
+    "global_idx": 221,
+    "entry_name": "gpr37_human",
+    "uniprot_id": "O15354",
+    "gene": "GPR37",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0038,
+      "Gi/o": 0.9542,
+      "Gq/11": 0.0397,
+      "G12/13": 0.0022
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9542,
+    "weights": {
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.012555006891489029
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8792582154273987,
+      "nearest_neighbor": "mtr1b_human",
+      "neighbor_sim": 0.3614054024219513,
+      "neighbor_sim_percentile": 0.082,
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 38,
+    "global_idx": 222,
+    "entry_name": "gpr37l1_human",
+    "uniprot_id": "O60883",
+    "gene": "GPR37L1",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0021,
+      "Gi/o": 0.9631,
+      "Gq/11": 0.0311,
+      "G12/13": 0.0037
+    },
+    "predicted_class": "Gi/o",
+    "confidence": 0.9631,
+    "weights": {
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gi/o",
+      "lr": "Gi/o",
+      "maml": "Gi/o",
+      "ml": "Gi/o",
+      "expr": "Gq/11"
+    },
+    "conformal_set": "{Gi/o}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gi/o",
+      "uncertainty": 0.017799818888306618
+    },
+    "ml_output": {
+      "pred_class": "Gi/o",
+      "confidence": 0.8738366365432739,
+      "nearest_neighbor": "rl3r1_human",
+      "neighbor_sim": 0.35981518030166626,
+      "neighbor_sim_percentile": 0.082,
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
+    },
+    "route": "fast"
+  },
+  {
+    "orphan_idx": 39,
+    "global_idx": 223,
+    "entry_name": "gpr39_human",
+    "uniprot_id": "O43194",
+    "gene": "GPR39",
+    "label_provenance": "verified",
+    "status": "predicted",
+    "tier": 1,
+    "fused_probs": {
+      "Gs": 0.0464,
+      "Gi/o": 0.1318,
+      "Gq/11": 0.8141,
+      "G12/13": 0.0078
+    },
+    "predicted_class": "Gq/11",
+    "confidence": 0.8141,
+    "weights": {
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
+      "expr": 0.0
+    },
+    "weights_from_cv": true,
+    "axis_votes": {
+      "dl": "Gq/11",
+      "lr": "Gq/11",
+      "maml": "Gq/11",
+      "ml": "Gq/11",
+      "expr": "Gi/o"
+    },
+    "conformal_set": "{Gq/11}",
+    "models_agree": true,
+    "dl_output": {
+      "pred_class": "Gq/11",
+      "uncertainty": 0.12668529152870178
+    },
+    "ml_output": {
+      "pred_class": "Gq/11",
+      "confidence": 0.7555153965950012,
       "nearest_neighbor": "ntr1_human",
       "neighbor_sim": 0.43817609548568726,
       "neighbor_sim_percentile": 0.342,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2007,45 +2007,45 @@
     "gene": "GPR61",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.6992,
-      "Gi/o": 0.1469,
-      "Gq/11": 0.1503,
-      "G12/13": 0.0037
+      "Gs": 0.7221,
+      "Gi/o": 0.1639,
+      "Gq/11": 0.1108,
+      "G12/13": 0.0033
     },
     "predicted_class": "Gs",
-    "confidence": 0.6992,
+    "confidence": 0.7221,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gs",
       "lr": "Gs",
-      "maml": "Gq/11",
-      "ml": "Gi/o",
+      "maml": "Gs",
+      "ml": "Gs",
       "expr": "Gi/o"
     },
     "conformal_set": "{Gs, Gi/o}",
-    "models_agree": false,
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.06810291111469269
+      "uncertainty": 0.06735950708389282
     },
     "ml_output": {
-      "pred_class": "Gi/o",
-      "confidence": 0.4349425733089447,
+      "pred_class": "Gs",
+      "confidence": 0.4670291841030121,
       "nearest_neighbor": "5ht7r_human",
       "neighbor_sim": 0.46254462003707886,
       "neighbor_sim_percentile": 0.429,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2059,18 +2059,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.7861,
-      "Gi/o": 0.0789,
-      "Gq/11": 0.1301,
-      "G12/13": 0.0049
+      "Gs": 0.809,
+      "Gi/o": 0.0892,
+      "Gq/11": 0.0967,
+      "G12/13": 0.0051
     },
     "predicted_class": "Gs",
-    "confidence": 0.7861,
+    "confidence": 0.809,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2085,17 +2085,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.111293263733387
+      "uncertainty": 0.11322546005249023
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.5139226913452148,
+      "confidence": 0.5374830961227417,
       "nearest_neighbor": "5ht7r_human",
       "neighbor_sim": 0.4463120996952057,
       "neighbor_sim_percentile": 0.37,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2107,26 +2107,26 @@
     "gene": "GPR65",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.0231,
-      "Gi/o": 0.4598,
-      "Gq/11": 0.4131,
-      "G12/13": 0.104
+      "Gs": 0.0164,
+      "Gi/o": 0.4363,
+      "Gq/11": 0.4393,
+      "G12/13": 0.108
     },
-    "predicted_class": "Gi/o",
-    "confidence": 0.4598,
+    "predicted_class": "Gq/11",
+    "confidence": 0.4393,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gq/11",
-      "lr": "Gi/o",
+      "lr": "Gq/11",
       "maml": "Gq/11",
       "ml": "Gi/o",
       "expr": "Gi/o"
@@ -2135,17 +2135,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.20986752212047577
+      "uncertainty": 0.20931968092918396
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8517228364944458,
+      "confidence": 0.8776509761810303,
       "nearest_neighbor": "lpar4_human",
       "neighbor_sim": 0.4989682137966156,
       "neighbor_sim_percentile": 0.587,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2159,18 +2159,18 @@
     "status": "predicted",
     "tier": 3,
     "fused_probs": {
-      "Gs": 0.0453,
-      "Gi/o": 0.416,
-      "Gq/11": 0.4474,
-      "G12/13": 0.0914
+      "Gs": 0.0287,
+      "Gi/o": 0.3272,
+      "Gq/11": 0.4925,
+      "G12/13": 0.1516
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.4474,
+    "confidence": 0.4925,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2185,17 +2185,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.12497331202030182
+      "uncertainty": 0.12480796128511429
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6988089084625244,
+      "confidence": 0.7394998669624329,
       "nearest_neighbor": "ffar2_human",
       "neighbor_sim": 0.482992023229599,
       "neighbor_sim_percentile": 0.527,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2207,20 +2207,20 @@
     "gene": "GPR75",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.0162,
-      "Gi/o": 0.954,
-      "Gq/11": 0.0214,
-      "G12/13": 0.0084
+      "Gs": 0.0174,
+      "Gi/o": 0.95,
+      "Gq/11": 0.0245,
+      "G12/13": 0.0081
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.954,
+    "confidence": 0.95,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2235,17 +2235,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.008316399529576302
+      "uncertainty": 0.008194001391530037
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7939839363098145,
+      "confidence": 0.796248197555542,
       "nearest_neighbor": "drd3_human",
       "neighbor_sim": 0.43544459342956543,
       "neighbor_sim_percentile": 0.332,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2259,18 +2259,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0121,
-      "Gi/o": 0.0688,
-      "Gq/11": 0.9172,
+      "Gs": 0.0096,
+      "Gi/o": 0.0661,
+      "Gq/11": 0.9225,
       "G12/13": 0.0018
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.9172,
+    "confidence": 0.9225,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2285,17 +2285,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.018915453925728798
+      "uncertainty": 0.017255431041121483
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.6585139632225037,
+      "confidence": 0.6905750632286072,
       "nearest_neighbor": "pkr2_human",
       "neighbor_sim": 0.7121827006340027,
       "neighbor_sim_percentile": 0.973,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2309,18 +2309,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0038,
-      "Gi/o": 0.9603,
-      "Gq/11": 0.0319,
-      "G12/13": 0.004
+      "Gs": 0.0035,
+      "Gi/o": 0.9356,
+      "Gq/11": 0.0553,
+      "G12/13": 0.0056
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9603,
+    "confidence": 0.9356,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2335,17 +2335,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.014334808103740215
+      "uncertainty": 0.014004912227392197
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8823774456977844,
+      "confidence": 0.8812122344970703,
       "nearest_neighbor": "p2y14_human",
       "neighbor_sim": 0.7707515954971313,
       "neighbor_sim_percentile": 0.989,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2359,18 +2359,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.6043,
-      "Gi/o": 0.2067,
-      "Gq/11": 0.1841,
-      "G12/13": 0.0049
+      "Gs": 0.5569,
+      "Gi/o": 0.2565,
+      "Gq/11": 0.1808,
+      "G12/13": 0.0058
     },
     "predicted_class": "Gs",
-    "confidence": 0.6043,
+    "confidence": 0.5569,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2385,17 +2385,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.22117754817008972
+      "uncertainty": 0.21510691940784454
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.4316415786743164,
+      "confidence": 0.46207284927368164,
       "nearest_neighbor": "adrb2_human",
       "neighbor_sim": 0.5482409596443176,
       "neighbor_sim_percentile": 0.761,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2407,26 +2407,26 @@
     "gene": "GPR132",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.0038,
-      "Gi/o": 0.5687,
-      "Gq/11": 0.4122,
-      "G12/13": 0.0154
+      "Gs": 0.0029,
+      "Gi/o": 0.4321,
+      "Gq/11": 0.5467,
+      "G12/13": 0.0183
     },
-    "predicted_class": "Gi/o",
-    "confidence": 0.5687,
+    "predicted_class": "Gq/11",
+    "confidence": 0.5467,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gq/11",
-      "lr": "Gi/o",
+      "lr": "Gq/11",
       "maml": "Gq/11",
       "ml": "Gi/o",
       "expr": "Gi/o"
@@ -2435,17 +2435,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.2244769185781479
+      "uncertainty": 0.23104186356067657
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.9257705807685852,
+      "confidence": 0.9355654120445251,
       "nearest_neighbor": "ptafr_human",
       "neighbor_sim": 0.4601113200187683,
       "neighbor_sim_percentile": 0.413,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2457,20 +2457,20 @@
     "gene": "GPR139",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.1113,
-      "Gi/o": 0.5946,
-      "Gq/11": 0.1978,
-      "G12/13": 0.0963
+      "Gs": 0.0896,
+      "Gi/o": 0.6318,
+      "Gq/11": 0.1683,
+      "G12/13": 0.1103
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5946,
+    "confidence": 0.6318,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2481,21 +2481,21 @@
       "ml": "Gi/o",
       "expr": "Gq/11"
     },
-    "conformal_set": "{Gi/o, Gq/11}",
+    "conformal_set": "{Gi/o}",
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.16673265397548676
+      "uncertainty": 0.16784881055355072
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5834176540374756,
+      "confidence": 0.6215758919715881,
       "nearest_neighbor": "hcar3_human",
       "neighbor_sim": 0.27869874238967896,
       "neighbor_sim_percentile": 0.005,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2509,18 +2509,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0344,
-      "Gi/o": 0.7392,
-      "Gq/11": 0.1907,
-      "G12/13": 0.0357
+      "Gs": 0.0299,
+      "Gi/o": 0.7067,
+      "Gq/11": 0.186,
+      "G12/13": 0.0774
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.7392,
+    "confidence": 0.7067,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2528,24 +2528,24 @@
       "dl": "Gi/o",
       "lr": "Gi/o",
       "maml": "Gi/o",
-      "ml": "Gi/o",
+      "ml": "Gq/11",
       "expr": "Gi/o"
     },
     "conformal_set": "{Gi/o, Gq/11}",
-    "models_agree": true,
+    "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.140492781996727
+      "uncertainty": 0.1403706818819046
     },
     "ml_output": {
-      "pred_class": "Gi/o",
-      "confidence": 0.4056811034679413,
+      "pred_class": "Gq/11",
+      "confidence": 0.40428534150123596,
       "nearest_neighbor": "lt4r2_human",
       "neighbor_sim": 0.4840009808540344,
       "neighbor_sim_percentile": 0.527,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2559,43 +2559,43 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0756,
-      "Gi/o": 0.6672,
-      "Gq/11": 0.2488,
-      "G12/13": 0.0084
+      "Gs": 0.0555,
+      "Gi/o": 0.5855,
+      "Gq/11": 0.3466,
+      "G12/13": 0.0124
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.6672,
+    "confidence": 0.5855,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gi/o",
+      "lr": "Gq/11",
       "maml": "Gi/o",
       "ml": "Gi/o",
       "expr": "Gi/o"
     },
     "conformal_set": "{Gi/o, Gq/11}",
-    "models_agree": true,
+    "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.2191287726163864
+      "uncertainty": 0.21919018030166626
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.48614850640296936,
+      "confidence": 0.5213949084281921,
       "nearest_neighbor": "rl3r2_human",
       "neighbor_sim": 0.3487716019153595,
       "neighbor_sim_percentile": 0.065,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2607,20 +2607,20 @@
     "gene": "GPR151",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.0045,
-      "Gi/o": 0.9212,
-      "Gq/11": 0.0714,
-      "G12/13": 0.0029
+      "Gs": 0.0046,
+      "Gi/o": 0.901,
+      "Gq/11": 0.0911,
+      "G12/13": 0.0033
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9212,
+    "confidence": 0.901,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2635,17 +2635,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.07025529444217682
+      "uncertainty": 0.06984122842550278
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8582435250282288,
+      "confidence": 0.8597630262374878,
       "nearest_neighbor": "agtr2_human",
       "neighbor_sim": 0.37942349910736084,
       "neighbor_sim_percentile": 0.125,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2657,20 +2657,20 @@
     "gene": "GPR160",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.021,
-      "Gi/o": 0.8943,
-      "Gq/11": 0.0801,
-      "G12/13": 0.0046
+      "Gs": 0.0121,
+      "Gi/o": 0.9072,
+      "Gq/11": 0.0757,
+      "G12/13": 0.0051
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8943,
+    "confidence": 0.9072,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2685,17 +2685,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.07692745327949524
+      "uncertainty": 0.07814937084913254
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7175567746162415,
+      "confidence": 0.7699586153030396,
       "nearest_neighbor": "npy5r_human",
       "neighbor_sim": 0.34044206142425537,
       "neighbor_sim_percentile": 0.043,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2709,18 +2709,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.1345,
-      "Gi/o": 0.8441,
-      "Gq/11": 0.0134,
-      "G12/13": 0.0079
+      "Gs": 0.1225,
+      "Gi/o": 0.8543,
+      "Gq/11": 0.0148,
+      "G12/13": 0.0085
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8441,
+    "confidence": 0.8543,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2735,17 +2735,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.020974276587367058
+      "uncertainty": 0.021252870559692383
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.5389624834060669,
+      "confidence": 0.5241748690605164,
       "nearest_neighbor": "pe2r1_human",
       "neighbor_sim": 0.4423940181732178,
       "neighbor_sim_percentile": 0.353,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2759,18 +2759,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0275,
-      "Gi/o": 0.8192,
-      "Gq/11": 0.1324,
-      "G12/13": 0.0209
+      "Gs": 0.0152,
+      "Gi/o": 0.8403,
+      "Gq/11": 0.1202,
+      "G12/13": 0.0243
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8192,
+    "confidence": 0.8403,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2785,17 +2785,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.11010768264532089
+      "uncertainty": 0.10811790823936462
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6617860198020935,
+      "confidence": 0.6428054571151733,
       "nearest_neighbor": "cltr1_human",
       "neighbor_sim": 0.5963091850280762,
       "neighbor_sim_percentile": 0.891,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2807,20 +2807,20 @@
     "gene": "GPR173",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.9292,
-      "Gi/o": 0.0449,
-      "Gq/11": 0.0191,
-      "G12/13": 0.0068
+      "Gs": 0.9285,
+      "Gi/o": 0.044,
+      "Gq/11": 0.0206,
+      "G12/13": 0.0069
     },
     "predicted_class": "Gs",
-    "confidence": 0.9292,
+    "confidence": 0.9285,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2835,17 +2835,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.011207129806280136
+      "uncertainty": 0.011361648328602314
     },
     "ml_output": {
       "pred_class": "Gs",
-      "confidence": 0.7417675852775574,
+      "confidence": 0.7488527297973633,
       "nearest_neighbor": "pd2r_human",
       "neighbor_sim": 0.33647620677948,
       "neighbor_sim_percentile": 0.043,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -2859,18 +2859,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.1509,
-      "Gi/o": 0.4693,
-      "Gq/11": 0.2191,
-      "G12/13": 0.1607
+      "Gs": 0.0972,
+      "Gi/o": 0.52,
+      "Gq/11": 0.1748,
+      "G12/13": 0.208
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.4693,
+    "confidence": 0.52,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2885,17 +2885,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.20448805391788483
+      "uncertainty": 0.20551036298274994
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.42892205715179443,
+      "confidence": 0.433667927980423,
       "nearest_neighbor": "lpar6_human",
       "neighbor_sim": 0.5945947170257568,
       "neighbor_sim_percentile": 0.891,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2909,18 +2909,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0134,
-      "Gi/o": 0.4009,
-      "Gq/11": 0.5155,
-      "G12/13": 0.0703
+      "Gs": 0.0119,
+      "Gi/o": 0.4198,
+      "Gq/11": 0.4864,
+      "G12/13": 0.0819
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.5155,
+    "confidence": 0.4864,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2935,17 +2935,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.28942957520484924
+      "uncertainty": 0.2895386815071106
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.683775007724762,
+      "confidence": 0.6333045959472656,
       "nearest_neighbor": "sucr1_human",
       "neighbor_sim": 0.5296788811683655,
       "neighbor_sim_percentile": 0.668,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -2959,18 +2959,18 @@
     "status": "predicted",
     "tier": 3,
     "fused_probs": {
-      "Gs": 0.2819,
-      "Gi/o": 0.5782,
-      "Gq/11": 0.1182,
-      "G12/13": 0.0216
+      "Gs": 0.2625,
+      "Gi/o": 0.5983,
+      "Gq/11": 0.1074,
+      "G12/13": 0.0318
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5782,
+    "confidence": 0.5983,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -2985,17 +2985,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.3546057939529419
+      "uncertainty": 0.35515761375427246
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.42339828610420227,
+      "confidence": 0.42403173446655273,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.45518141984939575,
       "neighbor_sim_percentile": 0.397,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3007,20 +3007,20 @@
     "gene": "MRGPRD",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.1637,
-      "Gi/o": 0.7868,
-      "Gq/11": 0.0365,
-      "G12/13": 0.013
+      "Gs": 0.1029,
+      "Gi/o": 0.8199,
+      "Gq/11": 0.0409,
+      "G12/13": 0.0363
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.7868,
+    "confidence": 0.8199,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3035,17 +3035,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.29830291867256165
+      "uncertainty": 0.29871779680252075
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7843192219734192,
+      "confidence": 0.7601804733276367,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.484479159116745,
       "neighbor_sim_percentile": 0.527,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3059,18 +3059,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0879,
-      "Gi/o": 0.7378,
-      "Gq/11": 0.144,
-      "G12/13": 0.0303
+      "Gs": 0.0908,
+      "Gi/o": 0.6727,
+      "Gq/11": 0.1584,
+      "G12/13": 0.0781
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.7378,
+    "confidence": 0.6727,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3085,17 +3085,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.25140491127967834
+      "uncertainty": 0.24906888604164124
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.6185153722763062,
+      "confidence": 0.6261433362960815,
       "nearest_neighbor": "pd2r2_human",
       "neighbor_sim": 0.4808773398399353,
       "neighbor_sim_percentile": 0.516,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3109,18 +3109,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.3891,
-      "Gi/o": 0.5136,
-      "Gq/11": 0.0831,
-      "G12/13": 0.0142
+      "Gs": 0.2834,
+      "Gi/o": 0.6117,
+      "Gq/11": 0.0864,
+      "G12/13": 0.0185
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5136,
+    "confidence": 0.6117,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3135,17 +3135,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3443157970905304
+      "uncertainty": 0.34306520223617554
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.3707908093929291,
+      "confidence": 0.3992856442928314,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.399305522441864,
       "neighbor_sim_percentile": 0.19,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3159,18 +3159,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.3819,
-      "Gi/o": 0.5156,
-      "Gq/11": 0.0882,
-      "G12/13": 0.0144
+      "Gs": 0.3115,
+      "Gi/o": 0.5674,
+      "Gq/11": 0.0965,
+      "G12/13": 0.0246
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5156,
+    "confidence": 0.5674,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3181,21 +3181,21 @@
       "ml": "Gi/o",
       "expr": "Gq/11"
     },
-    "conformal_set": "{Gi/o, Gq/11}",
+    "conformal_set": "{Gs, Gi/o, Gq/11}",
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3742139935493469
+      "uncertainty": 0.37413886189460754
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.37852928042411804,
+      "confidence": 0.3634476065635681,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.4017356336116791,
       "neighbor_sim_percentile": 0.196,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3207,45 +3207,45 @@
     "gene": "MRGPRX4",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.3048,
-      "Gi/o": 0.5854,
-      "Gq/11": 0.0933,
-      "G12/13": 0.0166
+      "Gs": 0.1831,
+      "Gi/o": 0.7022,
+      "Gq/11": 0.0917,
+      "G12/13": 0.023
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5854,
+    "confidence": 0.7022,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gs",
+      "lr": "Gi/o",
       "maml": "Gi/o",
-      "ml": "Gq/11",
+      "ml": "Gi/o",
       "expr": "Gi/o"
     },
-    "conformal_set": "{Gs, Gi/o, Gq/11}",
-    "models_agree": false,
+    "conformal_set": "{Gi/o, Gq/11}",
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3066718876361847
+      "uncertainty": 0.303742378950119
     },
     "ml_output": {
-      "pred_class": "Gq/11",
-      "confidence": 0.3882139325141907,
+      "pred_class": "Gi/o",
+      "confidence": 0.37942224740982056,
       "nearest_neighbor": "c5ar1_human",
       "neighbor_sim": 0.3985081613063812,
       "neighbor_sim_percentile": 0.19,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3259,18 +3259,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.006,
-      "Gi/o": 0.0953,
-      "Gq/11": 0.8888,
-      "G12/13": 0.0099
+      "Gs": 0.0046,
+      "Gi/o": 0.1031,
+      "Gq/11": 0.8722,
+      "G12/13": 0.0202
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.8888,
+    "confidence": 0.8722,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3285,17 +3285,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.015230621211230755
+      "uncertainty": 0.014885582961142063
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.5227706432342529,
+      "confidence": 0.5318601727485657,
       "nearest_neighbor": "ffar3_human",
       "neighbor_sim": 0.5968418121337891,
       "neighbor_sim_percentile": 0.891,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3307,27 +3307,27 @@
     "gene": "P2RY10",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 3,
     "fused_probs": {
-      "Gs": 0.0184,
-      "Gi/o": 0.5851,
-      "Gq/11": 0.3667,
-      "G12/13": 0.0298
+      "Gs": 0.013,
+      "Gi/o": 0.5349,
+      "Gq/11": 0.4166,
+      "G12/13": 0.0355
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.5851,
+    "confidence": 0.5349,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gq/11",
       "lr": "Gi/o",
-      "maml": "Gi/o",
+      "maml": "Gq/11",
       "ml": "Gi/o",
       "expr": "Gi/o"
     },
@@ -3335,17 +3335,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.2159062623977661
+      "uncertainty": 0.21902887523174286
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5516857504844666,
+      "confidence": 0.5828181505203247,
       "nearest_neighbor": "ptafr_human",
       "neighbor_sim": 0.5368289947509766,
       "neighbor_sim_percentile": 0.712,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3359,18 +3359,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0047,
-      "Gi/o": 0.9285,
-      "Gq/11": 0.06,
-      "G12/13": 0.0068
+      "Gs": 0.0041,
+      "Gi/o": 0.9237,
+      "Gq/11": 0.0615,
+      "G12/13": 0.0107
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.9285,
+    "confidence": 0.9237,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3385,17 +3385,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.011021535843610764
+      "uncertainty": 0.010748842731118202
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.7321840524673462,
+      "confidence": 0.7293533682823181,
       "nearest_neighbor": "ffar3_human",
       "neighbor_sim": 0.8796586990356445,
       "neighbor_sim_percentile": 1.0,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3409,18 +3409,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0418,
-      "Gi/o": 0.8895,
-      "Gq/11": 0.0599,
-      "G12/13": 0.0088
+      "Gs": 0.0435,
+      "Gi/o": 0.8805,
+      "Gq/11": 0.0642,
+      "G12/13": 0.0118
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.8895,
+    "confidence": 0.8805,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3431,21 +3431,21 @@
       "ml": "Gi/o",
       "expr": "Gi/o"
     },
-    "conformal_set": "{Gi/o}",
+    "conformal_set": "{Gi/o, Gq/11}",
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.05632929876446724
+      "uncertainty": 0.056711141020059586
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.6135046482086182,
+      "confidence": 0.59917151927948,
       "nearest_neighbor": "mtr1a_human",
       "neighbor_sim": 0.5360725522041321,
       "neighbor_sim_percentile": 0.696,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3457,45 +3457,45 @@
     "gene": "LGR4",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 3,
+    "tier": 2,
     "fused_probs": {
-      "Gs": 0.5235,
-      "Gi/o": 0.3923,
-      "Gq/11": 0.0691,
-      "G12/13": 0.0152
+      "Gs": 0.3263,
+      "Gi/o": 0.5863,
+      "Gq/11": 0.0713,
+      "G12/13": 0.0161
     },
-    "predicted_class": "Gs",
-    "confidence": 0.5235,
+    "predicted_class": "Gi/o",
+    "confidence": 0.5863,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gi/o",
-      "lr": "Gs",
+      "lr": "Gi/o",
       "maml": "Gi/o",
       "ml": "Gi/o",
       "expr": "Gq/11"
     },
     "conformal_set": "{Gs, Gi/o}",
-    "models_agree": false,
+    "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.2137705385684967
+      "uncertainty": 0.21579906344413757
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.4314630925655365,
+      "confidence": 0.4279772639274597,
       "nearest_neighbor": "lshr_human",
       "neighbor_sim": 0.39921265840530396,
       "neighbor_sim_percentile": 0.19,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3507,26 +3507,26 @@
     "gene": "LGR5",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 3,
     "fused_probs": {
-      "Gs": 0.7123,
-      "Gi/o": 0.2072,
-      "Gq/11": 0.0606,
-      "G12/13": 0.0199
+      "Gs": 0.5225,
+      "Gi/o": 0.358,
+      "Gq/11": 0.0986,
+      "G12/13": 0.021
     },
     "predicted_class": "Gs",
-    "confidence": 0.7123,
+    "confidence": 0.5225,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
     "axis_votes": {
       "dl": "Gs",
-      "lr": "Gs",
+      "lr": "Gi/o",
       "maml": "Gs",
       "ml": "Gi/o",
       "expr": "Gi/o"
@@ -3535,17 +3535,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.19602173566818237
+      "uncertainty": 0.19558851420879364
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.42375195026397705,
+      "confidence": 0.4744555354118347,
       "nearest_neighbor": "tshr_human",
       "neighbor_sim": 0.43426018953323364,
       "neighbor_sim_percentile": 0.315,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3559,18 +3559,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.7443,
-      "Gi/o": 0.1683,
-      "Gq/11": 0.0707,
-      "G12/13": 0.0167
+      "Gs": 0.6027,
+      "Gi/o": 0.3106,
+      "Gq/11": 0.0682,
+      "G12/13": 0.0184
     },
     "predicted_class": "Gs",
-    "confidence": 0.7443,
+    "confidence": 0.6027,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3585,17 +3585,17 @@
     "models_agree": false,
     "dl_output": {
       "pred_class": "Gs",
-      "uncertainty": 0.11096246540546417
+      "uncertainty": 0.10943914204835892
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.5772321820259094,
+      "confidence": 0.584402322769165,
       "nearest_neighbor": "s1pr4_human",
       "neighbor_sim": 0.3717718720436096,
       "neighbor_sim_percentile": 0.098,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "deep"
   },
@@ -3607,20 +3607,20 @@
     "gene": "MAS1",
     "label_provenance": "verified",
     "status": "predicted",
-    "tier": 2,
+    "tier": 1,
     "fused_probs": {
-      "Gs": 0.1074,
-      "Gi/o": 0.861,
-      "Gq/11": 0.0222,
-      "G12/13": 0.0093
+      "Gs": 0.0893,
+      "Gi/o": 0.8755,
+      "Gq/11": 0.021,
+      "G12/13": 0.0142
     },
     "predicted_class": "Gi/o",
-    "confidence": 0.861,
+    "confidence": 0.8755,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3635,17 +3635,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gi/o",
-      "uncertainty": 0.3341846466064453
+      "uncertainty": 0.32831668853759766
     },
     "ml_output": {
       "pred_class": "Gi/o",
-      "confidence": 0.8941907286643982,
+      "confidence": 0.896858274936676,
       "nearest_neighbor": "fpr3_human",
       "neighbor_sim": 0.5005024671554565,
       "neighbor_sim_percentile": 0.587,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3659,18 +3659,18 @@
     "status": "predicted",
     "tier": 1,
     "fused_probs": {
-      "Gs": 0.0019,
-      "Gi/o": 0.0112,
-      "Gq/11": 0.9857,
-      "G12/13": 0.0012
+      "Gs": 0.0022,
+      "Gi/o": 0.0151,
+      "Gq/11": 0.9814,
+      "G12/13": 0.0013
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.9857,
+    "confidence": 0.9814,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3685,17 +3685,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.007605195045471191
+      "uncertainty": 0.007691742852330208
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.9384890198707581,
+      "confidence": 0.9258368611335754,
       "nearest_neighbor": "grpr_human",
       "neighbor_sim": 0.6573373079299927,
       "neighbor_sim_percentile": 0.967,
-      "homology_cut": 0.6042481064796448,
+      "homology_cut": null,
       "homology_ok": true,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   },
@@ -3709,18 +3709,18 @@
     "status": "predicted",
     "tier": 2,
     "fused_probs": {
-      "Gs": 0.0386,
-      "Gi/o": 0.0743,
-      "Gq/11": 0.8146,
-      "G12/13": 0.0725
+      "Gs": 0.0245,
+      "Gi/o": 0.0759,
+      "Gq/11": 0.8129,
+      "G12/13": 0.0868
     },
     "predicted_class": "Gq/11",
-    "confidence": 0.8146,
+    "confidence": 0.8129,
     "weights": {
-      "dl": 0.31214891040631876,
-      "lr": 0.26878315789927987,
-      "maml": 0.22131169172523937,
-      "ml": 0.19775623996916203,
+      "dl": 0.27997221496785335,
+      "lr": 0.27554680743731386,
+      "maml": 0.22750011914249885,
+      "ml": 0.21698085845233397,
       "expr": 0.0
     },
     "weights_from_cv": true,
@@ -3735,17 +3735,17 @@
     "models_agree": true,
     "dl_output": {
       "pred_class": "Gq/11",
-      "uncertainty": 0.15467777848243713
+      "uncertainty": 0.1519446223974228
     },
     "ml_output": {
       "pred_class": "Gq/11",
-      "confidence": 0.6609417796134949,
+      "confidence": 0.6305649280548096,
       "nearest_neighbor": "cltr1_human",
       "neighbor_sim": 0.5829306244850159,
       "neighbor_sim_percentile": 0.864,
-      "homology_cut": 0.6042481064796448,
-      "homology_ok": false,
-      "homology_cut_source": "cross-validated, decile 0.9, out-of-fold hit 0.950 above the cut (tier_threshold.json)"
+      "homology_cut": null,
+      "homology_ok": true,
+      "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
     "route": "fast"
   }
