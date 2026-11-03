@@ -131,6 +131,13 @@ class OGPCROrchestrator:
         except Exception as e:                                   # noqa: BLE001
             return {"error": str(e)}
 
+    @staticmethod
+    def _only_scaffolding(text: str) -> bool:
+        """True when the model wrote nothing but its own tool-call lines. Those are protocol, not a
+        report, and must never reach the reader as one."""
+        body = re.sub(r"(?mi)^\s*(ACTION|TARGET|OBSERVATION)\s*:.*$", "", text)
+        return not re.search(r"[A-Za-z]{3}", body)
+
     def _parse_agent_calls(self, text: str) -> list[str]:
         found = []
         for name in self.AGENT_NAMES:
@@ -188,6 +195,17 @@ Follow the MANDATORY WORKFLOW. Call HomologyAgent first."""
                     {"role": "user", "content": self._initial_message(prediction)}]
         done: dict[str, dict] = {}
         agent_calls, final_report, all_text, turn = [], "", [], 0
+        # Kept across turns. An agent runs once, so its observation used to appear in one prompt only;
+        # from the next turn on the model was asked to continue with nothing in front of it, and it
+        # answered the only way it could - by repeating its ACTION lines until the turn budget ran out.
+        observations: list[str] = []
+
+        def observe(name):
+            r = self._run_agent(name, prediction, done, stream_callback)
+            if r:
+                agent_calls.append(r)
+                observations.append(f"OBSERVATION from {name}: "
+                                    f"{json.dumps(done[name], default=str)[:1500]}")
 
         while turn < self.MAX_TURNS:
             turn += 1
@@ -198,47 +216,45 @@ Follow the MANDATORY WORKFLOW. Call HomologyAgent first."""
             if stream_callback:
                 stream_callback(reply)
 
-            obs = []
             for name in self._parse_agent_calls(reply):
-                r = self._run_agent(name, prediction, done, stream_callback)
-                if r:
-                    agent_calls.append(r)
-                    obs.append(f"OBSERVATION from {name}: {json.dumps(done[name], default=str)[:1500]}")
+                observe(name)
 
             missing = [a for a in REQUIRED if a not in done]
             if "FINAL REPORT:" in reply:
                 if missing:                                         # premature report -> run the rest ourselves
                     messages.append({"role": "assistant", "content": reply.split("FINAL REPORT:")[0]})
                     for name in missing:
-                        r = self._run_agent(name, prediction, done, stream_callback)
-                        if r:
-                            agent_calls.append(r)
-                            obs.append(f"OBSERVATION from {name}: {json.dumps(done[name], default=str)[:1500]}")
-                    messages.append({"role": "user", "content": "\n".join(obs) +
+                        observe(name)
+                    messages.append({"role": "user", "content": "\n".join(observations) +
                                      "\n\nNow write the FINAL REPORT using only these observations."})
                     continue
                 final_report = reply.split("FINAL REPORT:", 1)[1].strip()
                 break
 
             messages.append({"role": "assistant", "content": reply})
-            if not obs and missing and turn >= 2:                   # LLM is not calling tools -> force
+            if missing and turn >= 2:                               # LLM is not calling tools -> force
                 for name in missing:
-                    r = self._run_agent(name, prediction, done, stream_callback)
-                    if r:
-                        agent_calls.append(r)
-                        obs.append(f"OBSERVATION from {name}: {json.dumps(done[name], default=str)[:1500]}")
-            messages.append({"role": "user", "content": ("\n".join(obs) + "\n\nContinue the workflow; write the "
-                             "FINAL REPORT once all three agents have returned.") if obs else
-                             "Call ACTION: HomologyAgent, then ExpressionSimilarityAgent, then LiteratureAgent."})
+                    observe(name)
+                missing = []
+            if not observations:
+                nudge = ("Call ACTION: HomologyAgent, then ACTION: ExpressionSimilarityAgent, then "
+                         "ACTION: LiteratureAgent.")
+            elif missing:
+                nudge = (f"Still to call: {', '.join(missing)}. Then write the FINAL REPORT.")
+            else:
+                # Without this the model is told to "continue" with every agent already spent, and it
+                # repeats its ACTION lines - which is how the same three turned up twice in one report.
+                nudge = ("All three agents have returned and no further ACTION line will be answered. "
+                         "Write the FINAL REPORT now, beginning with the line 'FINAL REPORT:'.")
+            messages.append({"role": "user", "content": ("\n".join(observations) + "\n\n" + nudge).strip()})
 
         # the model may return no usable text (a reasoning model can spend the whole budget before
         # writing any): every agent is run regardless, and the report is then composed from their output.
         for name in [a for a in REQUIRED if a not in done]:
-            r = self._run_agent(name, prediction, done, stream_callback)
-            if r:
-                agent_calls.append(r)
+            observe(name)
         written_by_llm = bool(final_report.strip())
-        report = final_report.strip() or "\n\n".join(x for x in all_text if x.strip()).strip() \
+        loose = "\n\n".join(x for x in all_text if x.strip()).strip()
+        report = final_report.strip() or ("" if self._only_scaffolding(loose) else loose) \
             or _evidence_report(prediction, done)
         tier = prediction["tier"]
         return {"report": report, "agent_calls": agent_calls, "written_by_llm": written_by_llm,

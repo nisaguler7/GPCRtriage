@@ -48,7 +48,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QC
                                QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget)
 
 sys.path.insert(0, str(Path(__file__).parent))
-from config import DATA_DIR, OUTPUT_DIR, GPROTEIN_CLASSES, LLM_MODEL, TIER_LABELS
+from config import (DATA_DIR, OUTPUT_DIR, GPROTEIN_CLASSES, LLM_MODEL, TIER_LABELS,
+                    FAMILY_FLAG_MAX_FPR)
 
 APP_NAME = "AgentGPCR"
 STRAPLINE = "Orphan GPCR coupling"
@@ -1145,12 +1146,67 @@ class ReceptorDetail(QWidget):
         hero.body.addLayout(acts)
         self.lay.addWidget(hero)
 
+        # The primary result. The hero promised "the per-family scores below" and there were none:
+        # the only chart on the page was the FUSED probability, which belongs to the top-1 path. A
+        # reader comparing a G12/13 flag against a 0.81 Gq/11 bar was comparing two different models.
+        scores = full.get("family_scores") or {c: float(r.get(f"fam_p_{c}", 0)) for c in GPROTEIN_CLASSES}
+        thr = full.get("family_thresholds") or {}
+        never = set(full.get("families_never_flagged") or [])
+        flagged = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
+        fc = Card("Per-family flags — the primary result",
+                  f"Each family has its own threshold, set so that at most {FAMILY_FLAG_MAX_FPR:.0%} of "
+                  f"non-coupling receptors clear it. The thresholds therefore differ, and these scores "
+                  f"are not comparable between families: a flag is a decision about one family, never "
+                  f"a ranking across them.",
+                  tip="Calibrated out-of-fold score from the per-family logistic heads (isotonic "
+                      "calibration), against the FPR-controlled threshold learned in cross-validation.")
+        g = QGridLayout()
+        g.setHorizontalSpacing(14)
+        g.setVerticalSpacing(7)
+        for i, c in enumerate(sorted(GPROTEIN_CLASSES, key=lambda k: -float(scores.get(k, 0)))):
+            s, t = float(scores.get(c, 0)), thr.get(c)
+            g.addWidget(family_chip(c, p), i, 0, Qt.AlignVCenter)
+            g.addWidget(label(f"score {s:.2f}", "rowsub"), i, 1, Qt.AlignVCenter)
+            if c in never:
+                g.addWidget(label("no threshold — this family never reached its permutation null "
+                                  "in cross-validation, so it is never flagged", "rowsub"), i, 2)
+            elif t is None:
+                g.addWidget(label("threshold not recorded in this prediction file", "rowsub"), i, 2)
+            else:
+                d = s - float(t)
+                verdict = (f"FLAGGED — clears by {d:.2f}" if c in flagged else
+                           f"not flagged — short by {abs(d):.2f}")
+                w = label(f"threshold {float(t):.2f}   ·   {verdict}", "rowsub")
+                if c in flagged:
+                    w.setStyleSheet(f"color:{p['ink']}; font-weight:700;")
+                g.addWidget(w, i, 2)
+        g.setColumnStretch(2, 1)
+        fc.body.addLayout(g)
+        if not flagged:
+            fc.body.addWidget(label(
+                "No family clears its threshold. That is a statement about confidence, not about the "
+                "receptor: it couples to something, and the conformal set below is the calibrated "
+                "statement of what that could be.", "cardsub", wrap=True))
+        else:
+            best = max(GPROTEIN_CLASSES, key=lambda k: float(scores.get(k, 0)))
+            if best not in flagged:
+                # GPR17 is the clearest case: Gi/o scores highest and misses, G12/13 scores lowest of
+                # the three and is flagged because its threshold is the lowest.
+                fc.body.addWidget(label(
+                    f"Worth reading twice: {best} scores highest here and is not flagged, while "
+                    f"{' and '.join(flagged)} is. Nothing is wrong — {best} needs a higher score to "
+                    f"clear its own threshold. Compare each score with the threshold on its own row, "
+                    f"never with the other rows.", "cardsub", wrap=True))
+        self.lay.addWidget(fc)
+
         # probability on the left; the two single-figure cards stacked on the right
         row1 = QHBoxLayout()
         row1.setSpacing(16)
         probs = full.get("fused_probs") or {c: float(r.get(f"p_{c}", 0)) for c in GPROTEIN_CLASSES}
-        pc = Card("Probability by family", "Combined across the model axes, each weighted by its "
-                  "cross-validated skill.")
+        pc = Card("Probability by family (behind the top-1)",
+                  "Combined across the model axes, each weighted by its cross-validated skill. These "
+                  "four sum to 1 and feed the top-1 above; they are a different model from the "
+                  "per-family scores, so the two need not agree.")
         bars = Bars(p)
         bars.set_rows([(c, float(v), p["fam"].get(c, p["dim"]), f"{float(v):.2f}")
                        for c, v in sorted(probs.items(), key=lambda kv: -float(kv[1]))])

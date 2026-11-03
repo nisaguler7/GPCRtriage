@@ -91,13 +91,21 @@ the overlap.
    now rests on unanimity plus a singleton conformal set. `models/tier_threshold.py` has the history.
 5. **`FAMILY_FLAG_MAX_FPR = 0.20` is post-hoc.** 0.10 was pre-declared; 0.20 was chosen after seeing
    the sweep. It affects no AUROC and no rank-based output. `config.py` records this.
-6. **The time-split retrospective test is impossible with GtoPdb data** — blind set 0, and no label
+6. **Per-family scores are not comparable across families, and the flags are not a ranking.** Each
+   family's threshold is set to its own FPR budget, so they differ widely (Gs 0.42, Gq/11 0.71,
+   Gi/o 0.80, G12/13 0.35). In **20 of 75 orphans** the highest-scoring family is not flagged while
+   a lower-scoring one is; GPR17 is the clearest case (Gi/o 0.75 against a 0.80 threshold, G12/13
+   0.35 against a 0.35 threshold). Isotonic calibration maps scores onto plateaus and the ROC
+   threshold is one of those plateau values, so a score can sit exactly on its threshold — 8 of 75
+   do for G12/13. Report a flag as a per-family decision at a stated FPR, never as "the predicted
+   family".
+7. **The time-split retrospective test is impossible with GtoPdb data** — blind set 0, and no label
    changed in seven and a half years. `evaluate_retrospective.py` has the paths and commits.
-7. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
+8. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
    is the only one. GPR4 shows all four families across 25 structures.
-8. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
+9. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
    Gi/o, observed Gq/11) and GPR65 (observed Gs, which every output missed at p(Gs)=0.016).
-9. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
+10. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
    macro-F1 by about 0.02 through fp16 batch composition alone.
 
 ## Not frozen — the "later" list
