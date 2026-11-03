@@ -89,7 +89,7 @@ LIGHT = {"paper": "#d8deff", "panel": "#b9c4fa", "row": "#eaedff", "ink": "#101a
          # membrane, which two near-neighbour blues could not do - in dark mode the band vanished.
          # Gold lipid, red receptor: the textbook pairing, and the warm/cool split survives both
          # themes. None of these ever encodes a G protein family; those keep `fam`.
-         "rec": "#cf5b52", "recedge": "#7d2420",
+         "rec": "#7a1540", "recedge": "#4a0c26",
          "mem": "#fcf1d8", "memhead": "#edc86a", "memedge": "#a9801f", "memtail": "#ddc795",
          "fam": {"Gs": "#0e6b62", "Gi/o": "#3240a6", "Gq/11": "#9a4d00", "G12/13": "#8c1d6b"}}
 DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3ff",
@@ -98,8 +98,8 @@ DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3f
         "ckey": "#ff9ab7", "cstr": "#9fc3ff", "cnum": "#cdaaff",
         "card": "#3b4383", "row2": "#434c90", "alt": "#3f4789", "track": "#2a3068",
         "onfam": "#1b1f45",
-        "rec": "#d9574f", "recedge": "#ffd9d5",
-        "mem": "#584c2c", "memhead": "#d4ac52", "memedge": "#f0d79a", "memtail": "#8d7a42",
+        "rec": "#ff9ab7", "recedge": "#7a1540",
+        "mem": "#7a6a3a", "memhead": "#e5c46c", "memedge": "#f7e7b8", "memtail": "#a89148",
         "fam": {"Gs": "#62d6c6", "Gi/o": "#aab6ff", "Gq/11": "#ffc46e", "G12/13": "#f7a6dd"}}
 
 
