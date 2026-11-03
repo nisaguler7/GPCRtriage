@@ -84,6 +84,9 @@ LIGHT = {"paper": "#d8deff", "panel": "#b9c4fa", "row": "#eaedff", "ink": "#101a
          "ckey": "#7a1540", "cstr": "#1d4f91", "cnum": "#6b3fa0",
          "card": "#eaedff", "row2": "#f7f8ff", "alt": "#eef1ff", "track": "#c3ccf8",
          "onfam": "#ffffff",
+         # the schematic receptor: it has to separate from the membrane behind it, so it gets its
+         # own pair rather than borrowing a surface colour that happens to be close
+         "rec": "#97a6ec", "recedge": "#3f4d99",
          "fam": {"Gs": "#0e6b62", "Gi/o": "#3240a6", "Gq/11": "#9a4d00", "G12/13": "#8c1d6b"}}
 DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3ff",
         "ink2": "#ccd2f2", "dim": "#b3bae0", "rule": "#565e9e", "trule": "#6f78bd",
@@ -91,6 +94,7 @@ DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3f
         "ckey": "#ff9ab7", "cstr": "#9fc3ff", "cnum": "#cdaaff",
         "card": "#3b4383", "row2": "#434c90", "alt": "#3f4789", "track": "#2a3068",
         "onfam": "#1b1f45",
+        "rec": "#7f8ace", "recedge": "#e2e6ff",
         "fam": {"Gs": "#62d6c6", "Gi/o": "#aab6ff", "Gq/11": "#ffc46e", "G12/13": "#f7a6dd"}}
 
 
@@ -603,117 +607,141 @@ class CouplingDiagram(QWidget):
         self.gene, self.cands, self.note = gene, list(candidates), note
         self.update()
 
-    # ── drawing helpers ──────────────────────────────────────────────────────
-    def _helix(self, p, x, y0, y1, w, fill, edge):
-        """A cylinder: a rounded body with an ellipse cap, which is what reads as a helix at this size."""
-        r = QRectF(x - w / 2, y0, w, y1 - y0)
-        path = QPainterPath()
-        path.addRoundedRect(r, w / 2, w / 2)
-        p.setBrush(QBrush(fill))
-        p.setPen(QPen(edge, 1.4))
-        p.drawPath(path)
-        p.drawEllipse(QRectF(x - w / 2, y0, w, w * 0.52))
+    # Geometry, in one place so the three parts stay locked to each other.
+    MEM_TOP, MEM_H = 66.0, 92.0
+    HEAD_R, HW, GAP = 6.0, 16.0, 17.0        # bilayer head radius; helix width and spacing
+    AW, AH, BW = 76.0, 40.0, 30.0            # alpha pill, and the beta-gamma lobe beside it
 
-    def _gprotein(self, p, x, y, fam, solid, pal, sub=""):
-        """Alpha subunit labelled with the family, with beta and gamma beside it."""
+    # ── drawing helpers ──────────────────────────────────────────────────────
+    def _bilayer(self, p, w, y0, y1, pal):
+        """Two rows of head groups with their tails between them. A plain band read as a box; this
+        is what makes the picture a membrane at a glance."""
+        r, mid = self.HEAD_R, (y0 + y1) / 2
+        p.setPen(Qt.NoPen)
+        p.setBrush(QBrush(QColor(pal["row2"])))
+        p.drawRect(QRectF(0, y0, w, y1 - y0))
+        p.setPen(QPen(QColor(pal["rule"]), 1.0))
+        x = r
+        while x < w + r:
+            p.drawLine(QPointF(x, y0 + r), QPointF(x, mid - 2))
+            p.drawLine(QPointF(x, y1 - r), QPointF(x, mid + 2))
+            x += r * 2
+        p.setPen(QPen(QColor(pal["trule"]), 1.0))
+        p.setBrush(QBrush(QColor(pal["track"])))
+        x = r
+        while x < w + r:
+            p.drawEllipse(QPointF(x, y0), r, r)
+            p.drawEllipse(QPointF(x, y1), r, r)
+            x += r * 2
+
+    def _receptor(self, p, cx, pal):
+        """Seven helices connected by their loops, drawn as one bundle.
+
+        The loops are what make this read as a GPCR rather than a row of tubes, and they alternate
+        the way the protein does: TM1-TM2 inside, TM2-TM3 outside, and so on."""
+        fill, edge = QColor(pal["rec"]), QColor(pal["recedge"])
+        top, bot = self.MEM_TOP - 12, self.MEM_TOP + self.MEM_H + 12
+        jit = (3, -3, 2, -2, 1, -4, 3)                  # slight stagger, so it reads as a bundle
+        xs = [cx + (i - 3) * self.GAP for i in range(7)]
+        ys = [(top + j, bot + j * 0.3) for j in jit]
+
+        p.setPen(QPen(edge, 1.5))
+        p.setBrush(Qt.NoBrush)
+        for i in range(6):                              # loops first, so the helices cover their ends
+            outside = i % 2 == 1                        # ICL1, ECL1, ICL2, ECL2, ICL3, ECL3
+            y_a = ys[i][0] if outside else ys[i][1]
+            y_b = ys[i + 1][0] if outside else ys[i + 1][1]
+            reach = -16 if outside else 16
+            path = QPainterPath(QPointF(xs[i], y_a))
+            path.cubicTo(QPointF(xs[i], y_a + reach), QPointF(xs[i + 1], y_b + reach),
+                         QPointF(xs[i + 1], y_b))
+            p.drawPath(path)
+        for i, x in enumerate(xs):
+            y0, y1 = ys[i]
+            p.setBrush(QBrush(fill))
+            p.setPen(QPen(edge, 1.5))
+            path = QPainterPath()
+            path.addRoundedRect(QRectF(x - self.HW / 2, y0, self.HW, y1 - y0),
+                                self.HW / 2, self.HW / 2)
+            p.drawPath(path)
+            p.drawEllipse(QRectF(x - self.HW / 2, y0, self.HW, self.HW * 0.5))
+        h8 = QRectF(xs[-1] + 4, ys[-1][1] - 14, 46, 12)  # helix 8, lying along the membrane
+        p.setBrush(QBrush(fill))
+        p.setPen(QPen(edge, 1.5))
+        p.drawRoundedRect(h8, 6, 6)
+
+    def _gprotein(self, p, x, y, fam, solid, pal):
+        """The heterotrimer as one lobe: alpha named for the family, beta-gamma beside it."""
         col = QColor(pal["fam"].get(fam, pal["dim"]))
-        aw, ah = 84, 38
-        a = QRectF(x, y, aw, ah)
-        if solid:
-            p.setBrush(QBrush(col))
-            p.setPen(QPen(col.darker(130), 1.4))
-        else:
-            p.setBrush(Qt.NoBrush)
-            p.setPen(QPen(col, 1.6, Qt.DashLine))
-        p.drawRoundedRect(a, 10, 10)
+        aw, ah, bw = self.AW, self.AH, self.BW
+        body = QRectF(x, y, aw + bw, ah)
+        path = QPainterPath()
+        path.addRoundedRect(body, ah / 2, ah / 2)
+        p.setBrush(QBrush(col) if solid else Qt.NoBrush)
+        p.setPen(QPen(col.darker(140) if solid else col, 1.6,
+                      Qt.SolidLine if solid else Qt.DashLine))
+        p.drawPath(path)
+        p.setPen(QPen(col.darker(140) if solid else col, 1.2))   # the alpha / beta-gamma divide
+        p.drawLine(QPointF(x + aw, y + 3), QPointF(x + aw, y + ah - 3))
         f = QFont(self.font())
         f.setBold(True)
-        f.setPointSizeF(max(9.0, f.pointSizeF()))
+        f.setPointSizeF(max(9.5, f.pointSizeF()))
         p.setFont(f)
         p.setPen(QColor(pal["onfam"]) if solid else col)
-        p.drawText(a, Qt.AlignCenter, fam)
-        # beta and gamma are never predicted here; they are drawn muted so the alpha reads as the claim
+        p.drawText(QRectF(x, y, aw, ah), Qt.AlignCenter, fam)
         small = QFont(self.font())
         small.setPointSizeF(max(7.5, small.pointSizeF() - 2))
         p.setFont(small)
-        for i, g in enumerate(("β", "γ")):
-            r = QRectF(x + aw + 5 + i * 25, y + 6, 22, ah - 12)
-            p.setBrush(QBrush(QColor(pal["track"])) if solid else Qt.NoBrush)
-            p.setPen(QPen(QColor(pal["trule"]), 1.1, Qt.SolidLine if solid else Qt.DashLine))
-            p.drawRoundedRect(r, 7, 7)
-            p.setPen(QColor(pal["ink2"] if solid else pal["dim"]))
-            p.drawText(r, Qt.AlignCenter, g)
-        uw = aw + 5 + 2 * 25 - 3                        # the width this unit occupied
-        if sub:
-            # In words, under the shape. Solid-versus-outline alone cannot say that a family is both
-            # in the conformal set AND flagged, and that is the strongest thing the model can say.
-            p.setPen(QColor(pal["dim"]))
-            p.drawText(QRectF(x - 14, y + ah + 4, uw + 28, 16), Qt.AlignHCenter | Qt.AlignTop, sub)
-        return uw
+        p.setPen(QColor(pal["onfam"]) if solid else QColor(pal["dim"]))
+        p.drawText(QRectF(x + aw, y, bw, ah), Qt.AlignCenter, "βγ")
 
     def paintEvent(self, _):
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
-        pal, w, h = self.pal, self.width(), self.height()
-        mem_top, mem_h = 58.0, 104.0
-        mem_bot = mem_top + mem_h
+        pal, w = self.pal, self.width()
+        mem_top, mem_bot = self.MEM_TOP, self.MEM_TOP + self.MEM_H
         cx = w / 2
-
-        # membrane
-        p.setPen(Qt.NoPen)
-        p.setBrush(QBrush(QColor(pal["row2"])))
-        p.drawRect(QRectF(0, mem_top, w, mem_h))
-        p.setPen(QPen(QColor(pal["rule"]), 1.6))
-        p.drawLine(QPointF(0, mem_top), QPointF(w, mem_top))
-        p.drawLine(QPointF(0, mem_bot), QPointF(w, mem_bot))
         small = QFont(self.font())
         small.setPointSizeF(max(7.5, small.pointSizeF() - 2))
+
+        self._bilayer(p, w, mem_top, mem_bot, pal)
         p.setFont(small)
         p.setPen(QColor(pal["dim"]))
-        p.drawText(QRectF(10, mem_top - 20, 240, 16), Qt.AlignLeft, "extracellular")
-        p.drawText(QRectF(10, mem_bot + 5, 240, 16), Qt.AlignLeft, "intracellular")
+        p.drawText(QRectF(10, mem_top - 24, 240, 16), Qt.AlignLeft, "extracellular")
+        p.drawText(QRectF(10, mem_bot + 10, 240, 16), Qt.AlignLeft, "intracellular")
 
-        # receptor: seven helices, a fixed cartoon arrangement
-        fill, edge = QColor(pal["track"]), QColor(pal["trule"])
-        hw, gap = 17.0, 20.0
-        xs = [cx + (i - 3) * gap for i in range(7)]
-        jit = (0, -7, 4, -4, 6, -6, 2)                  # a little stagger, so it reads as a bundle
-        for i, x in enumerate(xs):
-            self._helix(p, x, mem_top - 8 + jit[i], mem_bot + 6 + jit[i] * 0.4, hw, fill, edge)
-        p.setPen(QPen(edge, 1.4))
-        p.setBrush(QBrush(fill))
-        h8 = QRectF(cx + 3 * gap - 4, mem_bot + 12, 54, 13)   # helix 8, lying along the membrane
-        p.drawRoundedRect(h8, 6.5, 6.5)
+        # The G proteins are seated against the membrane and the receptor is drawn over them, so the
+        # picture shows a complex rather than partners hanging from the receptor on wires.
+        uw = self.AW + self.BW
+        y = mem_bot + 16
+        if self.cands:
+            span = len(self.cands) * uw + 16 * (len(self.cands) - 1)
+            x = cx - span / 2
+            for fam, in_set, flagged in self.cands:
+                self._gprotein(p, x, y, fam, in_set, pal)
+                p.setFont(small)
+                p.setPen(QColor(pal["dim"]))
+                # In words, under the shape: solid-versus-outline alone cannot say that a family is
+                # both in the conformal set AND flagged, which is the strongest thing the model says.
+                p.drawText(QRectF(x - 12, y + self.AH + 6, uw + 24, 30),
+                           Qt.AlignHCenter | Qt.AlignTop | Qt.TextWordWrap,
+                           "cannot be ruled out\nalso flagged" if in_set and flagged else
+                           "cannot be ruled out" if in_set else "flagged only")
+                x += uw + 16
+
+        self._receptor(p, cx, pal)
         f = QFont(self.font())
         f.setBold(True)
-        f.setPointSizeF(max(10.5, f.pointSizeF() + 1))
+        f.setPointSizeF(max(11.0, f.pointSizeF() + 1))
         p.setFont(f)
         p.setPen(QColor(pal["ink"]))
-        p.drawText(QRectF(cx - 150, mem_top - 34, 300, 22), Qt.AlignHCenter, self.gene)
+        p.drawText(QRectF(cx - 150, mem_top - 46, 300, 22), Qt.AlignHCenter, self.gene)
 
-        if not self.cands:
-            p.setFont(small)
-            p.setPen(QColor(pal["dim"]))
-            p.drawText(QRectF(0, mem_bot + 60, w, 40), Qt.AlignHCenter | Qt.AlignTop,
-                       self.note or "No family could be named for this receptor.")
-            return
-
-        # candidates, in a row under the receptor
-        uw = 84 + 5 + 2 * 25 - 3
-        span = len(self.cands) * uw + 34 * (len(self.cands) - 1)
-        x = cx - span / 2
-        y = mem_bot + 70
-        for fam, in_set, flagged in self.cands:
-            p.setPen(QPen(QColor(pal["rule"]), 1.4, Qt.SolidLine if in_set else Qt.DashLine))
-            p.drawLine(QPointF(x + 42, y - 18), QPointF(cx, mem_bot + 30))
-            p.setFont(small)
-            self._gprotein(p, x, y, fam, in_set, pal,
-                           "cannot be ruled out · flagged" if in_set and flagged else
-                           "cannot be ruled out" if in_set else "flagged only")
-            x += uw + 34
         p.setFont(small)
         p.setPen(QColor(pal["dim"]))
-        p.drawText(QRectF(0, y + 66, w, 34), Qt.AlignHCenter | Qt.AlignTop, self.note)
+        p.drawText(QRectF(0, y + self.AH + 44, w, 34), Qt.AlignHCenter | Qt.AlignTop,
+                   self.note if self.cands else
+                   "No family could be named for this receptor.")
 
 
 class IntervalChart(_Grow, QWidget):
