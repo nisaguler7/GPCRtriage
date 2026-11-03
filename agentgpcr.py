@@ -610,7 +610,7 @@ class CouplingDiagram(QWidget):
     # Geometry, in one place so the three parts stay locked to each other.
     MEM_TOP, MEM_H = 66.0, 92.0
     HEAD_R, HW, GAP = 6.0, 16.0, 17.0        # bilayer head radius; helix width and spacing
-    AW, AH, BW, BGAP = 70.0, 40.0, 26.0, 4.0  # alpha pill; beta and gamma, each its own shape
+    AW, AH, BW, OVER = 72.0, 40.0, 46.0, 13.0  # alpha and beta-gamma, two lobes, slightly overlapped
 
     # ── drawing helpers ──────────────────────────────────────────────────────
     def _bilayer(self, p, w, y0, y1, pal):
@@ -671,15 +671,27 @@ class CouplingDiagram(QWidget):
         p.drawRoundedRect(h8, 6, 6)
 
     def _gprotein(self, p, x, y, fam, solid, pal):
-        """The heterotrimer as three subunits: alpha named for the family, then beta and gamma.
+        """Two lobes, slightly overlapped: alpha named for the family, and beta-gamma beside it.
 
-        They are drawn as separate shapes because they are separate proteins. Only alpha is
-        predicted here, so it carries the family colour and the name; beta and gamma are neutral."""
+        Beta and gamma travel as one obligate dimer, so they are one shape, not two. Alpha is drawn
+        last and therefore in front, because it is the only subunit this pipeline predicts; it
+        carries the family colour and the name, and beta-gamma stays neutral."""
         col = QColor(pal["fam"].get(fam, pal["dim"]))
-        aw, ah, bw, g = self.AW, self.AH, self.BW, self.BGAP
+        aw, ah, bw = self.AW, self.AH, self.BW
         line = Qt.SolidLine if solid else Qt.DashLine
-        p.setBrush(QBrush(col) if solid else Qt.NoBrush)
-        p.setPen(QPen(col.darker(140) if solid else col, 1.6, line))
+        small = QFont(self.font())
+        small.setPointSizeF(max(8.0, small.pointSizeF() - 1))
+
+        bg = QRectF(x + aw - self.OVER, y + 2, bw, ah - 4)
+        p.setBrush(QBrush(QColor(pal["track"])) if solid else QBrush(QColor(pal["card"])))
+        p.setPen(QPen(QColor(pal["trule"]), 1.5, line))
+        p.drawRoundedRect(bg, (ah - 4) / 2, (ah - 4) / 2)
+        p.setFont(small)
+        p.setPen(QColor(pal["ink2"] if solid else pal["dim"]))
+        p.drawText(QRectF(x + aw - self.OVER + 10, y + 2, bw - 10, ah - 4), Qt.AlignCenter, "βγ")
+
+        p.setBrush(QBrush(col) if solid else QBrush(QColor(pal["card"])))
+        p.setPen(QPen(col.darker(140) if solid else col, 1.7, line))
         p.drawRoundedRect(QRectF(x, y, aw, ah), ah / 2, ah / 2)
         f = QFont(self.font())
         f.setBold(True)
@@ -687,16 +699,6 @@ class CouplingDiagram(QWidget):
         p.setFont(f)
         p.setPen(QColor(pal["onfam"]) if solid else col)
         p.drawText(QRectF(x, y, aw, ah), Qt.AlignCenter, fam)
-        small = QFont(self.font())
-        small.setPointSizeF(max(8.0, small.pointSizeF() - 1.5))
-        for i, sub in enumerate(("β", "γ")):
-            r = QRectF(x + aw + g + i * (bw + g), y + 3, bw, ah - 6)
-            p.setBrush(QBrush(QColor(pal["track"])) if solid else Qt.NoBrush)
-            p.setPen(QPen(QColor(pal["trule"]), 1.4, line))
-            p.drawRoundedRect(r, (ah - 6) / 2, (ah - 6) / 2)
-            p.setFont(small)
-            p.setPen(QColor(pal["ink2"] if solid else pal["dim"]))
-            p.drawText(r, Qt.AlignCenter, sub)
 
     def paintEvent(self, _):
         p = QPainter(self)
@@ -715,7 +717,7 @@ class CouplingDiagram(QWidget):
 
         # The G proteins are seated against the membrane and the receptor is drawn over them, so the
         # picture shows a complex rather than partners hanging from the receptor on wires.
-        uw = self.AW + 2 * (self.BGAP + self.BW)
+        uw = self.AW + self.BW - self.OVER
         y = mem_bot + 16
         if self.cands:
             span = len(self.cands) * uw + 16 * (len(self.cands) - 1)
