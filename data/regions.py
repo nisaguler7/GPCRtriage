@@ -23,7 +23,7 @@ END_K = 8
 LAST_ENDS = ("TM1", "TM3", "TM5", "TM7")      # intracellular end = last END_K residues
 FIRST_ENDS = ("TM2", "TM4", "TM6")            # intracellular end = first END_K residues
 REGION_NAMES = ["ICL1", "ICL2", "ICL3", "TM3in", "TM5in", "TM6in", "H8C", "IC_union", "EC_union",
-                "CONTACT", "ACTIVATION_CORE"]
+                "CONTACT", "ACTIVATION_CORE", "CONTACT_NUMBERED", "CONTACT_REST"]
 
 # Class A activation core: the ten network nodes that survive the OFF -> ON transition. Gentile S,
 # Felline A, Mazzali S, Fanelli F. "Landscape of G Protein-Coupled Receptor Function from Structure
@@ -108,16 +108,47 @@ def region_masks(segments: list, generic: list | None = None) -> dict[str, np.nd
         want_core = activation_core_nodes()
         for i, (sg, g) in enumerate(zip(seg, generic)):
             # The source table lists "ICL3" as a whole segment rather than a numbered position, so
-            # the clause below marks EVERY ICL3 residue. Measured consequence: CONTACT is a tight
-            # 46-51 residues without ICL3 but reaches 261 with it, and its size correlates with ICL3
-            # length at r = 0.995 (45 of 258 receptors exceed 80 residues). For those receptors the
-            # pooled CONTACT vector is dominated by a long disordered loop, which is the likeliest
-            # reason CONTACT scored below the whole-sequence vector in the region ablation.
-            # Left as it is deliberately: the feature store, the ablation and the selected
-            # representation were all computed with this rule, and changing it silently would make
-            # the published numbers irreproducible. An ICL3-free variant belongs in a new region.
+            # the clause below marks EVERY ICL3 residue. CONTACT is therefore 29-51 residues without
+            # ICL3 and up to 261 with it, its size correlating with ICL3 length at r = 0.995, and 45
+            # of 258 receptors exceed 80 residues. Describe CONTACT as "the contact positions plus
+            # the whole of ICL3"; "the 52 contact positions" is not what it is.
+            #
+            # It looked like the reason CONTACT underperforms. It is not. CONTACT_NUMBERED below
+            # drops the clause, and in a fresh ESM pass it scores 0.538 against CONTACT's 0.560,
+            # with a family-level paired interval that includes zero either way. The loop is real
+            # and the explanation was wrong; see PAPER_NUMBERS statement 8.
+            #
+            # The rule stays as it is regardless: the feature store, the ablation and the selected
+            # representation were all computed with it.
             contact[i] = (_position_label(sg, g or "") in want) or (sg == "ICL3" and "ICL3" in want)
             core[i] = (sg, _x_number(g or "")) in want_core
     m["CONTACT"] = contact
     m["ACTIVATION_CORE"] = core
+    # CONTACT without the whole-segment ICL3 clause: only positions the table names by number, a
+    # 29-51 residue interface signature that does not grow with the length of a disordered loop.
+    # CONTACT_REST is the part of it the selected representation does not already read.
+    #
+    # Both were measured and neither is used. Added to the selected representation: CONTACT_NUMBERED
+    # -0.009 [-0.068, +0.044], CONTACT_REST -0.018 [-0.069, +0.032]; CONTACT_REST on its own is
+    # worse than the selection, -0.158 [-0.272, -0.059]. They are kept so the test is on the record
+    # and nobody derives the idea again. One thing they are good at: CONTACT_NUMBERED alone reaches
+    # G12/13 AUROC 0.728, the best of any single 1280-d block (whole-sequence 0.537) - the interface
+    # positions do carry G12/13 signal, they just do not add to what the selection already reads.
+    # The feature store predates them, so AGENTGPCR_REPR cannot use them without a rebuild.
+    numbered = contact & ~((seg == "ICL3") & ~_named_icl3(seg, generic, n))
+    m["CONTACT_NUMBERED"] = numbered
+    m["CONTACT_REST"] = numbered & ~(m["ICL2"] | m["TM5in"] | m["TM6in"])
     return m
+
+
+def _named_icl3(seg, generic, n) -> np.ndarray:
+    """ICL3 residues the contact table names by their own generic number, as opposed to the ones it
+    catches only through the bare 'ICL3' segment entry."""
+    out = np.zeros(n, bool)
+    if generic is None or len(generic) != n:
+        return out
+    want = contact_positions()
+    for i, (sg, g) in enumerate(zip(seg, generic)):
+        if sg == "ICL3":
+            out[i] = _position_label(sg, g or "") in want
+    return out

@@ -104,16 +104,23 @@ the overlap.
    family".
 7. **The time-split retrospective test is impossible with GtoPdb data** — blind set 0, and no label
    changed in seven and a half years. `evaluate_retrospective.py` has the paths and commits.
-8. **CONTACT is not only the 52 contact positions, and adding contact positions to the selected
-   representation changes nothing.** The source table lists `ICL3` as a whole segment, so every
-   ICL3 residue is marked: CONTACT is 46–51 residues without it and up to 261 with it, size
-   correlating with ICL3 length at r = 0.995, and 45 of 258 receptors exceed 80 residues. Describe
-   it as "the contact positions plus the whole of ICL3", not as 52 positions. A **post-hoc** run
-   (5 repeats, 300 family bootstraps, selected nothing) added each remaining block to
-   ICL2+TM5in+TM6in: every paired difference includes 0 — `+CONTACT` +0.001 [−0.056, +0.052],
-   `+H8C` +0.022 [−0.037, +0.075], `+TM3in+H8C+ICL3` +0.022 [−0.031, +0.079] — while `whole`
-   −0.126 and `CONTACT` alone −0.146 both exclude 0, so the test does separate representations
-   when they differ. The selection stands unchanged.
+8. **CONTACT is not only the 52 contact positions, and no contact block adds anything to the
+   selected representation.** The source table lists `ICL3` as a whole segment, so every ICL3
+   residue is marked: CONTACT is 29–51 residues without it and up to 261 with it, size correlating
+   with ICL3 length at r = 0.995, and 45 of 258 receptors exceed 80 residues. Describe it as "the
+   contact positions plus the whole of ICL3", never as 52 positions.
+   Two **post-hoc** runs (5 repeats, 300 family-level bootstraps; both selected nothing and wrote
+   nothing). Adding each remaining block to ICL2+TM5in+TM6in: every paired difference includes 0 —
+   `+CONTACT` +0.001 [−0.056, +0.052], `+H8C` +0.022 [−0.037, +0.075], `+TM3in+H8C+ICL3` +0.022
+   [−0.031, +0.079], and on a fresh ESM pass `+CONTACT_NUMBERED` −0.009 [−0.068, +0.044],
+   `+CONTACT_REST` −0.018 [−0.069, +0.032]. The test is not blind to small effects: in the same
+   runs `whole` (−0.113), `CONTACT` (−0.141) and `CONTACT_REST` alone (−0.158) all exclude 0.
+   **A hypothesis that was refuted, and should not be repeated:** the ICL3 clause looked like the
+   reason CONTACT underperforms. Removing it (`CONTACT_NUMBERED`) gives 0.538 against CONTACT's
+   0.560, interval including 0 — the loop is real, the explanation was wrong.
+   One positive observation, not acted on: `CONTACT_NUMBERED` alone reaches **G12/13 AUROC 0.728**,
+   the best of any single 1280-d block (whole-sequence 0.537). The interface positions carry G12/13
+   signal; they add nothing the selection does not already have. The selection stands unchanged.
 9. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
    is the only one. GPR4 shows all four families across 25 structures.
 10. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
