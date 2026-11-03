@@ -81,7 +81,16 @@ def main():
         r["nearest_sim"] = round(ml.get("neighbor_sim", 0.0), 3)
         r["reason"] = o.get("reason", "")
         rows.append(r)
-        js.append({k: v for k, v in o.items() if k != "orphan_embedding"})
+        # The per-family scores and flags are the PRIMARY output, but they were written only to the
+        # CSV, so orphan_predictions.json - which the application and the report orchestrator read -
+        # carried the top-1 record alone and the language model never saw them.
+        js.append({**{k: v for k, v in o.items() if k != "orphan_embedding"},
+                   "family_scores": {name: round(float(fam_p[i, k]), 4)
+                                     for k, name in enumerate(GPROTEIN_CLASSES)},
+                   "family_candidates": r["family_candidates"],
+                   "family_thresholds": {GPROTEIN_CLASSES[c]: round(float(t), 4)
+                                         for c, t in fh.thresholds.items()},
+                   "families_never_flagged": list(getattr(fh, "unflagged", []) or [])})
     df = pd.DataFrame(rows)
     # rank-based reporting: per family, rank of every predicted orphan among the predicted orphans (1 = highest score)
     from models.ranking import rank_columns, shortlist

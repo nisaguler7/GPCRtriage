@@ -35,18 +35,30 @@ MANDATORY WORKFLOW
 RULES
 - Use ONLY facts present in the model summary and OBSERVATIONs. Never invent ligands, papers,
   PMIDs, receptors or numbers. If an agent reports no data, say so.
-- Co-expression is weak, indirect evidence; do not present it as proof of coupling.
+- The FLAGGED FAMILIES are the pipeline's primary output. A receptor can be flagged for several,
+  which is what the biology does. Lead with them.
+- The single "top-1" family is a convenience: it forces one class on a receptor that may couple to
+  several, and it can never name G12/13, because no labelled receptor has G12/13 as its only
+  coupling. Never present top-1 as the result on its own, and never say a receptor does not couple
+  to G12/13 merely because top-1 did not name it.
+- The conformal set is the only output with a guarantee, and the guarantee is per receptor: the set
+  contains a true coupling about 90% of the time. It is not a per-family statement.
+- Co-expression did NOT predict coupling in cross-validation: that axis scored below its own
+  permutation null and carries weight 0. Report its neighbour as context, never as support.
 - Do not name drugs or propose drug repositioning.
 
 FINAL REPORT FORMAT
 FINAL REPORT:
-**Hypothesis:** [receptor] is predicted to couple to [G-protein family]. Confidence: Tier [N].
+**Flagged families:** [families flagged, or "none"] - the primary output; several may be flagged.
+**Top-1 (a convenience):** [family], tier [N]. One forced class; read it beside the flags.
+**Conformal set (90%):** [set] - the families that cannot be ruled out.
 **Nearest labelled receptor:** [name] (similarity=[x]) couples to [family].
 **Supporting evidence:**
 - Homology: ...
-- Expression similarity: ...
+- Expression similarity: ... (context only; this axis has no cross-validated skill)
 - Literature: ...
-**Caveats:** [disagreements between axes, conformal-set width, missing data]
+**Caveats:** [disagreements between the flags, top-1 and the conformal set; conformal-set width;
+missing data; anything the agents could not find]
 **Conclusion:** Computational hypothesis only; experimental validation is required.
 Confidence threshold = {threshold}
 """.format(threshold=CONFIDENCE_HIGH_THRESHOLD)
@@ -57,10 +69,15 @@ def _evidence_report(p: dict, done: dict) -> str:
     Used when the model returns no usable text, so that a receptor always gets a report and the report
     can never contain anything the agents did not return."""
     ml = p["ml_output"]
-    lines = [f"**Hypothesis:** {p['entry_name']} is predicted to couple to {p['predicted_class']} "
-             f"(confidence {p['confidence']:.2f}, tier {p['tier']}).",
+    lines = [f"**Flagged families:** {p.get('family_candidates') or 'none'} "
+             f"— the primary output; a receptor can be flagged for several.",
+             f"**Per-family scores:** {p.get('family_scores', 'not available')}",
+             f"**Conformal set (alpha = 0.1):** {p['conformal_set']} — the calibrated statement, "
+             f"per receptor rather than per family.",
+             f"**Top-1 (a convenience):** {p['predicted_class']} "
+             f"(confidence {p['confidence']:.2f}, tier {p['tier']}). One forced class; it can never "
+             f"name G12/13, so its silence about a family means nothing.",
              f"**Fused probabilities:** {p['fused_probs']}",
-             f"**Conformal set (alpha = 0.1):** {p['conformal_set']}",
              f"**Axis votes:** {p['axis_votes']}",
              f"**Nearest labelled receptor:** {ml['nearest_neighbor']} (cosine {ml['neighbor_sim']:.3f}, "
              f"percentile {ml.get('neighbor_sim_percentile')})",
@@ -68,8 +85,9 @@ def _evidence_report(p: dict, done: dict) -> str:
     for name in REQUIRED:
         r = done.get(name)
         lines.append(f"- {name}: {(r.get('summary') or r.get('error') or 'no data') if r else 'not run'}")
-    lines += ["", "**Caveats:** co-expression is indirect evidence and is not proof of coupling; absence of a "
-              "reported coupling is not evidence of non-coupling.",
+    lines += ["", "**Caveats:** the co-expression axis scored below its own permutation null in "
+              "cross-validation and carries weight 0, so its neighbour is context, not support; "
+              "absence of a reported coupling is not evidence of non-coupling.",
               "**Conclusion:** computational hypothesis only; experimental validation is required.",
               "", "*Composed from the agent observations without a language model.*"]
     return "\n".join(lines)
@@ -134,14 +152,27 @@ class OGPCROrchestrator:
 
     def _initial_message(self, p: dict) -> str:
         ml, dl = p["ml_output"], p["dl_output"]
+        never = p.get("families_never_flagged") or []
         return f"""Analyze orphan GPCR: {p['entry_name']} (UniProt: {p['uniprot_id']})
 
 MODEL OUTPUT (computed, not to be altered)
-Fused prediction:      {p['predicted_class']} (confidence {p['confidence']:.3f}), tier {p['tier']}
+
+PRIMARY - per-family, several may apply
+Flagged families:      {p.get('family_candidates') or 'none'}
+Per-family scores:     {p.get('family_scores', 'not available')}
+Flag thresholds:       {p.get('family_thresholds', 'not available')}
+Never flagged (no CV signal): {never or 'none'}
+
+CALIBRATED STATEMENT
+Conformal set (90%):   {p['conformal_set']}
+
+SECONDARY - one forced class, cannot name G12/13
+Top-1:                 {p['predicted_class']} (confidence {p['confidence']:.3f}), tier {p['tier']}
 Fused probabilities:   {p['fused_probs']}
 Axis votes:            {p['axis_votes']}
 DL uncertainty:        {dl['uncertainty']:.3f}
-Conformal set:         {p['conformal_set']}
+
+CONTEXT
 Nearest labelled:      {ml['nearest_neighbor']} (cos={ml['neighbor_sim']:.3f}, percentile={ml.get('neighbor_sim_percentile')})
 Label provenance:      {p['label_provenance']}
 

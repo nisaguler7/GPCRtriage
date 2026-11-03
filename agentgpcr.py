@@ -1410,10 +1410,12 @@ class MethodPage(_ScrollPage):
         grid.setVerticalSpacing(6)
         for i, (t, d) in enumerate(steps):
             head = QHBoxLayout()
+            head.setContentsMargins(0, 0, 0, 0)
+            head.setSpacing(10)          # the default left the number touching the title
             num = label(str(i + 1), "stepnum")
             num.setAlignment(Qt.AlignCenter)
             num.setFixedSize(28, 28)
-            head.addWidget(num)
+            head.addWidget(num, 0, Qt.AlignTop)     # top-aligned, so a wrapped title still lines up
             head.addWidget(label(t, "steptitle", wrap=True), 1)
             grid.addLayout(head, 0, i)
             txt = label(d, "cardsub", wrap=True)

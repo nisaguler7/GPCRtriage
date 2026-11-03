@@ -47,7 +47,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.5745,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 1,
@@ -97,7 +111,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.0,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 2,
@@ -147,7 +175,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.9683,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.5745,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 3,
@@ -197,7 +239,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.0
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 4,
@@ -247,7 +303,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.875,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 5,
@@ -297,7 +367,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.8235,
+      "Gq/11": 0.955,
+      "G12/13": 0.1698
+    },
+    "family_candidates": "Gi/o|Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 6,
@@ -347,7 +431,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.0055,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 7,
@@ -397,7 +495,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.6667,
+      "Gi/o": 0.2857,
+      "Gq/11": 0.25,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 8,
@@ -447,7 +559,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 9,
@@ -497,7 +623,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.875,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1905
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 10,
@@ -547,7 +687,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 11,
@@ -597,7 +751,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.0,
+      "Gq/11": 0.7879,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 12,
@@ -647,7 +815,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.0362,
+      "G12/13": 0.1658
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 13,
@@ -697,7 +879,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 14,
@@ -747,7 +943,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.5714,
+      "Gi/o": 0.2857,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 15,
@@ -797,7 +1007,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 1.0,
+      "Gq/11": 0.6154,
+      "G12/13": 0.6
+    },
+    "family_candidates": "Gs|Gi/o|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 16,
@@ -847,7 +1071,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.7879,
+      "G12/13": 0.6
+    },
+    "family_candidates": "Gs|Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 17,
@@ -897,7 +1135,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.5714,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 18,
@@ -947,7 +1199,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.15,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 19,
@@ -997,7 +1263,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6154,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 20,
@@ -1047,7 +1327,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.5,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 21,
@@ -1097,7 +1391,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.2857,
+      "Gq/11": 0.7879,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "Gs|Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 22,
@@ -1147,7 +1455,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.9119,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6154,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 23,
@@ -1197,7 +1519,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.6667,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 24,
@@ -1247,7 +1583,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.75,
+      "Gq/11": 0.7879,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 25,
@@ -1297,7 +1647,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.1789,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 26,
@@ -1347,7 +1711,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6154,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 27,
@@ -1397,7 +1775,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.75,
+      "Gq/11": 0.7879,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gs|Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 28,
@@ -1447,7 +1839,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.7879,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 29,
@@ -1497,7 +1903,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.2857,
+      "Gq/11": 0.25,
+      "G12/13": 0.1905
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 30,
@@ -1547,7 +1967,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.6154,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 31,
@@ -1597,7 +2031,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.5,
+      "Gi/o": 0.8235,
+      "Gq/11": 0.6522,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gs|Gi/o|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 32,
@@ -1647,7 +2095,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.9334,
+      "Gq/11": 0.5552,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 33,
@@ -1697,7 +2159,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.15,
+      "Gi/o": 0.6609,
+      "Gq/11": 0.7879,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 34,
@@ -1747,7 +2223,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 35,
@@ -1797,7 +2287,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 1.0
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 36,
@@ -1847,7 +2351,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.2857,
+      "Gq/11": 0.7879,
+      "G12/13": 0.6
+    },
+    "family_candidates": "Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 37,
@@ -1897,7 +2415,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 38,
@@ -1947,7 +2479,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0,
+      "Gi/o": 0.8235,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 39,
@@ -1997,7 +2543,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "Gs|Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 40,
@@ -2047,7 +2607,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.1653,
+      "Gq/11": 0.7879,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gs|Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 41,
@@ -2097,7 +2671,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 42,
@@ -2147,7 +2735,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.75,
+      "Gq/11": 0.7879,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 43,
@@ -2197,7 +2799,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6522,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "Gs|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 44,
@@ -2247,7 +2863,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 45,
@@ -2297,7 +2927,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.4167,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 46,
@@ -2347,7 +2991,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.25,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 47,
@@ -2397,7 +3055,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.6667,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 48,
@@ -2447,7 +3119,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6296,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 49,
@@ -2497,7 +3183,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.6
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 50,
@@ -2547,7 +3247,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 51,
@@ -2597,7 +3311,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.6154,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 52,
@@ -2647,7 +3375,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.8235,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 53,
@@ -2697,7 +3439,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.25,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 54,
@@ -2747,7 +3503,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 1.0,
+      "Gq/11": 0.5745,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gs|Gi/o|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 55,
@@ -2797,7 +3567,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 56,
@@ -2847,7 +3631,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.8571,
+      "Gq/11": 0.6296,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 57,
@@ -2897,7 +3695,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 58,
@@ -2947,7 +3759,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.7143,
+      "G12/13": 0.5
+    },
+    "family_candidates": "Gq/11|G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 59,
@@ -2997,7 +3823,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 60,
@@ -3047,7 +3887,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2632,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6296,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 61,
@@ -3097,7 +3951,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6154,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 62,
@@ -3147,7 +4015,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.6461,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6296,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 63,
@@ -3197,7 +4079,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.5,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 64,
@@ -3247,7 +4143,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.5,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.6522,
+      "G12/13": 0.0
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 65,
@@ -3297,7 +4207,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6296,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 66,
@@ -3347,7 +4271,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.0385,
+      "Gi/o": 0.6818,
+      "Gq/11": 0.7879,
+      "G12/13": 0.1905
+    },
+    "family_candidates": "Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 67,
@@ -3397,7 +4335,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.8235,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 68,
@@ -3447,7 +4399,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.9355,
+      "Gq/11": 0.6522,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 69,
@@ -3497,7 +4463,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.875,
+      "Gi/o": 0.8637,
+      "Gq/11": 0.25,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs|Gi/o",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 70,
@@ -3547,7 +4527,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 0.7165,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 71,
@@ -3597,7 +4591,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "deep"
+    "route": "deep",
+    "family_scores": {
+      "Gs": 1.0,
+      "Gi/o": 0.75,
+      "Gq/11": 0.25,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gs",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 72,
@@ -3647,7 +4655,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.5745,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 73,
@@ -3697,7 +4719,21 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.0,
+      "Gi/o": 0.6429,
+      "Gq/11": 0.7879,
+      "G12/13": 0.1494
+    },
+    "family_candidates": "Gq/11",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   },
   {
     "orphan_idx": 74,
@@ -3747,6 +4783,20 @@
       "homology_ok": true,
       "homology_cut_source": "no admissible cut: drop the homology condition from tier 1"
     },
-    "route": "fast"
+    "route": "fast",
+    "family_scores": {
+      "Gs": 0.2083,
+      "Gi/o": 0.75,
+      "Gq/11": 0.6522,
+      "G12/13": 0.3478
+    },
+    "family_candidates": "G12/13",
+    "family_thresholds": {
+      "Gs": 0.4167,
+      "Gi/o": 0.8,
+      "Gq/11": 0.7143,
+      "G12/13": 0.3478
+    },
+    "families_never_flagged": []
   }
 ]
