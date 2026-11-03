@@ -177,7 +177,9 @@ def main(a):
 
     OUTPUT_DIR.mkdir(exist_ok=True)
     d.to_csv(OUTPUT_DIR / "structure_validation.csv", index=False)
-    (OUTPUT_DIR / "structure_validation.json").write_text(json.dumps(summary, indent=2, default=float))
+    # The JSON is written at the END of main(), not here: `summary` still gains
+    # model_where_gtopdb_silent below, and writing it early left the file without the one figure the
+    # console prints as the model's value-add.
 
     print(f"\n=== {n} orphans whose bound G protein is OBSERVED in a structure ===")
     print(d[["gene", "n_structures", "observed", "model_top1", "model_flags", "gtopdb",
@@ -219,6 +221,7 @@ def main(a):
         print(f"  {r.gene:<8} {r.observed_pdb}")
     if unmapped:
         print(f"\nentities not in the alpha-subunit map, reported rather than guessed: {dict(unmapped)}")
+    (OUTPUT_DIR / "structure_validation.json").write_text(json.dumps(summary, indent=2, default=float))
     print(f"\n-> {OUTPUT_DIR / 'structure_validation.csv'}")
     print(f"-> {OUTPUT_DIR / 'structure_validation.json'}")
 

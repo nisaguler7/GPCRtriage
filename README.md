@@ -1,5 +1,9 @@
 # AgentGPCR - Class A orphan GPCR deorphanization (drug repurposing removed)
 
+**Writing the paper? Start from [PAPER_NUMBERS.md](PAPER_NUMBERS.md)** - it lists every reportable
+number, the artefact it comes from, and the statements that must accompany it. Numbers are frozen at
+tag `paper-v1`.
+
 ## Reporting hierarchy - read this before quoting any number
 1. **Primary: the per-family (multi-label) output.** One independent head per G protein family, so a
    receptor can be flagged for several. This is what the biology does - **29 of the 184 labelled
@@ -112,6 +116,36 @@ defensible claim is "this representation is reasonable", not "this representatio
   `model_top1_margin`: GPR65 is the only orphan whose margin is under 0.05 (0.003 - Gq/11 0.4393 vs
   Gi/o 0.4363) and it is also the clearest top-1 disagreement, which is the pipeline saying it does
   not know while the top-1 column throws that away.
+* `python evaluate_structures.py`     - the strongest of the three validation sets: **18 of the 76
+  orphans have a receptor-G protein complex structure**, so the partner is *observed*, not inferred.
+  They are orphans and therefore excluded from training. Source is GPCRdb's structure service
+  (already a dependency) and PDB codes travel with every row, so each claim is citable - GPR75
+  Gq/11: `9XQC`; GPR65 Gs: `9BHL, 9JFT`; GPR4 shows all four families across 25 structures.
+
+  | source | agreement with the observed partner |
+  | --- | --- |
+  | model top-1 | 13/18 = 0.722, CI95 [0.49, 0.88] |
+  | model family flags | 13/18 = 0.722 |
+  | conformal set | 12/18 = 0.667 |
+  | GtoPdb | **9/9 = 1.000**, CI95 [0.70, 1.0] |
+  | assays | 10/12 = 0.833 |
+
+  **These are not a ranking, and the denominators are why**: GtoPdb and the assays are scored only
+  where they have something to say, the model everywhere. Where GtoPdb speaks it is right every time -
+  it speaks for half of them. The figure that measures what the model *adds* is its agreement on the
+  9 receptors GtoPdb does **not** annotate: **6/9 = 0.667, CI95 [0.35, 0.88]**.
+
+  Caveats the script prints rather than assumes away: a structure shows one engineered complex, so an
+  observed partner means it *can* bind, not that it is the only partner, and absence from the PDB is
+  never evidence against a family; non-human and chimeric subunits are mapped only where the alpha
+  subunit is unambiguous, and anything else is reported; n=18, so a few receptors move every rate.
+
+  It settles two cases this project had argued over. **GPR75**: the structure shows Gq/11, siding with
+  GtoPdb against the model's tier-1, confidence-0.950 call of Gi/o - so it is a real error, not the
+  "contested receptor" the assay data (a ligand-free constitutive reading) had suggested. **GPR65**:
+  observed Gs, which is exactly the family every output missed (p(Gs)=0.016). Of the five top-1
+  disagreements, three are covered by the flags or the conformal set and two - GPR65, GPR75 - by
+  nothing.
 * `python evaluate_orphan_gtopdb.py`  - held-out validation that needs no snapshot. In GtoPdb
   "orphan" means no known endogenous **ligand**, not unknown coupling: 17 of our 76 orphans carry a
   curated primary transducer while still sitting in the orphan family. They are excluded from

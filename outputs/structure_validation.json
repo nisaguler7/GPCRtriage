@@ -50,5 +50,25 @@
     }
   },
   "unmapped_entities": {},
-  "caveat": "A structure shows one complex that was engineered to form, so an observed partner means 'can bind', not 'only binds'; absence from the PDB is not evidence against a family. n=18, so quote the intervals."
+  "caveat": "A structure shows one complex that was engineered to form, so an observed partner means 'can bind', not 'only binds'; absence from the PDB is not evidence against a family. n=18, so quote the intervals.",
+  "model_where_gtopdb_silent": {
+    "n": 9,
+    "agree": 6,
+    "rate": 0.6666666666666666,
+    "ci95": [
+      0.354,
+      0.879
+    ],
+    "receptors": [
+      "GPR15",
+      "GPR21",
+      "GPR35",
+      "GPR52",
+      "GPR61",
+      "GPR65",
+      "GPR68",
+      "GPR88",
+      "P2RY8"
+    ]
+  }
 }

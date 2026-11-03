@@ -1,0 +1,108 @@
+# Paper numbers: where each one comes from
+
+Frozen at tag **`paper-v1`**. Every number below is reproducible from the artefact named beside it at
+that tag. If a number is not in this list, it is not a paper number - do not quote it.
+
+**Reporting order** (see the README's reporting hierarchy): per-family output is primary, the
+conformal set is the calibrated statement, top-1 and macro-F1 are a secondary convenience. Never
+quote top-1 without the per-family numbers beside it.
+
+Regenerate everything with: `python train.py` → `python -m models.multilabel --refit` →
+`python predict_orphans.py` → the `evaluate_*.py` scripts → `python evidence_table.py`.
+`AGENTGPCR_REPR` may be left unset; `train.py` falls back to `config.SELECTED_REPR` and
+`predict_orphans.py` restores the trained value from `outputs/representation.json`.
+
+## Dataset
+
+| number | value | artefact |
+| --- | --- | --- |
+| receptors / labelled / orphans | 259 / 184 / 75 | `data/feature_store.h5` (`data.feature_engineering`) |
+| excluded, with reason | GPR79, pseudogene | `data/raw/excluded_pseudogenes.tsv` |
+| representation | `ICL2+TM5in+TM6in`, dim 3840 | `outputs/representation.json`, `config.SELECTED_REPR` |
+| primary-class counts | Gs 38, Gi/o 105, Gq/11 72, G12/13 11 | `outputs/cv_summary.json → class_counts` |
+| **single**-primary counts | Gs 25, Gi/o 82, Gq/11 48, **G12/13 0** | `cv_summary.json → single_primary_counts` |
+| multi-primary receptors | 29 of 184 (one with all four) | derived from `labels/Y` in the store |
+
+## Primary: per-family (multi-label)
+
+| number | artefact |
+| --- | --- |
+| AUROC, AP, permutation null95 per family — **quote the RAW ones** | `cv_summary.json → multilabel.families` |
+| operating point in use (threshold, TPR, FPR, precision, enrichment) | `cv_summary.json → multilabel.families_calibrated` |
+| flag rule, in words | `cv_summary.json → multilabel.flag_rule` |
+| calibration quality, nested and honest (ECE, Brier, before/after) | `outputs/family_calibration.json → nested` |
+| reliability table and operating point with bootstrap CIs | `outputs/family_calibration.json → families` |
+| FPR-budget sensitivity | `outputs/family_calibration.json → fpr_sweep` |
+| orphans flagged per family | `outputs/orphan_predictions.csv → family_candidates` |
+
+## Calibrated statement
+
+| number | value | artefact |
+| --- | --- | --- |
+| conformal coverage / target / mean set size | 0.899 / 0.90 / 1.64 | `cv_summary.json → conformal` |
+
+Note its scope: calibrated from **one** axis's single-label score (`models/ml_model.py`), and the
+guarantee is per **receptor** — "the set contains a true primary coupling about 90 % of the time" —
+not per family.
+
+## Secondary: top-1 and macro-F1
+
+| number | artefact |
+| --- | --- |
+| per-axis macro-F1, top-1, null95, significance | `cv_summary.json → axes` |
+| fusion weights | `outputs/fusion_weights.json` |
+| **which classes macro-F1 covers** (3, not 4) | `cv_summary.json → axes.*.macro_f1_classes` |
+| classes top-1 cannot emit | `cv_summary.json → not_top1_predictable` |
+| performance by distance to the nearest labelled relative | `cv_summary.json → homology_strata` |
+| per-class precision/recall/F1 and confusion | `cv_summary.json → axes.*.per_class`, `.confusion` |
+
+## Representation choice — report both
+
+| number | value | artefact |
+| --- | --- | --- |
+| full-data ablation gain over whole sequence | +0.110 [+0.041, +0.195] | `outputs/region_ablation.json` |
+| **nested CV gain (unbiased)** | **+0.035 ± 0.040, not significant** | `outputs/nested_selection.json` |
+| selection stability | chosen in 7 of 15 outer folds | `outputs/nested_selection.json` |
+| pairwise separability of the three learnable classes | `outputs/pairwise_separability.json` |
+
+## Validation sets (all held out: orphans are never trained on)
+
+| set | n | headline | artefact |
+| --- | --- | --- | --- |
+| **structures** (partner observed) | 18 | model top-1 13/18 = 0.722 [0.49, 0.88]; **6/9 = 0.667 where GtoPdb is silent** | `outputs/structure_validation.{csv,json}` |
+| GtoPdb orphan annotation | 17 | strict hit 0.824 [0.59, 0.94] vs always-Gi/o 0.647 [0.41, 0.83] | `outputs/orphan_gtopdb_validation.{csv,json}` |
+| experimental assays | 28 | per-family AUROC and flag precision/recall | `outputs/external_validation.{csv,json}` |
+| all four sources side by side, with DOIs and PDB codes | 75 | — | `outputs/evidence_table.{csv,md}`, `outputs/evidence_sources.csv` |
+
+Overlap between them is measured, not assumed: 9 of the 18 structure receptors also have GtoPdb
+annotation, and 9 of the 17 GtoPdb-annotated orphans also have assay detections. The scripts print
+the overlap.
+
+## Statements that must accompany the numbers
+
+1. **G12/13 is not a top-1 class.** No receptor has it as its only primary coupling, so a top-1
+   argmax can never emit it and it is absent from macro-F1 — which is therefore over 3 classes.
+   Report G12/13 from the per-family heads only.
+2. **macro-F1 covers 3 of 4 classes.** `macro_f1_classes` names them.
+3. **The expression axis is a measured negative result**: below its own permutation null, fusion
+   weight 0. Not a coverage problem (258 of 259 have a profile). Kept deliberately —
+   `models/expression_similarity.py` says why.
+4. **Tier 1's homology condition was tested and dropped.** It did not survive a retraining. Tier 1
+   now rests on unanimity plus a singleton conformal set. `models/tier_threshold.py` has the history.
+5. **`FAMILY_FLAG_MAX_FPR = 0.20` is post-hoc.** 0.10 was pre-declared; 0.20 was chosen after seeing
+   the sweep. It affects no AUROC and no rank-based output. `config.py` records this.
+6. **The time-split retrospective test is impossible with GtoPdb data** — blind set 0, and no label
+   changed in seven and a half years. `evaluate_retrospective.py` has the paths and commits.
+7. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
+   is the only one. GPR4 shows all four families across 25 structures.
+8. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
+   Gi/o, observed Gq/11) and GPR65 (observed Gs, which every output missed at p(Gs)=0.016).
+9. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
+   macro-F1 by about 0.02 through fp16 batch composition alone.
+
+## Not frozen — the "later" list
+
+psnGPCRdb network analysis and the Structure / G-protein-interface / ligand-interaction agents as
+*predictors* (a per-family evidence-combination step does not exist yet); re-deriving the fusion
+weights and the tier definition per family; the contact-informed substitution matrix for the
+G protein interface, which needs more labelled receptors than 184.
