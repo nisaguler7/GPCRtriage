@@ -140,6 +140,40 @@ def row_of(name):
     return None if r.empty else r.iloc[0]
 
 
+EVIDENCE = load("evidence_table.csv")
+_FAMCAL = load("family_calibration.json")
+
+
+def flag_worth(fam: str, threshold: float) -> dict | None:
+    """What a flag for this family is worth, from the FPR sweep at the budget actually in use.
+
+    'FLAGGED' reads as a verdict unless the reader is told how often it is right. Gi/o flags are
+    precise (0.89) and nearly uninformative (enrichment 1.19, because 74% of receptors couple Gi/o
+    anyway); G12/13 flags are the opposite - precision 0.45, so most are wrong, but they more than
+    double the base rate. Both facts have to travel with the chip.
+
+    The sweep's threshold is checked against the one the prediction was made with, so a stale
+    family_calibration.json is ignored rather than mislabelling a flag.
+    """
+    sweep = ((_FAMCAL or {}).get("fpr_sweep") or {})
+    row = (sweep.get(str(FAMILY_FLAG_MAX_FPR)) or sweep.get(f"{FAMILY_FLAG_MAX_FPR:g}") or {}).get(fam)
+    # The threshold travels in the prediction file rounded to 4 decimals, so the comparison is made
+    # at that precision; a tighter one silently dropped every family whose threshold is not exact.
+    if (not row or threshold is None
+            or round(float(row.get("threshold", -9)), 4) != round(float(threshold), 4)):
+        return None
+    return row
+
+
+def evidence_of(name):
+    """-> the receptor's row in evidence_table.csv, or None. What is already known about it from
+    GtoPdb, structures and assays - computed by evidence_table.py, never by this window."""
+    if EVIDENCE is None:
+        return None
+    r = EVIDENCE[EVIDENCE.entry_name == name]
+    return None if r.empty else r.iloc[0]
+
+
 def conformal_members(s) -> list:
     """'{Gi/o, Gq/11}' -> ['Gi/o', 'Gq/11']; the empty set (outside the calibrated domain) -> []."""
     inner = str(s).split("}")[0].lstrip("{")
@@ -1180,7 +1214,16 @@ class ReceptorDetail(QWidget):
                 if c in flagged:
                     w.setStyleSheet(f"color:{p['ink']}; font-weight:700;")
                 g.addWidget(w, i, 2)
+                worth = flag_worth(c, t) if c in flagged else None
+                if worth:
+                    # Without this, "FLAGGED" reads as a verdict. It is an operating point, and the
+                    # four are worth very different amounts.
+                    pr, en = float(worth["precision"]), float(worth["enrichment"])
+                    g.addWidget(label(
+                        f"{pr:.0%} of flagged receptors really couple {c} ({en:.1f}× the base rate)",
+                        "rowsub"), i, 3)
         g.setColumnStretch(2, 1)
+        g.setColumnStretch(3, 1)
         fc.body.addLayout(g)
         if not flagged:
             fc.body.addWidget(label(
@@ -1198,6 +1241,61 @@ class ReceptorDetail(QWidget):
                     f"clear its own threshold. Compare each score with the threshold on its own row, "
                     f"never with the other rows.", "cardsub", wrap=True))
         self.lay.addWidget(fc)
+
+        # What is already known, from outputs/evidence_table.csv. The page used to show only what the
+        # model thinks, so a flag that contradicts a solved structure looked exactly like one that
+        # does not. None of this is computed here; evidence_table.py builds it.
+        ev = evidence_of(name)
+        if ev is not None:
+            def _txt(col):
+                v = ev.get(col)
+                return "" if v is None or pd.isna(v) or not str(v).strip() else str(v).strip()
+
+            def _fams(s):
+                return [c for c in GPROTEIN_CLASSES if c in s]
+
+            gp, gs = _txt("gtopdb_primary"), _txt("gtopdb_secondary")
+            st, pdb = _txt("structure_observed"), _txt("structure_pdb")
+            known = set(_fams(gp) + _fams(gs) + _fams(st))
+            if known:
+                kc = Card("What is already known",
+                          "Independent of the model: the IUPHAR/BPS annotation, the G proteins seen "
+                          "in a solved structure, and published assays.")
+                kg = QGridLayout()
+                kg.setHorizontalSpacing(14)
+                kg.setVerticalSpacing(7)
+                rows = []
+                if gp or gs:
+                    rows.append(("GtoPdb", ", ".join(filter(None, [
+                        f"{gp} (primary)" if gp else "", f"{gs} (secondary)" if gs else ""]))))
+                if st:
+                    rows.append(("Structure", f"{st}   ·   PDB {pdb.split(':')[-1].strip()}"
+                                 if pdb else st))
+                status = _txt("assay_status")
+                if status:
+                    n = _txt("assay_n_measurements")
+                    rows.append(("Assays", status.replace("_", " ")
+                                 + (f" ({n} measurements)" if n and n != "0" else "")))
+                for i, (k, v) in enumerate(rows):
+                    kg.addWidget(label(k, "steptitle"), i, 0, Qt.AlignTop)
+                    kg.addWidget(label(v, "rowsub", wrap=True), i, 1)
+                kg.setColumnStretch(1, 1)
+                kc.body.addLayout(kg)
+                if flagged and not (set(flagged) & known):
+                    def _and(xs):
+                        xs = list(xs)
+                        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+                    kn = sorted(known)
+                    kc.body.addWidget(label(
+                        (f"The flagged family ({_and(flagged)}) does not appear here"
+                         if len(flagged) == 1 else
+                         f"None of the flagged families ({_and(flagged)}) appears here")
+                        + f", while {_and(kn)} {'does' if len(kn) == 1 else 'do'}. On this receptor "
+                        f"the flag is one of the ones that are wrong — which the precision above "
+                        f"says to expect. The conformal set is the output to read when they "
+                        f"disagree.", "cardsub", wrap=True))
+                self.lay.addWidget(kc)
 
         # probability on the left; the two single-figure cards stacked on the right
         row1 = QHBoxLayout()
