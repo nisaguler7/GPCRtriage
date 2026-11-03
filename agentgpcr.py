@@ -800,15 +800,27 @@ class OverviewPage(QWidget):
         row.setSpacing(16)
         if PRED is not None:
             ok = PRED[PRED.status == "predicted"]
+            # Families FLAGGED, not the top-1 class. The top-1 chart read "G12/13: 0", which looks
+            # like "no orphan couples to G12/13" when it actually means a single-class output can
+            # never emit G12/13 - no receptor has it as its only primary coupling. The flags are the
+            # pipeline's primary output and can name several families for one receptor.
+            flag_col = ok.get("family_candidates")
+            flags = {c: int(flag_col.fillna("").str.contains(c, regex=False).sum())
+                     for c in GPROTEIN_CLASSES} if flag_col is not None else {}
             cls = ok["predicted_class"].value_counts()
-            mx = max(cls.max(), 1)
-            c1 = Card("Predicted G protein family", f"How the {len(ok)} predictable orphan receptors "
-                      f"split across the four families.")
+            mx = max(max(flags.values()) if flags else 0, 1)
+            c1 = Card("Families flagged", f"The primary output. Each of the {len(ok)} orphan receptors "
+                      f"can be flagged for several families, which is what the biology does.")
             b = Bars(pal)
             b.set_rows([(k, n / mx, pal["fam"].get(k, pal["dim"]), f"{n}")
-                        for k, n in sorted(((c, int(cls.get(c, 0))) for c in GPROTEIN_CLASSES),
-                                           key=lambda t: -t[1])])
+                        for k, n in sorted(flags.items(), key=lambda t: -t[1])])
             c1.body.addWidget(b)
+            c1.body.addWidget(label(
+                "Top-1, for comparison: "
+                + ", ".join(f"{c} {int(cls.get(c, 0))}" for c in GPROTEIN_CLASSES)
+                + ". G12/13 is 0 there because no receptor has it as its ONLY primary coupling, so a "
+                  "single-class output can never emit it - not because no orphan couples to it.",
+                "cardsub", wrap=True))
             c1.body.addStretch(1)
             tiers = ok["tier"].astype(int).value_counts()
             tm = max(tiers.max(), 1)
@@ -825,15 +837,19 @@ class OverviewPage(QWidget):
             lay.addLayout(row)
 
         how = Card("How to read a prediction")
-        steps = [("1", "Predicted family",
-                  "The G protein family (Gs, Gi/o, Gq/11 or G12/13) with the highest probability once "
-                  "the independent model axes are combined."),
-                 ("2", "Evidence tier",
-                  "Whether the axes agree, how narrow the conformal set is, and how close the receptor "
-                  "is to a labelled relative. Tier 1 is the strongest."),
-                 ("3", "Conformal set",
-                  "The families that cannot be ruled out at 90 % confidence. One family means the "
-                  "prediction is unambiguous; several mean it is not.")]
+        steps = [("1", "Flagged families — the result",
+                  "One independent head per G protein family, so a receptor can be flagged for "
+                  "several, which is what the biology does. It is also the only output in which "
+                  "G12/13 appears at all. A family is flagged when its calibrated score clears a "
+                  "threshold whose cross-validated false-positive rate is controlled."),
+                 ("2", "Conformal set — the calibrated statement",
+                  "The families that cannot be ruled out at 90 % confidence. This is the only output "
+                  "carrying a guarantee, and it is per receptor: the set contains a true coupling "
+                  "about 90 % of the time."),
+                 ("3", "Top-1 family and tier — a convenience",
+                  "The single highest-probability family once the axes are combined, and how much "
+                  "the axes agreed. Useful for scanning, but it forces one class on a receptor that "
+                  "may couple to several and can never emit G12/13. Do not read it alone.")]
         grid = QGridLayout()
         grid.setHorizontalSpacing(14)
         grid.setVerticalSpacing(12)
@@ -865,33 +881,53 @@ class OverviewPage(QWidget):
         out = []
         if PRED is not None:
             n_np = int((PRED.status != "predicted").sum())
+            # Pseudogenes are excluded from the feature store now rather than carried as
+            # "not predictable" rows, so this count is normally 0 and the list is 75, not the 76 of
+            # the IUPHAR list - data/raw/excluded_pseudogenes.tsv says who and why.
             out.append(("ORPHAN RECEPTORS", f"{N_PRED}",
-                        f"with a prediction · {n_np} not predictable (pseudogene)"))
+                        f"with a prediction · {n_np} not predictable · 1 excluded as a pseudogene"))
         else:
             out.append(("ORPHAN RECEPTORS", "—", "run python predict_orphans.py"))
-        ns, cv = load("nested_selection.json"), load("cv_summary.json")
-        if ns and "nested" in ns.get("results", {}):
-            r = ns["results"]["nested"]
-            n = f" on {cv['n_labelled']} labelled receptors" if cv else ""
-            out.append(("CROSS-VALIDATED ACCURACY", f"{r['top1_mean']:.0%}",
-                        f"top-1, nested family-grouped CV · macro-F1 {r['macro_f1_mean']:.2f}{n}"))
+        # The four cards follow the reporting hierarchy: per-family first, then the strongest
+        # validation set, then the primary output's own calibration. Top-1 numbers live beside the
+        # chart below, labelled as the convenience they are.
+        cv = load("cv_summary.json")
+        fam = (cv or {}).get("multilabel", {}).get("families") or {}
+        if fam:
+            au = {k: v["auroc"] for k, v in fam.items()}
+            above = sum(v["auroc"] > v["auroc_null95"] for v in fam.values())
+            out.append(("PER-FAMILY AUROC", f"{min(au.values()):.2f}–{max(au.values()):.2f}",
+                        f"the primary output · {above} of {len(fam)} families above their own "
+                        f"permutation null · G12/13 exists only here"))
         else:
-            out.append(("CROSS-VALIDATED ACCURACY", "—", "run python -m models.nested_selection"))
-        ev = load("external_validation.json")
-        if ev and "strict_hit" in ev.get("overall", {}):
+            out.append(("PER-FAMILY AUROC", "—", "run python train.py"))
+        sv = load("structure_validation.json")
+        if sv and sv.get("sources", {}).get("model top-1"):
+            s = sv["sources"]["model top-1"]
+            add = sv.get("model_where_gtopdb_silent") or {}
+            extra = (f" · {add['agree']}/{add['n']} where GtoPdb is silent" if add else "")
+            out.append(("STRUCTURE VALIDATION", f"{s['agree']}/{s['n_comparable']}",
+                        f"G protein OBSERVED in a complex, held out from training{extra}"))
+        elif (ev := load("external_validation.json")) and "strict_hit" in ev.get("overall", {}):
             o = ev["overall"]
-            out.append(("EXTERNAL VALIDATION", f"{o['strict_hit']:.0%}",
-                        f"primary family matched on {o['n']} orphans with experiments "
-                        f"(always-Gi/o: {o['always_Gi/o_strict']:.0%})"))
+            out.append(("ASSAY VALIDATION", f"{o['strict_hit']:.0%}",
+                        f"on {o['n']} orphans with experiments (always-Gi/o: "
+                        f"{o['always_Gi/o_strict']:.0%}) · run evaluate_structures.py for the "
+                        "stronger set"))
         else:
-            out.append(("EXTERNAL VALIDATION", "—", "run python evaluate_external.py"))
-        tc = load("tier_calibration.json")
-        if tc:
-            out.append(("CALIBRATION ERROR", f"{tc['ece_tertiles']:.3f}",
-                        "expected calibration error · lower means the confidence can be taken at "
-                        "face value"))
+            out.append(("STRUCTURE VALIDATION", "—", "run python evaluate_structures.py"))
+        fc = load("family_calibration.json")
+        nest = (fc or {}).get("nested", {}).get("families") or {}
+        if nest:
+            cal = [v["calibrated"]["ece"] for v in nest.values()]
+            raw = [v["raw"]["ece"] for v in nest.values()]
+            better = sum(v["ece_improved"] for v in nest.values())
+            out.append(("CALIBRATION ERROR", f"{min(cal):.3f}–{max(cal):.3f}",
+                        f"per-family ECE, nested · was {min(raw):.2f}–{max(raw):.2f} before "
+                        f"calibration · improved in {better} of {len(nest)}"))
         else:
-            out.append(("CALIBRATION ERROR", "—", "run python -m models.tier_calibration"))
+            out.append(("CALIBRATION ERROR", "—",
+                        "run python -m models.family_calibration --nested"))
         return out
 
 
