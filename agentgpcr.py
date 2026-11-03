@@ -84,9 +84,13 @@ LIGHT = {"paper": "#d8deff", "panel": "#b9c4fa", "row": "#eaedff", "ink": "#101a
          "ckey": "#7a1540", "cstr": "#1d4f91", "cnum": "#6b3fa0",
          "card": "#eaedff", "row2": "#f7f8ff", "alt": "#eef1ff", "track": "#c3ccf8",
          "onfam": "#ffffff",
-         # the schematic receptor: it has to separate from the membrane behind it, so it gets its
-         # own pair rather than borrowing a surface colour that happens to be close
-         "rec": "#97a6ec", "recedge": "#3f4d99",
+         # The schematic's own colours. They do not borrow from the surface palette: the membrane
+         # has to read as a membrane against the card, and the receptor has to separate from the
+         # membrane, which two near-neighbour blues could not do - in dark mode the band vanished.
+         # Gold lipid, red receptor: the textbook pairing, and the warm/cool split survives both
+         # themes. None of these ever encodes a G protein family; those keep `fam`.
+         "rec": "#cf5b52", "recedge": "#7d2420",
+         "mem": "#fcf1d8", "memhead": "#edc86a", "memedge": "#a9801f", "memtail": "#ddc795",
          "fam": {"Gs": "#0e6b62", "Gi/o": "#3240a6", "Gq/11": "#9a4d00", "G12/13": "#8c1d6b"}}
 DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3ff",
         "ink2": "#ccd2f2", "dim": "#b3bae0", "rule": "#565e9e", "trule": "#6f78bd",
@@ -94,7 +98,8 @@ DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3f
         "ckey": "#ff9ab7", "cstr": "#9fc3ff", "cnum": "#cdaaff",
         "card": "#3b4383", "row2": "#434c90", "alt": "#3f4789", "track": "#2a3068",
         "onfam": "#1b1f45",
-        "rec": "#7f8ace", "recedge": "#e2e6ff",
+        "rec": "#d9574f", "recedge": "#ffd9d5",
+        "mem": "#584c2c", "memhead": "#d4ac52", "memedge": "#f0d79a", "memtail": "#8d7a42",
         "fam": {"Gs": "#62d6c6", "Gi/o": "#aab6ff", "Gq/11": "#ffc46e", "G12/13": "#f7a6dd"}}
 
 
@@ -618,16 +623,16 @@ class CouplingDiagram(QWidget):
         is what makes the picture a membrane at a glance."""
         r, mid = self.HEAD_R, (y0 + y1) / 2
         p.setPen(Qt.NoPen)
-        p.setBrush(QBrush(QColor(pal["row2"])))
+        p.setBrush(QBrush(QColor(pal["mem"])))
         p.drawRect(QRectF(0, y0, w, y1 - y0))
-        p.setPen(QPen(QColor(pal["rule"]), 1.0))
+        p.setPen(QPen(QColor(pal["memtail"]), 1.0))
         x = r
         while x < w + r:
             p.drawLine(QPointF(x, y0 + r), QPointF(x, mid - 2))
             p.drawLine(QPointF(x, y1 - r), QPointF(x, mid + 2))
             x += r * 2
-        p.setPen(QPen(QColor(pal["trule"]), 1.0))
-        p.setBrush(QBrush(QColor(pal["track"])))
+        p.setPen(QPen(QColor(pal["memedge"]), 1.0))
+        p.setBrush(QBrush(QColor(pal["memhead"])))
         x = r
         while x < w + r:
             p.drawEllipse(QPointF(x, y0), r, r)
