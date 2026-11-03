@@ -107,6 +107,15 @@ def region_masks(segments: list, generic: list | None = None) -> dict[str, np.nd
         want = contact_positions()
         want_core = activation_core_nodes()
         for i, (sg, g) in enumerate(zip(seg, generic)):
+            # The source table lists "ICL3" as a whole segment rather than a numbered position, so
+            # the clause below marks EVERY ICL3 residue. Measured consequence: CONTACT is a tight
+            # 46-51 residues without ICL3 but reaches 261 with it, and its size correlates with ICL3
+            # length at r = 0.995 (45 of 258 receptors exceed 80 residues). For those receptors the
+            # pooled CONTACT vector is dominated by a long disordered loop, which is the likeliest
+            # reason CONTACT scored below the whole-sequence vector in the region ablation.
+            # Left as it is deliberately: the feature store, the ablation and the selected
+            # representation were all computed with this rule, and changing it silently would make
+            # the published numbers irreproducible. An ICL3-free variant belongs in a new region.
             contact[i] = (_position_label(sg, g or "") in want) or (sg == "ICL3" and "ICL3" in want)
             core[i] = (sg, _x_number(g or "")) in want_core
     m["CONTACT"] = contact

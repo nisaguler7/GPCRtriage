@@ -104,11 +104,21 @@ the overlap.
    family".
 7. **The time-split retrospective test is impossible with GtoPdb data** — blind set 0, and no label
    changed in seven and a half years. `evaluate_retrospective.py` has the paths and commits.
-8. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
+8. **CONTACT is not only the 52 contact positions, and adding contact positions to the selected
+   representation changes nothing.** The source table lists `ICL3` as a whole segment, so every
+   ICL3 residue is marked: CONTACT is 46–51 residues without it and up to 261 with it, size
+   correlating with ICL3 length at r = 0.995, and 45 of 258 receptors exceed 80 residues. Describe
+   it as "the contact positions plus the whole of ICL3", not as 52 positions. A **post-hoc** run
+   (5 repeats, 300 family bootstraps, selected nothing) added each remaining block to
+   ICL2+TM5in+TM6in: every paired difference includes 0 — `+CONTACT` +0.001 [−0.056, +0.052],
+   `+H8C` +0.022 [−0.037, +0.075], `+TM3in+H8C+ICL3` +0.022 [−0.031, +0.079] — while `whole`
+   −0.126 and `CONTACT` alone −0.146 both exclude 0, so the test does separate representations
+   when they differ. The selection stands unchanged.
+9. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
    is the only one. GPR4 shows all four families across 25 structures.
-9. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
+10. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
    Gi/o, observed Gq/11) and GPR65 (observed Gs, which every output missed at p(Gs)=0.016).
-10. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
+11. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
    macro-F1 by about 0.02 through fp16 batch composition alone.
 
 ## Not frozen — the "later" list
