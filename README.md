@@ -125,6 +125,16 @@ defensible claim is "this representation is reasonable", not "this representatio
   which are different facts - the second is a negative measurement, and absence of detection is never
   treated as a negative label here.
 
+  **`never_assayed` is a statement about this table, not about the literature.** It means no
+  measurement reached the curated assay set, and the field has usually measured the receptor anyway.
+  Checked, because the column invites the opposite reading: a PubMed screen of all 24 (gene symbol
+  AND G protein / cAMP / calcium / coupling / constitutive-activity terms) returns five or more
+  papers for 22 of them - GPR3 112, GPR37 123, MRGPRX2 315, LGR5 549 - and only MRGPRX3 (2) and
+  GPR42 (4) come back nearly empty, both of those mostly family reviews rather than measurements of
+  that receptor. So the column marks where **our evidence is thin**, and must not be turned into a
+  shortlist of receptors nobody has tested; building one from it was tried and it did not survive
+  the screen.
+
   **Judge the pipeline by all three of its outputs, not by top-1.** Against the 28 receptors with
   assay detections: top-1 argmax overlaps 24, the conformal set 25, the multi-label family flags
   **26** - and **no receptor is missed by all three**, so every top-1 miss is covered by another
