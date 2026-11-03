@@ -484,8 +484,8 @@ def chip(text, bg, fg, tip=None) -> QLabel:
     return q
 
 
-def family_chip(fam, pal) -> QLabel:
-    return chip(fam, pal["fam"].get(fam, pal["dim"]), pal["onfam"])
+def family_chip(fam, pal, tip=None) -> QLabel:
+    return chip(fam, pal["fam"].get(fam, pal["dim"]), pal["onfam"], tip=tip)
 
 
 def tier_chip(tier, pal) -> QLabel:
@@ -988,21 +988,38 @@ class ReceptorRow(QWidget):
         if r["status"] == "predicted":
             h.addWidget(label(f"T{int(r['tier'])}", "rowsub", tip=f"Tier {int(r['tier'])}: "
                               f"{TIER_SHORT[int(r['tier'])]}"))
-            # Flagged families, not just the top-1 class. A row showing one chip implied a single
-            # coupling; receptors are flagged for 1.8 families on average, and a G12/13 flag could
-            # never appear at all while top-1 drove the chip.
+            # The conformal set leads: it is the only output with a guarantee, and it is a set, so
+            # it cannot imply a single coupling. The flags follow it, dimmed, and only where they
+            # add a family the set does not already name - a flag is a per-family decision at a
+            # stated false-positive rate, and some are worth much less than others.
+            #
+            # Both are shown because neither covers the other. The conformal set is built from the
+            # four-way fused probabilities and so inherits their blind spot: G12/13 appears in 0 of
+            # the 75 sets while 19 receptors are flagged for it. Showing the set alone would have
+            # put the G12/13 button back to returning nothing.
+            cset = conformal_members(r["conformal_set"])
             flags = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
-            top1 = str(r["predicted_class"])
-            shown = ([top1] + [c for c in flags if c != top1]) if top1 in flags else flags[:]
-            for c in shown[:2]:
-                h.addWidget(family_chip(c, pal))
-            if len(shown) > 2:
-                h.addWidget(chip(f"+{len(shown) - 2}", pal["track"], pal["ink"],
-                                 tip="also flagged: " + ", ".join(shown[2:])))
+            extra = [c for c in flags if c not in cset]
+            shown, budget = [], 3
+            for c in cset[:budget]:
+                shown.append(c)
+                h.addWidget(family_chip(c, pal, tip=f"{c} cannot be ruled out at 90% confidence"))
+            for c in extra[:budget - len(shown)]:
+                shown.append(c)
+                h.addWidget(chip(c, pal["track"], pal["ink"],
+                                 tip=f"flagged for {c}, which the conformal set does not contain"))
+            rest = [c for c in cset + extra if c not in shown]
+            if rest:
+                h.addWidget(chip(f"+{len(rest)}", pal["track"], pal["dim"],
+                                 tip="also: " + ", ".join(rest)))
             if not shown:
-                h.addWidget(chip(top1, pal["track"], pal["ink"],
-                                 tip=f"no family passed its flag threshold; {top1} is only the "
-                                     "top-1 class, which forces a single answer"))
+                h.addWidget(chip("none", pal["track"], pal["dim"],
+                                 tip="the conformal set is empty and no family passed its flag "
+                                     "threshold; this receptor lies outside the calibrated domain"))
+            self.setToolTip(
+                f"Conformal set (90%): {', '.join(cset) or 'empty'}\n"
+                f"Flagged families: {', '.join(flags) or 'none'}\n"
+                f"Top-1 (a convenience): {r['predicted_class']}")
         else:
             h.addWidget(chip("n/a", pal["track"], pal["ink"], tip="not predictable"))
 
@@ -1045,6 +1062,10 @@ class ReceptorList(QFrame):
         self.count = label("", "rowsub")
         row.addWidget(self.count)
         lay.addLayout(row)
+        lay.addWidget(label(
+            "Coloured chips are the conformal set — the families that cannot be ruled out. A grey "
+            "chip is a family flagged by its own threshold that the set does not contain. The "
+            "buttons above filter on the flags.", "rowsub", wrap=True))
 
         self.list = QListWidget()
         self.list.setObjectName("rlist")
@@ -2469,13 +2490,17 @@ class Window(QMainWindow):
         self.side_combo.blockSignals(False)
         clear(self.side_chip)
         if r is not None and r["status"] == "predicted":
-            # One compact chip here, so it stays the top-1 class - but the tooltip names the flagged
-            # families, which are the primary output and may differ from it.
+            # The same convention as the list rows: the conformal set, then the tier. The badge used
+            # to show top-1, which is the one output that cannot name G12/13.
             cand = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
-            ch = family_chip(r["predicted_class"], self.pal)
-            ch.setToolTip(f"Top-1 class (a convenience). Flagged families: "
-                          f"{', '.join(cand) if cand else 'none above threshold'}")
-            self.side_chip.addWidget(ch)
+            cset = conformal_members(r["conformal_set"])
+            tip = (f"Conformal set (90%): {', '.join(cset) or 'empty'}\n"
+                   f"Flagged families: {', '.join(cand) or 'none above threshold'}\n"
+                   f"Top-1 (a convenience): {r['predicted_class']}")
+            for c in (cset[:2] or [r["predicted_class"]]):
+                ch = family_chip(c, self.pal)
+                ch.setToolTip(tip)
+                self.side_chip.addWidget(ch)
             t = int(r["tier"])
             self.side_chip.addWidget(label(f"Tier {t} · {TIER_SHORT[t]}", "rowsub",
                                            tip=f"Tier {t}: {TIERS[t]}"))

@@ -80,9 +80,12 @@ the overlap.
 
 ## Statements that must accompany the numbers
 
-1. **G12/13 is not a top-1 class.** No receptor has it as its only primary coupling, so a top-1
-   argmax can never emit it and it is absent from macro-F1 — which is therefore over 3 classes.
-   Report G12/13 from the per-family heads only.
+1. **G12/13 is not a top-1 class, and it is not a conformal-set member either.** No receptor has it
+   as its only primary coupling, so a top-1 argmax can never emit it and it is absent from macro-F1
+   — which is therefore over 3 classes. The conformal set is built from the same four-way fused
+   probabilities and inherits the blind spot: G12/13 appears in **0 of the 75** orphan sets while 19
+   receptors are flagged for it. So the conformal guarantee says nothing about G12/13, and the
+   per-family heads are the only output that can. Report G12/13 from them alone.
 2. **macro-F1 covers 3 of 4 classes.** `macro_f1_classes` names them.
 3. **The expression axis is a measured negative result**: below its own permutation null, fusion
    weight 0. Not a coverage problem (258 of 259 have a profile). Kept deliberately —
