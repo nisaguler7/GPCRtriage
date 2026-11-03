@@ -178,6 +178,33 @@ defensible claim is "this representation is reasonable", not "this representatio
   percentile 0.08, 0/75 at tier 1); the cross-validated cut that replaced it looked significant on
   one run (+0.202, CI excluding 0) and not on the next (+0.117, CI including 0). The effect was never
   monotone in the cut, so treat any future "significant" cut with suspicion.
+* `python -m models.family_specific`  - should every G protein family use the same representation?
+  A tempting story says no: the G protein binds through a specific part of the intracellular face,
+  so a family whose contacts sit on TM6 should be read from TM6, and one that leans on ICL2 from
+  ICL2. The region ablation encourages it, since different families do favour different regions,
+  and the per-family heads make it cheap to act on. This module tests it properly: nested CV, the
+  representation chosen inside every outer training set, the rule fixed in advance, test receptors
+  never touched. `outputs/family_specific.json`.
+
+  **The observation is real and the generalisation does not hold.** The inner folds do pick
+  consistently per family - across 25 outer folds Gq/11 takes `ICL2` in 15 and Gs takes
+  `ICL2+TM5in+TM6in` in 18 - so anyone looking at the ablation will see the pattern. But measured on
+  receptors that took no part in the choice, family-specific is worse than one shared
+  representation for **all four** families: Gs -0.013 ± 0.022, Gi/o -0.027 ± 0.016, Gq/11
+  -0.038 ± 0.051, G12/13 -0.006 ± 0.041 AUROC. The shared representation is kept for every family.
+
+  G12/13 shows why, and it is the family the story is most often told about. Its pick scatters over
+  `TM3in` (9 folds), `TM6in` (6), `CONTACT` (5), `ICL2` (3) and two more: six different answers in
+  25 folds, on 34 positive receptors. A family whose coupling genuinely ran through one region
+  would not do that. The same caution applies to single-run per-family AUROCs that look striking -
+  `CONTACT_NUMBERED` alone reaches G12/13 0.728, the best of any single block, and it means less
+  than it looks (PAPER_NUMBERS statements 8 and 9).
+
+  So the sentence to avoid in the manuscript is "G12/13 is recognised through the contact positions
+  while Gs is recognised through ICL2 and the helix ends". It is the natural reading of the
+  ablation, it was tested directly, and the data do not support it. Reporting that is worth more
+  than the claim would have been: the alternative is a reader deriving it from the same table and
+  believing it.
 * `python -m models.homology_strata_report` - re-cuts the far/near strata from the saved out-of-fold
   predictions without retraining, and keeps `cv_summary.json` in step.
 * `python -m models.family_calibration`   - the calibrated statement for the PRIMARY output, which
