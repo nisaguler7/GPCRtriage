@@ -947,7 +947,21 @@ class ReceptorRow(QWidget):
         if r["status"] == "predicted":
             h.addWidget(label(f"T{int(r['tier'])}", "rowsub", tip=f"Tier {int(r['tier'])}: "
                               f"{TIER_SHORT[int(r['tier'])]}"))
-            h.addWidget(family_chip(r["predicted_class"], pal))
+            # Flagged families, not just the top-1 class. A row showing one chip implied a single
+            # coupling; receptors are flagged for 1.8 families on average, and a G12/13 flag could
+            # never appear at all while top-1 drove the chip.
+            flags = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
+            top1 = str(r["predicted_class"])
+            shown = ([top1] + [c for c in flags if c != top1]) if top1 in flags else flags[:]
+            for c in shown[:2]:
+                h.addWidget(family_chip(c, pal))
+            if len(shown) > 2:
+                h.addWidget(chip(f"+{len(shown) - 2}", pal["track"], pal["ink"],
+                                 tip="also flagged: " + ", ".join(shown[2:])))
+            if not shown:
+                h.addWidget(chip(top1, pal["track"], pal["ink"],
+                                 tip=f"no family passed its flag threshold; {top1} is only the "
+                                     "top-1 class, which forces a single answer"))
         else:
             h.addWidget(chip("n/a", pal["track"], pal["ink"], tip="not predictable"))
 
@@ -996,9 +1010,10 @@ class ReceptorList(QFrame):
         self.list.setCursor(Qt.PointingHandCursor)
         self.list.setVerticalScrollMode(QAbstractItemView.ScrollPerPixel)
         lay.addWidget(self.list, 1)
-        self.empty = label("No orphan receptor matches these filters. G12/13 is never the top "
-                           "prediction; see the Rankings page for its strongest candidates.",
-                           "cardsub", wrap=True)
+        self.empty = label("No orphan receptor matches these filters. The family buttons filter on "
+                           "the flagged families, so a family with no match here simply has no "
+                           "receptor above its flag threshold; the Rankings page still ranks every "
+                           "receptor by that family's score.", "cardsub", wrap=True)
         self.empty.setAlignment(Qt.AlignTop)
         lay.addWidget(self.empty, 1)
         self.items = {}
@@ -1027,7 +1042,12 @@ class ReceptorList(QFrame):
         for name, (it, r) in self.items.items():
             ok = (not q or q in name.lower() or q in str(r["gene"]).lower())
             if fam:
-                ok = ok and r["status"] == "predicted" and r["predicted_class"] == fam
+                # Filter on the FLAGGED families, falling back to top-1 only where the flag column
+                # is absent. Filtering on top-1 made the G12/13 button return an empty list, which
+                # read as "nothing couples to G12/13" when 19 receptors are flagged for it.
+                cand = str(r.get("family_candidates") or "")
+                ok = ok and r["status"] == "predicted" and (
+                    fam in cand if cand else r["predicted_class"] == fam)
             if tier:
                 ok = ok and r["status"] == "predicted" and int(r["tier"]) == tier
             it.setHidden(not ok)
@@ -2289,7 +2309,13 @@ class Window(QMainWindow):
         self.side_combo.blockSignals(False)
         clear(self.side_chip)
         if r is not None and r["status"] == "predicted":
-            self.side_chip.addWidget(family_chip(r["predicted_class"], self.pal))
+            # One compact chip here, so it stays the top-1 class - but the tooltip names the flagged
+            # families, which are the primary output and may differ from it.
+            cand = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
+            ch = family_chip(r["predicted_class"], self.pal)
+            ch.setToolTip(f"Top-1 class (a convenience). Flagged families: "
+                          f"{', '.join(cand) if cand else 'none above threshold'}")
+            self.side_chip.addWidget(ch)
             t = int(r["tier"])
             self.side_chip.addWidget(label(f"Tier {t} · {TIER_SHORT[t]}", "rowsub",
                                            tip=f"Tier {t}: {TIERS[t]}"))
