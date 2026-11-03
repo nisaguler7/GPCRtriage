@@ -99,7 +99,9 @@ DARK = {"paper": "#323971", "panel": "#272d5e", "row": "#3b4383", "ink": "#f0f3f
         "card": "#3b4383", "row2": "#434c90", "alt": "#3f4789", "track": "#2a3068",
         "onfam": "#1b1f45",
         "rec": "#ff9ab7", "recedge": "#7a1540",
-        "mem": "#7a6a3a", "memhead": "#e5c46c", "memedge": "#f7e7b8", "memtail": "#a89148",
+        # The tails are DARKER than the body here, as they are in the light palette. They used to be
+        # lighter, which worked only while the body was dark; lifting the body past them erased them.
+        "mem": "#9d8c52", "memhead": "#e5c46c", "memedge": "#f7e7b8", "memtail": "#7e6e3e",
         "fam": {"Gs": "#62d6c6", "Gi/o": "#aab6ff", "Gq/11": "#ffc46e", "G12/13": "#f7a6dd"}}
 
 
