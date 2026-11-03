@@ -49,7 +49,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QC
 
 sys.path.insert(0, str(Path(__file__).parent))
 from config import (DATA_DIR, OUTPUT_DIR, GPROTEIN_CLASSES, LLM_MODEL, TIER_LABELS,
-                    FAMILY_FLAG_MAX_FPR)
+                    FAMILY_FLAG_MAX_FPR, SELECTED_REPR)
 
 APP_NAME = "AgentGPCR"
 STRAPLINE = "Orphan GPCR coupling"
@@ -113,11 +113,33 @@ def missing(name) -> str:
 # sequence when it is unset, which would silently search a different space from the one the predictions
 # came from. The trained representation is recorded beside the predictions, so it is restored here.
 TRAINED_REPR = None
+ESM_NAME = "ESM-2"
 _rj = OUTPUT_DIR / "representation.json"
 if _rj.exists():
-    TRAINED_REPR = json.loads(_rj.read_text()).get("repr")
+    _r = json.loads(_rj.read_text())
+    TRAINED_REPR = _r.get("repr")
+    ESM_NAME = {"esm2_t33_650M_UR50D": "ESM-2 (650M)"}.get(_r.get("esm_model"), ESM_NAME)
     if TRAINED_REPR:
         os.environ["AGENTGPCR_REPR"] = os.environ.get("AGENTGPCR_REPR") or TRAINED_REPR
+
+# "ICL2+TM5in+TM6in" is exact and says nothing to a reader who does not already know the scheme.
+_REGION_WORDS = {"ICL1": "intracellular loop 1", "ICL2": "intracellular loop 2",
+                 "ICL3": "intracellular loop 3", "TM3in": "the intracellular half of TM3",
+                 "TM5in": "the intracellular half of TM5", "TM6in": "the intracellular half of TM6",
+                 "H8C": "the C-terminal half of helix 8", "IC_union": "the whole intracellular face",
+                 "EC_union": "the whole extracellular face",
+                 "CONTACT": "the positions that contact the G protein in solved structures",
+                 "ACTIVATION_CORE": "the ten activation-core positions", "full": "the whole sequence"}
+
+
+def _repr_in_words(spec: str) -> str:
+    parts = [p for p in str(spec or "").split("+") if p]
+    words = [_REGION_WORDS.get(p, p) for p in parts]
+    joined = words[0] if len(words) < 2 else ", ".join(words[:-1]) + " and " + words[-1]
+    return f"{joined} ({spec})" if parts else "the whole sequence"
+
+
+REPR_IN_WORDS = _repr_in_words(TRAINED_REPR or SELECTED_REPR)
 
 PRED = load("orphan_predictions.csv")
 PRED_JSON = load("orphan_predictions.json")
@@ -1189,6 +1211,12 @@ class ReceptorDetail(QWidget):
             "calibrated statement.", "cardsub", wrap=True))
         t = int(r["tier"])
         hero.body.addWidget(label(f"Tier {t} means: {TIERS[t]}.", "cardsub", wrap=True))
+        # Every number on this page comes from one sequence. Saying so, and naming the regions,
+        # is what separates it from a structure-based reading of the same receptor.
+        hero.body.addWidget(label(
+            f"Sequence only. The receptor's amino-acid sequence is embedded with {ESM_NAME} and "
+            f"pooled over {REPR_IN_WORDS}. No structure, no ligand and no experiment enters this "
+            f"prediction.", "cardsub", wrap=True))
         acts = QHBoxLayout()
         b1 = button("Compose evidence report", "primary")
         b1.clicked.connect(self.want_report.emit)
