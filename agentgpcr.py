@@ -1394,12 +1394,17 @@ class MethodPage(_ScrollPage):
                  ("Score with independent models",
                   "A neural network, logistic regression, meta-learning and gradient boosting each "
                   "give a probability for every family."),
-                 ("Fuse by proven skill",
-                  "Each model is weighted by how far its cross-validated score beats a "
-                  "label-shuffled (permutation) null."),
+                 ("Flag each family — the result",
+                  "One calibrated head per family, so a receptor can be flagged for several. A flag "
+                  "is raised only where the cross-validated false-positive rate is controlled, and "
+                  "only for families whose AUROC beats their own permutation null."),
+                 ("Fuse into one class — a convenience",
+                  "The four models above are weighted by how far each beats a label-shuffled "
+                  "(permutation) null, giving a single top-1 family. It forces one class and can "
+                  "never emit G12/13, so read it beside the flags, not instead of them."),
                  ("State the uncertainty",
-                  "A tier from model agreement, and a 90 % conformal set of the families that cannot "
-                  "be ruled out.")]
+                  "A 90 % conformal set of the families that cannot be ruled out — the only output "
+                  "with a guarantee — and a tier from how far the models agreed.")]
         grid = QGridLayout()
         grid.setHorizontalSpacing(18)
         grid.setVerticalSpacing(6)
@@ -1509,9 +1514,26 @@ class ValidationPage(_ScrollPage):
         super().__init__()
         p = pal
         ev, tc = load("external_validation.json"), load("tier_calibration.json")
+        # tc stays for the tier/confidence section further down, which is about the FUSED top-1
+        # confidence. The headline calibration KPI now reports the primary output's own per-family
+        # ECE instead, from family_calibration.json.
+        sv, gv, fc = (load("structure_validation.json"), load("orphan_gtopdb_validation.json"),
+                      load("family_calibration.json"))
         o = (ev or {}).get("overall", {})
 
         kp = []
+        # Strongest set first: in a complex structure the partner is observed, not inferred.
+        if sv and sv.get("sources", {}).get("model top-1"):
+            s = sv["sources"]["model top-1"]
+            add = sv.get("model_where_gtopdb_silent") or {}
+            kp.append(("G PROTEIN SEEN IN A STRUCTURE", f'{s["agree"]}/{s["n_comparable"]}',
+                       f'model top-1 matches the observed partner · '
+                       + (f'{add["agree"]}/{add["n"]} where GtoPdb says nothing' if add else "")))
+        if gv and "strict_hit" in gv:
+            ci = gv.get("strict_hit_ci95", [0, 0])
+            kp.append(("GtoPdb ORPHAN ANNOTATION", f'{gv["strict_hit"]:.0%}',
+                       f'{gv["n"]} orphans GtoPdb annotates though they stay orphans · '
+                       f'95 % CI {ci[0]:.0%}–{ci[1]:.0%} · always-Gi/o {gv["always_Gi/o"]:.0%}'))
         if o:
             ci = o.get("strict_hit_ci95", [0, 0])
             kp.append(("PRIMARY FAMILY MATCHED", f'{o["strict_hit"]:.0%}',
@@ -1522,11 +1544,40 @@ class ValidationPage(_ScrollPage):
                        f'95 % CI {ci[0]:.0%}–{ci[1]:.0%} · always-Gi/o {o["always_Gi/o_hit"]:.0%}'))
             kp.append(("CONFORMAL SET HITS", f'{o["conformal_overlap"]:.0%}',
                        f'contain a measured family · {o["mean_conformal_size"]:.2f} families per set'))
-        if tc:
-            kp.append(("CALIBRATION ERROR", f'{tc["ece_tertiles"]:.3f}',
-                       "confidence vs observed accuracy on labelled receptors · lower is better"))
+        nest = (fc or {}).get("nested", {}).get("families") or {}
+        if nest:
+            cal = [v["calibrated"]["ece"] for v in nest.values()]
+            raw = [v["raw"]["ece"] for v in nest.values()]
+            kp.append(("CALIBRATION ERROR", f"{min(cal):.3f}–{max(cal):.3f}",
+                       f"per-family ECE of the primary output, nested · was "
+                       f"{min(raw):.2f}–{max(raw):.2f} before calibration · lower is better"))
         if kp:
             self.lay.addLayout(kpi_row(kp))
+
+        if sv and sv.get("sources"):
+            rows = []
+            for lab, v in sv["sources"].items():
+                if not v["n_comparable"]:
+                    continue
+                rows.append({"label": f'{lab} (n={v["n_comparable"]})', "value": v["rate"],
+                             "ci": v.get("ci95"), "bold": lab.startswith("model"),
+                             "color": p["accent"] if lab.startswith("model") else p["ink2"],
+                             "text": f'{v["agree"]}/{v["n_comparable"]} = {v["rate"]:.0%}'})
+            card = Card(f'Against the G protein OBSERVED in a structure · {sv["n"]} orphan receptors',
+                        "The strongest evidence here: a receptor-G protein complex shows the partner "
+                        "directly. These receptors are orphans, so they were never trained on.")
+            ch = IntervalChart(p, label_w=200, text_w=130, pct=True)
+            ch.set_data(rows, refs=[(sv.get("chance_single_guess", 0.0), "chance")])
+            card.body.addWidget(ch)
+            card.body.addWidget(label(
+                "These rates are NOT a ranking: GtoPdb and the assays are scored only where they "
+                "have something to say, the model everywhere. Where GtoPdb speaks it is right every "
+                "time, and it speaks for half of them — the figure that measures what the model adds "
+                "is its agreement on the receptors GtoPdb leaves blank. And a structure shows one "
+                "complex that was engineered to form, so an observed partner means it CAN bind, not "
+                "that it is the only one: GPR4 shows all four families across 25 structures.",
+                "cardsub", wrap=True))
+            self.lay.addWidget(card)
 
         if ev:
             inf = ev.get("informative_<=2_detected", {})
