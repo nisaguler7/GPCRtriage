@@ -143,7 +143,23 @@ the overlap.
 
 ## Not frozen — the "later" list
 
+**Ligand deorphanization is not attempted here and is the stated future work.** This pipeline
+predicts the transducer, not the ligand; the README's opening section says why that is still a
+deorphanization tool (it tells the bench which readout to build) and why the wrong readout makes a
+real ligand look negative. Finding the ligand needs chemistry this project does not carry.
+
 psnGPCRdb network analysis and the Structure / G-protein-interface / ligand-interaction agents as
 *predictors* (a per-family evidence-combination step does not exist yet); re-deriving the fusion
 weights and the tier definition per family; the contact-informed substitution matrix for the
 G protein interface, which needs more labelled receptors than 184.
+
+Label resolution rather than more receptors: `data/raw/GPCR-G_protein_couplings.xlsx` is already on
+disk and only its **GtoPdb** tab is used, as binary primary/secondary over four families. The
+workbook also carries Bouvier-GEMTA (100 receptors), Martemyanov-FreeGβγ (116), Inoue-TGFα (117 with
+a cutoff tab, 150 more unused) and Lambert constitutive (75), several of them as quantitative
+log(Emax/EC50) **per Gα subtype** - GsL, Golf, Gi1, Gi2, Gi3, GoA, GoB, Gz, Gq and so on. Those tabs
+currently feed only `data/experimental_support_labels.csv`, which grades evidence for 82 receptors
+already labelled by GtoPdb. Using them as labels would change the provenance field away from
+`verified` and must be a declared, separate analysis - but it is the one route to a finer target
+that does not leave Class A, and it is the obvious thing to try for Gi/o, whose family-level flag
+carries only 1.19x enrichment because 74 % of receptors couple to it.

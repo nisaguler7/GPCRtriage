@@ -4,6 +4,23 @@
 number, the artefact it comes from, and the statements that must accompany it. Numbers are frozen at
 tag `paper-v1`.
 
+## What this predicts, and why that is a deorphanization tool
+
+This pipeline does **not** deorphanize in the usual sense of that word. It does not search for an
+orphan receptor's endogenous ligand; it predicts which **G protein family** the receptor couples to.
+
+The two are different, and the second is an instrument for the first. To deorphanize a receptor at
+the bench you first have to know which assay to build, because the readout follows the transducer:
+**Gs** raises cAMP, **Gi/o** lowers forskolin-stimulated cAMP, **Gq/11** mobilises calcium, and
+**G12/13** is read through Rho or an SRE reporter. Choose the wrong readout and a genuine ligand
+comes back negative - the receptor responded, in a channel nobody was recording. That is the failure
+this output is meant to prevent, which is also why the per-family flags and the conformal set matter
+more here than a single best guess: a panel built from a set of candidate transducers survives being
+wrong about any one of them, and a panel built from one forced class does not.
+
+Finding the ligand itself is the other half of the problem and is not attempted here; it is in the
+future work, where it needs chemistry this project does not carry.
+
 ## Reporting hierarchy - read this before quoting any number
 1. **Primary: the per-family (multi-label) output.** One independent head per G protein family, so a
    receptor can be flagged for several. This is what the biology does - **29 of the 184 labelled
