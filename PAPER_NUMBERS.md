@@ -34,6 +34,7 @@ Regenerate everything with: `python train.py` → `python -m models.multilabel -
 | reliability table and operating point with bootstrap CIs | `outputs/family_calibration.json → families` |
 | FPR-budget sensitivity | `outputs/family_calibration.json → fpr_sweep` |
 | orphans flagged per family | `outputs/orphan_predictions.csv → family_candidates` |
+| per-family vs shared representation, nested (tested, rejected) | `outputs/family_specific.json` |
 
 ## Calibrated statement
 
@@ -120,12 +121,24 @@ the overlap.
    0.560, interval including 0 — the loop is real, the explanation was wrong.
    One positive observation, not acted on: `CONTACT_NUMBERED` alone reaches **G12/13 AUROC 0.728**,
    the best of any single 1280-d block (whole-sequence 0.537). The interface positions carry G12/13
-   signal; they add nothing the selection does not already have. The selection stands unchanged.
-9. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
+   signal; they add nothing the selection does not already have. Do not build on that 0.728 — it is
+   one CV run with no interval, and statement 9 shows per-family region choice does not generalise.
+   The selection stands unchanged.
+9. **Different families do favour different regions, and choosing per family still loses.**
+   `models/family_specific.py` tests this by nested CV (5 outer repeats, pre-declared rule,
+   `outputs/family_specific.json`). The inner folds pick consistently per family — Gq/11 takes
+   **ICL2 in 15 of 25** folds, Gs takes ICL2+TM5in+TM6in in 18 — so the pattern is real. But the
+   out-of-sample paired difference, family-specific minus shared, is **negative for all four**:
+   Gs −0.013 ± 0.022, Gi/o −0.027 ± 0.016, Gq/11 −0.038 ± 0.051, G12/13 −0.006 ± 0.041. The shared
+   representation is kept for every family. G12/13 is the clearest case of why: its pick scatters
+   over TM3in (9), TM6in (6), CONTACT (5), ICL2 (3) and two more across 25 folds — a choice made on
+   noise, not a region the family needs. Report this as a tested and rejected design, and do not
+   claim that a family couples "through" the region its inner folds happened to prefer.
+10. **A structure shows one engineered complex**: an observed partner means it can bind, not that it
    is the only one. GPR4 shows all four families across 25 structures.
-10. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
+11. **Two known errors, both confirmed by structures**: GPR75 (tier 1, confidence 0.950, predicted
    Gi/o, observed Gq/11) and GPR65 (observed Gs, which every output missed at p(Gs)=0.016).
-11. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
+12. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
    macro-F1 by about 0.02 through fp16 batch composition alone.
 
 ## Not frozen — the "later" list
