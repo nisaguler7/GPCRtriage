@@ -185,9 +185,15 @@ _ORCH = None
 
 def tidy(md: str) -> str:
     """Put each bold section heading on its own line. A model often writes them without a blank line
-    in between, and markdown then swallows them into the preceding bullet. Only whitespace changes."""
+    in between, and markdown then swallows them into the preceding bullet. Also drop emphasis markers
+    the renderer cannot pair, which otherwise reach the reader as a literal '**'. Markers and
+    whitespace only; no word is added, removed or reordered."""
+    # ****Flagged families:** - the parser pairs the inner two and prints the outer two verbatim.
+    md = re.sub(r"\*{3,}", "**", md)
     for h in SECTIONS:
         md = re.sub(r"[ \t]*\*\*" + re.escape(h) + r":\*\*", "\n\n**" + h + ":**", md)
+    # a line of nothing but markers: what the rule above leaves behind, and what a bare '**' was
+    md = re.sub(r"(?m)^[ \t]*\*+[ \t]*$\n?", "", md)
     return re.sub(r"\n{3,}", "\n\n", md).strip()
 
 
