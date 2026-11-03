@@ -38,8 +38,8 @@ from pathlib import Path
 import pandas as pd
 from PySide6.QtCore import (QAbstractAnimation, QEasingCurve, QParallelAnimationGroup, QPoint, QPointF,
                             QPropertyAnimation, QRectF, Qt, QThread, QTimer, QVariantAnimation, Signal)
-from PySide6.QtGui import (QColor, QFont, QFontDatabase, QGuiApplication, QPainter, QPen, QPolygonF,
-                           QTextBlockFormat, QTextCursor)
+from PySide6.QtGui import (QBrush, QColor, QFont, QFontDatabase, QGuiApplication, QPainter,
+                           QPainterPath, QPen, QPolygonF, QTextBlockFormat, QTextCursor)
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QCheckBox, QComboBox,
                                QCompleter, QFrame, QGraphicsOpacityEffect, QGridLayout, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMainWindow, QProgressBar, QPushButton,
@@ -571,6 +571,149 @@ def missing_card(name) -> Card:
 def legend(*items) -> QLabel:
     """A one-line key under a chart: the symbols are drawn the same way in the chart itself."""
     return label("     ".join(items), "rowsub", wrap=True)
+
+
+class CouplingDiagram(QWidget):
+    """The receptor in the membrane with its candidate G proteins drawn underneath.
+
+    A schematic, not a structure: nothing here is computed from coordinates, and the seven helices
+    are drawn in a fixed arrangement for every receptor. What changes between receptors is the only
+    thing that carries information - which G proteins are drawn, and how.
+
+    Why several partners rather than one. The obvious figure attaches a single heterotrimer, and it
+    would be the same mistake the rest of this window spends its time undoing: top-1 is one forced
+    class, and a receptor can couple to more than one G protein. So every candidate is drawn. A
+    family in the CONFORMAL SET is solid - those are the families that cannot be ruled out at 90%.
+    A family that only cleared its own flag threshold is drawn in outline, because that is a
+    per-family decision at a stated false-positive rate and some of those flags are wrong more often
+    than they are right. GPR52 comes out looking like the textbook picture (Gs solid). GPR17 comes
+    out showing the disagreement, which is the honest result for GPR17.
+    """
+    MIN_H = 320
+
+    def __init__(self, pal):
+        super().__init__()
+        self.pal, self.gene, self.cands, self.note = pal, "", [], ""
+        self.setMinimumHeight(self.MIN_H)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+        self.setFixedHeight(self.MIN_H)
+
+    def set_receptor(self, gene: str, candidates: list, note: str = ""):
+        """candidates: [(family, in_conformal_set, flagged)] in the order they should be drawn."""
+        self.gene, self.cands, self.note = gene, list(candidates), note
+        self.update()
+
+    # ── drawing helpers ──────────────────────────────────────────────────────
+    def _helix(self, p, x, y0, y1, w, fill, edge):
+        """A cylinder: a rounded body with an ellipse cap, which is what reads as a helix at this size."""
+        r = QRectF(x - w / 2, y0, w, y1 - y0)
+        path = QPainterPath()
+        path.addRoundedRect(r, w / 2, w / 2)
+        p.setBrush(QBrush(fill))
+        p.setPen(QPen(edge, 1.4))
+        p.drawPath(path)
+        p.drawEllipse(QRectF(x - w / 2, y0, w, w * 0.52))
+
+    def _gprotein(self, p, x, y, fam, solid, pal, sub=""):
+        """Alpha subunit labelled with the family, with beta and gamma beside it."""
+        col = QColor(pal["fam"].get(fam, pal["dim"]))
+        aw, ah = 84, 38
+        a = QRectF(x, y, aw, ah)
+        if solid:
+            p.setBrush(QBrush(col))
+            p.setPen(QPen(col.darker(130), 1.4))
+        else:
+            p.setBrush(Qt.NoBrush)
+            p.setPen(QPen(col, 1.6, Qt.DashLine))
+        p.drawRoundedRect(a, 10, 10)
+        f = QFont(self.font())
+        f.setBold(True)
+        f.setPointSizeF(max(9.0, f.pointSizeF()))
+        p.setFont(f)
+        p.setPen(QColor(pal["onfam"]) if solid else col)
+        p.drawText(a, Qt.AlignCenter, fam)
+        # beta and gamma are never predicted here; they are drawn muted so the alpha reads as the claim
+        small = QFont(self.font())
+        small.setPointSizeF(max(7.5, small.pointSizeF() - 2))
+        p.setFont(small)
+        for i, g in enumerate(("β", "γ")):
+            r = QRectF(x + aw + 5 + i * 25, y + 6, 22, ah - 12)
+            p.setBrush(QBrush(QColor(pal["track"])) if solid else Qt.NoBrush)
+            p.setPen(QPen(QColor(pal["trule"]), 1.1, Qt.SolidLine if solid else Qt.DashLine))
+            p.drawRoundedRect(r, 7, 7)
+            p.setPen(QColor(pal["ink2"] if solid else pal["dim"]))
+            p.drawText(r, Qt.AlignCenter, g)
+        uw = aw + 5 + 2 * 25 - 3                        # the width this unit occupied
+        if sub:
+            # In words, under the shape. Solid-versus-outline alone cannot say that a family is both
+            # in the conformal set AND flagged, and that is the strongest thing the model can say.
+            p.setPen(QColor(pal["dim"]))
+            p.drawText(QRectF(x - 14, y + ah + 4, uw + 28, 16), Qt.AlignHCenter | Qt.AlignTop, sub)
+        return uw
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        pal, w, h = self.pal, self.width(), self.height()
+        mem_top, mem_h = 58.0, 104.0
+        mem_bot = mem_top + mem_h
+        cx = w / 2
+
+        # membrane
+        p.setPen(Qt.NoPen)
+        p.setBrush(QBrush(QColor(pal["row2"])))
+        p.drawRect(QRectF(0, mem_top, w, mem_h))
+        p.setPen(QPen(QColor(pal["rule"]), 1.6))
+        p.drawLine(QPointF(0, mem_top), QPointF(w, mem_top))
+        p.drawLine(QPointF(0, mem_bot), QPointF(w, mem_bot))
+        small = QFont(self.font())
+        small.setPointSizeF(max(7.5, small.pointSizeF() - 2))
+        p.setFont(small)
+        p.setPen(QColor(pal["dim"]))
+        p.drawText(QRectF(10, mem_top - 20, 240, 16), Qt.AlignLeft, "extracellular")
+        p.drawText(QRectF(10, mem_bot + 5, 240, 16), Qt.AlignLeft, "intracellular")
+
+        # receptor: seven helices, a fixed cartoon arrangement
+        fill, edge = QColor(pal["track"]), QColor(pal["trule"])
+        hw, gap = 17.0, 20.0
+        xs = [cx + (i - 3) * gap for i in range(7)]
+        jit = (0, -7, 4, -4, 6, -6, 2)                  # a little stagger, so it reads as a bundle
+        for i, x in enumerate(xs):
+            self._helix(p, x, mem_top - 8 + jit[i], mem_bot + 6 + jit[i] * 0.4, hw, fill, edge)
+        p.setPen(QPen(edge, 1.4))
+        p.setBrush(QBrush(fill))
+        h8 = QRectF(cx + 3 * gap - 4, mem_bot + 12, 54, 13)   # helix 8, lying along the membrane
+        p.drawRoundedRect(h8, 6.5, 6.5)
+        f = QFont(self.font())
+        f.setBold(True)
+        f.setPointSizeF(max(10.5, f.pointSizeF() + 1))
+        p.setFont(f)
+        p.setPen(QColor(pal["ink"]))
+        p.drawText(QRectF(cx - 150, mem_top - 34, 300, 22), Qt.AlignHCenter, self.gene)
+
+        if not self.cands:
+            p.setFont(small)
+            p.setPen(QColor(pal["dim"]))
+            p.drawText(QRectF(0, mem_bot + 60, w, 40), Qt.AlignHCenter | Qt.AlignTop,
+                       self.note or "No family could be named for this receptor.")
+            return
+
+        # candidates, in a row under the receptor
+        uw = 84 + 5 + 2 * 25 - 3
+        span = len(self.cands) * uw + 34 * (len(self.cands) - 1)
+        x = cx - span / 2
+        y = mem_bot + 70
+        for fam, in_set, flagged in self.cands:
+            p.setPen(QPen(QColor(pal["rule"]), 1.4, Qt.SolidLine if in_set else Qt.DashLine))
+            p.drawLine(QPointF(x + 42, y - 18), QPointF(cx, mem_bot + 30))
+            p.setFont(small)
+            self._gprotein(p, x, y, fam, in_set, pal,
+                           "cannot be ruled out · flagged" if in_set and flagged else
+                           "cannot be ruled out" if in_set else "flagged only")
+            x += uw + 34
+        p.setFont(small)
+        p.setPen(QColor(pal["dim"]))
+        p.drawText(QRectF(0, y + 66, w, 34), Qt.AlignHCenter | Qt.AlignTop, self.note)
 
 
 class IntervalChart(_Grow, QWidget):
@@ -1236,6 +1379,23 @@ class ReceptorDetail(QWidget):
         thr = full.get("family_thresholds") or {}
         never = set(full.get("families_never_flagged") or [])
         flagged = [c for c in GPROTEIN_CLASSES if c in str(r.get("family_candidates") or "")]
+
+        # The same two outputs the list rows carry, drawn. A single attached heterotrimer would be
+        # the textbook picture and would say the one thing this pipeline cannot: that there is one
+        # partner. Every candidate is drawn, and each says in words what it is.
+        cset = conformal_members(r["conformal_set"])
+        cands = [(c, True, c in flagged)
+                 for c in sorted(cset, key=lambda k: -float(scores.get(k, 0)))]
+        cands += [(c, False, True) for c in flagged if c not in cset]
+        dg = Card("Predicted coupling", "A schematic: the helices are drawn the same way for every "
+                  "receptor, and only the G proteins below carry information.")
+        diagram = CouplingDiagram(p)
+        diagram.set_receptor(str(r["gene"]), cands,
+                             "Solid: in the 90% conformal set.   "
+                             "Outline: cleared its own flag threshold only.")
+        dg.body.addWidget(diagram)
+        self.lay.addWidget(dg)
+
         fc = Card("Per-family flags — the primary result",
                   f"Each family has its own threshold, set so that at most {FAMILY_FLAG_MAX_FPR:.0%} of "
                   f"non-coupling receptors clear it. The thresholds therefore differ, and these scores "
