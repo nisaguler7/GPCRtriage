@@ -116,9 +116,15 @@ def table2():
     write("table2_families",
           "Table 2. Per-family discrimination, calibration and the operating point in use.",
           rows,
-          ["family", "n pos", "prevalence", "AUROC", "null (95th)", "AP",
-           "threshold", "TPR", "FPR", "precision", "enrichment", "n flagged",
-           "ECE raw / calibrated"],
+          # Thirteen columns do not fit a portrait page at a readable size, so the headers are
+          # abbreviated and the caption expands them. Keep them short if you add a column.
+          ["family", "n pos", "prev.", "AUROC", "null", "AP",
+           "thresh.", "TPR", "FPR", "prec.", "enrich.", "flags",
+           "ECE raw / cal."],
+          f"Columns, in order: positives, prevalence, AUROC, the 95th percentile of the permutation "
+          f"null, average precision, the flag threshold, true- and false-positive rate at it, "
+          f"precision, enrichment over the base rate, the number of orphans flagged, and expected "
+          f"calibration error before and after isotonic calibration. "
           f"'n pos' counts every receptor annotated with that family, primary or secondary, which "
           f"is what a per-family head is trained against; it is deliberately not the primary-class "
           f"count quoted elsewhere ({', '.join(f'{k} {v}' for k, v in prim.items())}), and the gap "

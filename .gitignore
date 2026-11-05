@@ -57,3 +57,6 @@ outputs/*
 !outputs/report_bundle.npz
 !outputs/structure_validation.json
 !outputs/structure_validation.csv
+
+# Windows writes this when a folder is given a custom icon; it is not part of the project.
+desktop.ini

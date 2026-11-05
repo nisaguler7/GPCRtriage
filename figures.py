@@ -8,16 +8,19 @@ figures.py — manuscript figures, drawn from the artefacts the pipeline writes.
 Every value is read from outputs/*.json; nothing is typed into this file, so a figure cannot drift
 from the reported numbers. A missing artefact is reported with the command that produces it.
 
+Numbered as the manuscript numbers them, which is by first mention in the text, not by the order
+they were written.
+
   Figure 1   representation comparison (region ablation) + nested evaluation of the selection rule
-  Figure 2   per-family reliability before and after isotonic calibration, and what a flag is worth
-  Figure 3   how far the prediction degrades with distance from the labelled set
-  Figure 4   external validation on the orphans with experimental coupling
-  Figure 5   one receptor drawn in the membrane with its candidate transducers (the window's own
+  Figure 2   one receptor drawn in the membrane with its candidate transducers (the window's own
              widget, rendered offscreen - the only figure not drawn by matplotlib)
+  Figure 3   per-family reliability before and after isotonic calibration, and what a flag is worth
+  Figure 4   how far the prediction degrades with distance from the labelled set
+  Figure 5   external validation on the orphans with experimental coupling
   Figure S1  reported confidence against observed accuracy, and accuracy by agreement of the axes
 
-Figure 5 needs PySide6; the others need only matplotlib. Both imports are local to their functions,
-so a missing PySide6 costs nothing until Figure 5 is asked for.
+Figure 2 needs PySide6; the others need only matplotlib. Both imports are local to their functions,
+so a missing PySide6 costs nothing until Figure 2 is asked for.
 """
 import argparse
 import json
@@ -153,7 +156,7 @@ def figure1(dpi):
 
 # -- Figure 2 ------------------------------------------------------------------
 
-def figure2(dpi):
+def figure3(dpi):
     """What the calibrated per-family output is worth.
 
     (a) is the claim the paper makes about calibration, and it is drawn from the NESTED run - the
@@ -236,12 +239,12 @@ def figure2(dpi):
         ax.set_title(title, loc="left")
         ax.grid(zorder=0)
         ax.set_axisbelow(True)
-    save(fig, "fig2_calibration", dpi)
+    save(fig, "fig3_calibration", dpi)
 
 
 # -- Figure 3 ------------------------------------------------------------------
 
-def figure3(dpi):
+def figure4(dpi):
     """Accuracy against distance from the labelled set - the orphan scenario itself.
 
     The strata are quantiles of similarity to the nearest relative that HELD THE RECEPTOR OUT, and
@@ -291,13 +294,13 @@ def figure3(dpi):
                  "near half for every axis. The reported degradation is top-1.",
                  xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
     fig.tight_layout(w_pad=9.0, rect=(0, 0, 0.88, 1))
-    save(fig, "fig3_homology", dpi)
+    save(fig, "fig4_homology", dpi)
 
 
 
 # ── Figure 4 ──────────────────────────────────────────────────────────────────
 
-def figure4(dpi):
+def figure5(dpi):
     import matplotlib.pyplot as plt
     ev = load("external_validation.json")
     fam = ev.get("families", {})
@@ -349,12 +352,12 @@ def figure4(dpi):
     ax2.set_title("b  Per-family ranking", loc="left")
     ax2.grid(axis="x", zorder=0); ax2.set_axisbelow(True)
     fig.tight_layout(w_pad=2.0)
-    save(fig, "fig4_external", dpi)
+    save(fig, "fig5_external", dpi)
 
 
 # -- Figure 5 ------------------------------------------------------------------
 
-def figure5(dpi, receptor="gpr52_human"):
+def figure2(dpi, receptor="gpr52_human"):
     """One receptor in the membrane with its candidate transducers - the window's own widget.
 
     Drawn by Qt rather than matplotlib, and deliberately so: this is the figure that shows what a
@@ -404,15 +407,15 @@ def figure5(dpi, receptor="gpr52_human"):
     pm = QPixmap(host.size() * scale)
     pm.setDevicePixelRatio(scale)
     host.render(pm)
-    pm.save(str(FIG_DIR / "fig5_schematic.png"))
+    pm.save(str(FIG_DIR / "fig2_schematic.png"))
 
-    pdf = QPdfWriter(str(FIG_DIR / "fig5_schematic.pdf"))
+    pdf = QPdfWriter(str(FIG_DIR / "fig2_schematic.pdf"))
     pdf.setResolution(96)                      # one widget pixel -> one PDF point at 96 dpi
     pdf.setPageMargins(QMarginsF(0, 0, 0, 0))
     painter = QPainter(pdf)
     host.render(painter, QPoint(0, 0))      # the QPainter overload needs an explicit offset
     painter.end()
-    print(f"-> {FIG_DIR / 'fig5_schematic.png'} and .pdf  ({r['gene']})")
+    print(f"-> {FIG_DIR / 'fig2_schematic.png'} and .pdf  ({r['gene']})")
 
 # ── Figure S1 ─────────────────────────────────────────────────────────────────
 
@@ -466,6 +469,8 @@ def figureS1(dpi):
     save(fig, "figS1_tiers", dpi)
 
 
+# The functions below appear in the order they were written, not in figure order;
+# main() dispatches by number.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="draw a single figure: 1-5, or S1")

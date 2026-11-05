@@ -141,6 +141,51 @@ the overlap.
 12. **Report repeat mean ± SD, never a single run.** A rebuild of the feature store moved lr's pooled
    macro-F1 by about 0.02 through fp16 batch composition alone.
 
+## Table 3 — the hypothesis ledger
+
+The manuscript's Table 3 lists every hypothesis tested and its verdict, and this is its source.
+It is an **index, not a second copy**: wherever a number already appears above, the row points at
+the statement rather than repeating it, so there is exactly one place to correct. Unlike Tables 1
+and 2 this one cannot be generated — `tables.py` says why — so it is maintained here by hand.
+
+| hypothesis | verdict | where the numbers are |
+| --- | --- | --- |
+| The intracellular face beats the whole sequence | **not significant** — kept for its G12/13 AUROC, not its macro-F1 | "Representation choice", both rows |
+| The extracellular face predicts coupling (declared negative control) | **behaved as a control should**, 0.414, lowest of fourteen | `outputs/region_ablation.json` |
+| The published contact positions are the right representation | **no**, 0.566, below the whole sequence | statement 8 |
+| The activation-core nodes are the right representation | **no**, 0.597 | `outputs/region_ablation.json` |
+| Adding a contact block to the selected representation helps | **no**, every paired difference includes 0 | statement 8 |
+| The `ICL3` clause explains why CONTACT underperforms | **no — our own conjecture, retracted** | statement 8 |
+| Each family should read its own region | **no**, negative for all four families | statement 9 |
+| Co-expression predicts a shared transducer | **no**, below its own null, fusion weight 0 | statement 3 |
+| Homology should gate tier 1 | **no — removed twice** | statement 4 |
+| Archived snapshots give a time-split test | **not testable**, blind set 0 | statement 7 |
+| Accuracy degrades without a close labelled relative | **yes — the one that survived** | new entry below |
+| Per-position association reveals interface specificity | **no — phylogenetic confounding** | new entry below |
+| The unassayed orphans are an experimental shortlist | **no**, 22 of 24 are well studied | new entry below, and the README's `never_assayed` note |
+
+Three rows are not recorded anywhere above, so their numbers are given here.
+
+13. **Accuracy degrades with distance from the labelled set, and this is the one mechanistic
+   condition that survived measurement.** Receptors are stratified by similarity to their nearest
+   relative in the fold that held them out. For the deep axis, top-1 falls from **0.793 in the near
+   half to 0.565 in the hardest quartile**, still above the stratum's own permutation null.
+   `outputs/cv_summary.json` → `homology_strata`, drawn as Figure 3.
+   Quote this as a **top-1** effect: macro-F1 is not monotone across the strata — the far half
+   scores above the near half for every axis — and Figure 3b says so rather than omitting the panel.
+14. **Per-position association does not reveal interface specificity.** Testing each generic
+   position for association with a family marks **47 % of all positions** as associated, and
+   enrichment of the known contact positions among them is not significant (**p = 0.10**). The
+   receptors are related, so a position tracks the phylogeny before it tracks the transducer.
+   **Not reproducible from a committed artefact**: this was a post-hoc run that wrote nothing.
+   Treat the two numbers as provenance for a negative result, and re-measure before quoting them
+   as anything else.
+15. **`never_assayed` is not an experimental shortlist.** A PubMed screen of all 24 receptors with
+   transducer and second-messenger terms returns **five or more papers for 22 of them**. The column
+   means no measurement reached *our* curated set. **Not reproducible from a committed artefact**:
+   the screen was manual. The README's evidence-table section carries the same warning, because the
+   column invites the opposite reading at the point where a reader meets it.
+
 ## Not frozen — the "later" list
 
 **Ligand deorphanization is not attempted here and is the stated future work.** This pipeline
