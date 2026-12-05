@@ -1,0 +1,200 @@
+gene,entry_name,uniprot_id,evidence_type,family,source_id,source_detail,ligand_class,constitutive_readout,in_structure_set,in_curated_set,in_assay_set
+BB3 receptor,bb3_human,P32247,assay,Gq/11,10.1016/j.celrep.2023.113173,Martemyanov-FreeGβγ-Nluc (Martemyanov laboratory),Phys,False,no,yes,yes
+BB3 receptor,bb3_human,P32247,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR101,gpr101_human,Q96P66,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+GPR12,gpr12_human,P47775,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR12,gpr12_human,P47775,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR12,gpr12_human,P47775,structure,Gs,7Y3G,Li H. et al. Sci Bull (Beijing) 2023. doi:10.1016/j.scib.2022.12.023,,,yes,yes,no
+GPR132,gpr132_human,Q9UNW8,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR132,gpr132_human,Q9UNW8,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR135,gpr135_human,Q8IZ08,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR139,gpr139_human,Q6DWJ6,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR139,gpr139_human,Q6DWJ6,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR139,gpr139_human,Q6DWJ6,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR139,gpr139_human,Q6DWJ6,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR142,gpr142_human,Q7Z601,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR146,gpr146_human,Q96CH1,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR148,gpr148_human,Q8TDV2,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR149,gpr149_human,Q86SP6,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR15,gpr15_human,P49685,structure,Gi/o,8ZQE,Zhang Z. et al. Cell Discov 2024. doi:10.1038/s41421-024-00698-5,,,yes,no,no
+GPR15,gpr15_human,P49685,structure,Gi/o,9WXM,Chen S. et al. iScience 2025. doi:10.1016/j.isci.2025.113935,,,yes,no,no
+GPR150,gpr150_human,Q8NGU9,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR151,gpr151_human,Q8TDV0,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR152,gpr152_human,Q8TDT2,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR153,gpr153_human,Q6NV75,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR160,gpr160_human,Q9UJ42,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR162,gpr162_human,Q16538,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR17,gpr17_human,Q13304,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR17,gpr17_human,Q13304,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR17,gpr17_human,Q13304,structure,Gi/o,7Y89,Ye F. et al. MedComm (2020) 2022. doi:10.1002/mco2.159,,,yes,yes,no
+GPR171,gpr171_human,O14626,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR173,gpr173_human,Q9NS66,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR174,gpr174_human,Q9BXC1,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR174,gpr174_human,Q9BXC1,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR174,gpr174_human,Q9BXC1,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR183,gpr183_human,P32249,assay,G12/13,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR183,gpr183_human,P32249,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR183,gpr183_human,P32249,assay,Gq/11,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR183,gpr183_human,P32249,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR19,gpr19_human,Q15760,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR20,gpr20_human,Q99678,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR20,gpr20_human,Q99678,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR20,gpr20_human,Q99678,structure,Gi/o,8HS3,Lin X. et al. Cell Discov 2023. doi:10.1038/s41421-023-00520-8,,,yes,yes,yes
+GPR20,gpr20_human,Q99678,structure,Gi/o,8HSC,Lin X. et al. Cell Discov 2023. doi:10.1038/s41421-023-00520-8,,,yes,yes,yes
+GPR21,gpr21_human,Q99679,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR21,gpr21_human,Q99679,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR21,gpr21_human,Q99679,structure,Gq/11,8HJ0,Lin X. et al. Nat Commun 2023. doi:10.1038/s41467-023-35882-w,,,yes,no,yes
+GPR21,gpr21_human,Q99679,structure,Gq/11,8HJ2,Lin X. et al. Nat Commun 2023. doi:10.1038/s41467-023-35882-w,,,yes,no,yes
+GPR21,gpr21_human,Q99679,structure,Gs,8HIX,Lin X. et al. Nat Commun 2023. doi:10.1038/s41467-023-35882-w,,,yes,no,yes
+GPR21,gpr21_human,Q99679,structure,Gs,8HJ1,Lin X. et al. Nat Commun 2023. doi:10.1038/s41467-023-35882-w,,,yes,no,yes
+GPR21,gpr21_human,Q99679,structure,Gs,8HMV,Wong T.S. et al. MedComm (2020) 2023. doi:10.1002/mco2.205,,,yes,no,yes
+GPR22,gpr22_human,Q99680,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR22,gpr22_human,Q99680,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR25,gpr25_human,O00155,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR26,gpr26_human,Q8NDV2,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR26,gpr26_human,Q8NDV2,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR26,gpr26_human,Q8NDV2,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR26,gpr26_human,Q8NDV2,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR27,gpr27_human,Q9NS67,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR27,gpr27_human,Q9NS67,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR3,gpr3_human,P46089,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,8U8F,Russell I.C. et al. Biochemistry 2024. doi:10.1021/acs.biochem.3c00647,,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,8WW2,Xiong Y. et al. Cell Res 2024. doi:10.1038/s41422-024-00932-5,,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,8X2K,Chen G. et al. Cell Res 2024. doi:10.1038/s41422-023-00919-8,,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,9LYB,Chang H. et al. Cell Rep 2025. doi:10.1016/j.celrep.2025.115478,,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,9LYC,Chang H. et al. Cell Rep 2025. doi:10.1016/j.celrep.2025.115478,,,yes,yes,no
+GPR3,gpr3_human,P46089,structure,Gs,9M8V,Chen G. et al. Nat Commun 2025. doi:10.1038/s41467-025-63422-1,,,yes,yes,no
+GPR31,gpr31_human,O00270,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR31,gpr31_human,O00270,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR32,gpr32_human,O75388,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR32,gpr32_human,O75388,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR33,gpr33_human,Q49SQ1,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+GPR34,gpr34_human,Q9UPC5,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8IZ4,Deposited; no primary publication,,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8K4N,Deposited; no primary publication,,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8SAI,Xia A. et al. Proc Natl Acad Sci U S A 2023. doi:10.1073/pnas.2308435120,,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8WRB,Liu G. et al. PLoS Biol 2023. doi:10.1371/journal.pbio.3002387,,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8XBE,Izume T. et al. Nat Commun 2024. doi:10.1038/s41467-024-45046-z,,,yes,yes,yes
+GPR34,gpr34_human,Q9UPC5,structure,Gi/o,8XBH,Izume T. et al. Nat Commun 2024. doi:10.1038/s41467-024-45046-z,,,yes,yes,yes
+GPR35,gpr35_human,Q9HC97,assay,G12/13,10.1073/pnas.1905993116,Lambert-RGB-GDP_Efficacy (Lambert laboratory),Surrogate,False,yes,no,yes
+GPR35,gpr35_human,Q9HC97,assay,none detected,10.1073/pnas.1905993116,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR35,gpr35_human,Q9HC97,structure,G12/13,8H8J,Duan J. et al. Cell Discov 2022. doi:10.1038/s41421-022-00499-8,,,yes,no,yes
+GPR37,gpr37_human,O15354,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+GPR37L1,gpr37l1_human,O60883,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR37L1,gpr37l1_human,O60883,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR39,gpr39_human,O43194,assay,G12/13,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR39,gpr39_human,O43194,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR39,gpr39_human,O43194,assay,Gq/11,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,no,yes,yes
+GPR39,gpr39_human,O43194,curated,G12/13,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR39,gpr39_human,O43194,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR39,gpr39_human,O43194,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR4,gpr4_human,P46093,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gq/11,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gs,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR4,gpr4_human,P46093,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR4,gpr4_human,P46093,curated,G12/13,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR4,gpr4_human,P46093,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR4,gpr4_human,P46093,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR4,gpr4_human,P46093,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,G12/13,9JHP,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gi/o,8Z9P,Chen L.N. et al. Mol Cell 2025. doi:10.1016/j.molcel.2025.02.030,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gq/11,8Z3M,Deposited; no primary publication,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gq/11,9JCP,You C. et al. Cell Discov 2025. doi:10.1038/s41421-025-00807-y,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gq/11,9JFV,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gq/11,9JFX,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gq/11,9JFZ,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8Z3Q,Deposited; no primary publication,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8Z3Y,Guo L. et al. Mol Cell 2025. doi:10.1016/j.molcel.2025.03.018,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8Z65,Deposited; no primary publication,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8Z9O,Chen L.N. et al. Mol Cell 2025. doi:10.1016/j.molcel.2025.02.030,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8ZCE,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,8ZCF,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9BIP,Howard M.K. et al. Cell 2025. doi:10.1016/j.cell.2024.11.036,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9IV6,Deposited; no primary publication,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9JCO,You C. et al. Cell Discov 2025. doi:10.1038/s41421-025-00807-y,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9JCQ,You C. et al. Cell Discov 2025. doi:10.1038/s41421-025-00807-y,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9JFW,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR4,gpr4_human,P46093,structure,Gs,9LGM,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR45,gpr45_human,Q9Y5Y3,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR52,gpr52_human,Q9Y2T5,assay,Gi/o,10.1016/j.celrep.2023.113173,Martemyanov-FreeGβγ-Nluc (Martemyanov laboratory),Surr,False,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,assay,Gq/11,10.1016/j.celrep.2023.113173,Martemyanov-FreeGβγ-Nluc (Martemyanov laboratory),Surr,False,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,assay,Gs,10.1016/j.celrep.2023.113173,Martemyanov-FreeGβγ-Nluc (Martemyanov laboratory),Surr,False,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,structure,Gs,6LI3,Lin X. et al. Nature 2020. doi:10.1038/s41586-020-2019-0,,,yes,no,yes
+GPR52,gpr52_human,Q9Y2T5,structure,Gs,8HMP,Fan Y. et al. MedComm (2020) 2023. doi:10.1002/mco2.260,,,yes,no,yes
+GPR6,gpr6_human,P46095,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR6,gpr6_human,P46095,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,no
+GPR6,gpr6_human,P46095,structure,Gs,8TYW,Barekatain M. et al. Sci Signal 2024. doi:10.1126/scisignal.ado8741,,,yes,yes,no
+GPR61,gpr61_human,Q9BZJ8,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR61,gpr61_human,Q9BZJ8,structure,Gs,8KGK,Nie Y. et al. Nat Commun 2023. doi:10.1038/s41467-023-41654-3,,,yes,no,yes
+GPR61,gpr61_human,Q9BZJ8,structure,Gs,8TB0,Lees J.A. et al. Nat Commun 2023. doi:10.1038/s41467-023-41646-3,,,yes,no,yes
+GPR62,gpr62_human,Q9BZJ7,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR62,gpr62_human,Q9BZJ7,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR62,gpr62_human,Q9BZJ7,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR63,gpr63_human,Q9BZJ6,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR65,gpr65_human,Q8IYL9,assay,G12/13,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,assay,Gs,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,structure,Gs,9BHL,Howard M.K. et al. Cell 2025. doi:10.1016/j.cell.2024.11.036,,,yes,yes,yes
+GPR65,gpr65_human,Q8IYL9,structure,Gs,9JFT,Yue X. et al. Cell Res 2025. doi:10.1038/s41422-025-01092-w,,,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,G12/13,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,Gq/11,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR68,gpr68_human,Q15743,assay,Gs,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR68,gpr68_human,Q15743,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR68,gpr68_human,Q15743,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR68,gpr68_human,Q15743,structure,Gq/11,9BI6,Howard M.K. et al. Cell 2025. doi:10.1016/j.cell.2024.11.036,,,yes,yes,yes
+GPR68,gpr68_human,Q15743,structure,Gs,8Z5H,Deposited; no primary publication,,,yes,yes,yes
+GPR68,gpr68_human,Q15743,structure,Gs,8Z68,Deposited; no primary publication,,,yes,yes,yes
+GPR68,gpr68_human,Q15743,structure,Gs,9BHM,Howard M.K. et al. Cell 2025. doi:10.1016/j.cell.2024.11.036,,,yes,yes,yes
+GPR75,gpr75_human,O95800,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,yes,yes
+GPR75,gpr75_human,O95800,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR75,gpr75_human,O95800,structure,Gq/11,9XQC,Zhu Z.N. et al. Acta Pharmacol Sin 2026. doi:10.1038/s41401-025-01720-6,,,yes,yes,yes
+GPR78,gpr78_human,Q96P69,assay,Gs,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+GPR78,gpr78_human,Q96P69,curated,Gs,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+GPR82,gpr82_human,Q96P67,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR84,gpr84_human,Q9NQS5,assay,Gi/o,10.7554/eLife.74101,Bouvier-GEMTA (Bouvier laboratory),Phys,False,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,structure,Gi/o,8G05,Zhang X. et al. Nat Commun 2023. doi:10.1038/s41467-023-41201-0,,,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,structure,Gi/o,8J18,Liu H. et al. Nat Commun 2023. doi:10.1038/s41467-023-38985-6,,,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,structure,Gi/o,8J19,Liu H. et al. Nat Commun 2023. doi:10.1038/s41467-023-38985-6,,,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,structure,Gi/o,8J1A,Liu H. et al. Nat Commun 2023. doi:10.1038/s41467-023-38985-6,,,yes,yes,yes
+GPR84,gpr84_human,Q9NQS5,structure,Gi/o,9WIK,Suzuki S. et al. Nat Commun 2026. doi:10.1038/s41467-026-75728-9,,,yes,yes,yes
+GPR85,gpr85_human,P60893,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR87,gpr87_human,Q9BY21,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR87,gpr87_human,Q9BY21,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+GPR88,gpr88_human,Q9GZN0,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,yes,no,yes
+GPR88,gpr88_human,Q9GZN0,structure,Gi/o,7EJX,Chen G. et al. Nat Commun 2022. doi:10.1038/s41467-022-30081-5,,,yes,no,yes
+GPR88,gpr88_human,Q9GZN0,structure,Gi/o,7WZ4,Chen G. et al. Nat Commun 2022. doi:10.1038/s41467-022-30081-5,,,yes,no,yes
+MAS1,mas1_human,P04201,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MAS1,mas1_human,P04201,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MRGPRD,mrgprd_human,Q8TDS7,assay,G12/13,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+MRGPRD,mrgprd_human,Q8TDS7,assay,Gi/o,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+MRGPRD,mrgprd_human,Q8TDS7,assay,Gq/11,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,yes,yes
+MRGPRD,mrgprd_human,Q8TDS7,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+MRGPRD,mrgprd_human,Q8TDS7,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,yes
+MRGPRE,mrgpre_human,Q86SM8,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+MRGPRF,mrgprf_human,Q96AM1,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+MRGPRG,mrgprg_human,Q86SM5,assay,none detected,10.1371/journal.pone.0247743,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+MRGPRX1,mrgprx1_human,Q96LB2,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MRGPRX2,mrgprx2_human,Q96LB1,curated,Gi/o,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MRGPRX2,mrgprx2_human,Q96LB1,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MRGPRX3,mrgprx3_human,Q96LB0,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+MRGPRX4,mrgprx4_human,Q96LA9,curated,Gq/11,GtoPdb transduction endpoint,"Guide to PHARMACOLOGY REST services, targets and transduction endpoints",,,no,yes,no
+P2RY10,p2ry10_human,O00398,assay,G12/13,10.1073/pnas.1905993116,Lambert-RGB-GDP_Efficacy (Lambert laboratory),Physiological,False,no,no,yes
+P2RY10,p2ry10_human,O00398,assay,G12/13,10.1073/pnas.1905993116,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+P2RY10,p2ry10_human,O00398,assay,Gi/o,10.1073/pnas.1905993116,Lambert-RGB-GDP_Efficacy (Lambert laboratory),Physiological,False,no,no,yes
+P2RY10,p2ry10_human,O00398,assay,Gi/o,10.1073/pnas.1905993116,Lambert-RGB-GDP_Econst (Lambert laboratory),,True,no,no,yes
+P2RY8,p2ry8_human,Q86VZ1,structure,G12/13,9ECJ,Deposited; no primary publication,,,yes,no,no
