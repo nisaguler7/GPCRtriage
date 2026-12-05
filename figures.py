@@ -17,6 +17,7 @@ they were written.
   Figure 3   per-family reliability before and after isotonic calibration, and what a flag is worth
   Figure 4   how far the prediction degrades with distance from the labelled set
   Figure 5   external validation on the orphans with experimental coupling
+  Figure 6   what a recommended assay panel recovers, against what it costs
   Figure S1  reported confidence against observed accuracy, and accuracy by agreement of the axes
 
 Figure 2 needs PySide6; the others need only matplotlib. Both imports are local to their functions,
@@ -41,7 +42,9 @@ HINT = {"region_ablation.json": "python -m models.region_ablation",
         "tier_calibration.json": "python -m models.tier_calibration",
         "external_validation.json": "python evaluate_external.py",
         "family_calibration.json": "python -m models.family_calibration",
-        "cv_summary.json": "python -m models.homology_strata_report"}
+        "cv_summary.json": "python -m models.homology_strata_report",
+        "distance_strata.json": "python -m models.distance_strata",
+        "assay_burden.json": "python -m models.assay_burden"}
 
 # The axes, named as the window names them, so a figure and the application cannot disagree.
 AXES = {"dl": "Neural network", "lr": "Logistic regression", "maml": "Meta-learning",
@@ -245,55 +248,119 @@ def figure3(dpi):
 # -- Figure 3 ------------------------------------------------------------------
 
 def figure4(dpi):
-    """Accuracy against distance from the labelled set - the orphan scenario itself.
+    """What distance from the labelled set costs - for the PER-FAMILY output, not only top-1.
 
-    The strata are quantiles of similarity to the nearest relative that HELD THE RECEPTOR OUT, and
-    they overlap by design: the hardest quartile is a subset of the far half, so the n's do not add
-    up. Said plainly on the figure, because three points invite being read as a partition.
+    The previous version showed top-1 accuracy for one axis and macro-F1, and said nothing about
+    the four calibrated heads the paper leads with. That panel is kept as (c), because the top-1
+    degradation is real and is what the text has always described; (a), (b) and (d) are what the
+    claim actually needs.
+
+    The strata are quantiles of similarity to the nearest relative in the fold that held the
+    receptor out, and they OVERLAP: the hardest quartile is a subset of the far half, so the counts
+    do not sum to 184. Said on the figure, because three points invite being read as a partition.
     """
     import matplotlib.pyplot as plt
-    h = load("cv_summary.json")["homology_strata"]
-    names = [a for a in AXES if a in h]
-    order = [k for k in ("near_half", "far_half", "hardest_quartile")
-             if k in h[names[0]]["strata"]]
-    nice = {"near_half": "near half", "far_half": "far half",
-            "hardest_quartile": "hardest 25 %"}
+    d = load("distance_strata.json")
+    h = load("cv_summary.json")["homology_strata"]["dl"]["strata"]
+    order = ["near_half", "far_half", "hardest_quartile"]
+    nice = {"near_half": "near half", "far_half": "far half", "hardest_quartile": "hardest 25 %"}
     x = np.arange(len(order))
 
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(8.4, 3.6))
-    spec = (("top1_hit", "top-1 accuracy (out of fold)", "a  Top-1 accuracy", "null95_top1"),
-            ("macro_f1", "macro-F1 (out of fold)", "b  Macro-F1", "null95_macro_f1"))
-    for a, (key, ylab, title, nullkey) in zip((ax, ax2), spec):
-        null = [h[names[0]]["strata"][k].get(nullkey, np.nan) for k in order]
-        a.plot(x, null, color=GREY, lw=1.0, ls=(0, (4, 3)), zorder=2)
-        a.annotate("permutation null (95th pct)", (x[0], null[0]), xytext=(2, 5),
-                   textcoords="offset points", fontsize=6.8, color=MUTED, va="bottom")
-        ends, cols = {}, {}
-        for name in names:
-            st = h[name]["strata"]
-            v = [st[k][key] for k in order]
-            sel = name == "dl"
-            col = BLUE if sel else (ORANGE if name == "expr" else GREY)
-            ends[AXES[name]], cols[AXES[name]] = v[-1], col
-            a.plot(x, v, "-o", ms=6 if sel else 4.2, lw=1.8 if sel else 1.1,
-                   color=col, mec="white", mew=0.9, alpha=1.0 if sel else .65,
-                   zorder=4 if sel else 3)
-        end_labels(a, ends, cols, x[-1], bold=(AXES["dl"],))
-        ticks = [nice[k] + "\n" + f"n = {h[names[0]]['strata'][k]['n']}" for k in order]
-        a.set_xticks(x, ticks, fontsize=7.5)
-        a.set_xlim(-0.22, len(order) - 0.30)
-        a.set_ylabel(ylab, fontsize=8)
-        a.set_title(title, loc="left")
-        a.grid(axis="y", zorder=0)
-        a.set_axisbelow(True)
-    ax.annotate("the strata overlap: the hardest quartile is a subset of the far half",
-                xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
-    # The claim the paper makes is about top-1, and (b) is where that claim stops being clean:
-    # macro-F1 does not fall monotonically, so it is shown rather than left out.
-    ax2.annotate("macro-F1 is not monotone here: the far half scores above the\n"
-                 "near half for every axis. The reported degradation is top-1.",
-                 xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
-    fig.tight_layout(w_pad=9.0, rect=(0, 0, 0.88, 1))
+    fig, axes = plt.subplots(2, 2, figsize=(7.6, 5.9))
+    (ax_a, ax_b), (ax_c, ax_d) = axes
+
+    # (a) per-family AUROC by stratum, with grouped intervals and the positive count
+    for c, fam in enumerate(GPROTEIN_CLASSES):
+        xs, ys, los, his = [], [], [], []
+        for k, s in enumerate(order):
+            e = d["per_family"][s]["families"][fam]
+            if not e["estimable"]:
+                ax_a.annotate("n.e.", (k + (c - 1.5) * 0.085, 0.42), ha="center", fontsize=6,
+                              color=FAMCOL[fam])
+                continue
+            xs.append(k + (c - 1.5) * 0.085)
+            ys.append(e["auroc"])
+            los.append(e["auroc_ci95"][0])
+            his.append(e["auroc_ci95"][1])
+        ax_a.plot(xs, ys, "-o", ms=4.2, lw=1.3, color=FAMCOL[fam], mec="white", mew=0.8, zorder=4,
+                  label=fam)
+        for xi, lo, hi in zip(xs, los, his):
+            ax_a.plot([xi, xi], [lo, hi], color=FAMCOL[fam], lw=1.3, alpha=0.40,
+                      solid_capstyle="round", zorder=3)
+    ax_a.axhline(0.5, color=GREY, lw=0.8, ls=(0, (4, 3)), zorder=2)
+    ax_a.annotate("no discrimination", (len(order) - 1.5, 0.5), xytext=(0, 3),
+                  textcoords="offset points", fontsize=6.5, color=MUTED)
+    ax_a.set_xticks(x, [nice[k].replace(" ", chr(10), 1) + chr(10) +
+                        "n = " + str(d["per_family"][k]["n"]) for k in order], fontsize=7)
+    ax_a.set_xlim(-0.45, len(order) - 0.55)
+    ax_a.set_ylim(0.33, 1.0)
+    ax_a.set_ylabel("per-family AUROC, out of fold", fontsize=8)
+    ax_a.set_title("a  The four calibrated heads", loc="left")
+    ax_a.legend(frameon=False, fontsize=6.8, ncol=2, handlelength=1.1, columnspacing=0.9,
+                loc="lower left", borderaxespad=0.2)
+    ax_a.grid(axis="y", zorder=0)
+    ax_a.set_axisbelow(True)
+
+    # (b) conformal coverage by stratum: does the guarantee travel?
+    cov = [d["conformal"][k]["coverage"] for k in order]
+    ax_b.axhline(0.90, color=GREY, lw=1.0, ls=(0, (4, 3)), zorder=2)
+    ax_b.annotate("0.90 target", (len(order) - 0.6, 0.90), xytext=(0, 4),
+                  textcoords="offset points", fontsize=6.8, color=MUTED)
+    ax_b.plot(x, cov, "-o", ms=6, lw=1.8, color=ORANGE, mec="white", mew=1.0, zorder=4)
+    for xi, v in zip(x, cov):
+        ax_b.annotate(f"{v:.3f}", (xi, v), xytext=(0, 8), textcoords="offset points",
+                      ha="center", fontsize=7.5, color=INK)
+    ax_b.set_xticks(x, [nice[k].replace(" ", chr(10), 1) for k in order], fontsize=7)
+    ax_b.set_xlim(-0.3, len(order) - 0.55)
+    ax_b.set_ylim(0.80, 0.99)
+    ax_b.set_ylabel("empirical conformal coverage", fontsize=8)
+    ax_b.set_title("b  Does the guarantee travel?", loc="left")
+    ax_b.grid(axis="y", zorder=0)
+    ax_b.set_axisbelow(True)
+
+    # (c) the previous panel, retained: the top-1 degradation the text has always described
+    for key, lab, col in (("top1_hit", "top-1 accuracy", BLUE), ("macro_f1", "macro-F1", GREY)):
+        v = [h[k][key] for k in order]
+        ax_c.plot(x, v, "-o", ms=5, lw=1.5, color=col, mec="white", mew=0.9, zorder=4, label=lab)
+        for xi in (0, len(order) - 1):
+            ax_c.annotate(f"{v[xi]:.3f}", (x[xi], v[xi]),
+                          xytext=(0, 8 if col is BLUE else -13),
+                          textcoords="offset points", ha="center", fontsize=7, color=col)
+    ax_c.set_xticks(x, [nice[k].replace(" ", chr(10), 1) for k in order], fontsize=7)
+    ax_c.set_xlim(-0.3, len(order) - 0.55)
+    ax_c.set_ylim(0.45, 0.90)
+    ax_c.set_ylabel("single-label axis, out of fold", fontsize=8)
+    ax_c.set_title("c  The single-label output", loc="left")
+    ax_c.legend(frameon=False, fontsize=7, handlelength=1.2, loc="lower left", borderaxespad=0.2)
+    ax_c.grid(axis="y", zorder=0)
+    ax_c.set_axisbelow(True)
+
+    # (d) where the deployed set actually sits on this axis
+    dp = d["deployed"]
+    lab_s, orp_s = np.array(dp["labelled_sims"]), np.array(dp["orphan_sims"])
+    bins = np.linspace(min(lab_s.min(), orp_s.min()), max(lab_s.max(), orp_s.max()), 22)
+    ax_d.hist(lab_s, bins=bins, density=True, histtype="stepfilled", color=LIGHT,
+              edgecolor=GREY, lw=0.9, zorder=2, label=f"labelled, n = {len(lab_s)}")
+    ax_d.hist(orp_s, bins=bins, density=True, histtype="step", color=ORANGE, lw=1.6, zorder=3,
+              label=f"orphans, n = {len(orp_s)}")
+    ax_d.axvline(dp["median_labelled"], color=GREY, lw=1.0, ls=(0, (4, 3)), zorder=4)
+    ax_d.set_ylim(0, ax_d.get_ylim()[1] * 1.38)
+    ax_d.set_xlabel("similarity to the nearest labelled relative", fontsize=8)
+    ax_d.set_ylabel("density", fontsize=8)
+    ax_d.set_title("d  Where the 75 orphans sit", loc="left")
+    ax_d.legend(frameon=False, fontsize=7, handlelength=1.2, loc="upper right", borderaxespad=0.3)
+    ax_d.annotate(f"dashed: the near / far cut. {dp['in_far_half']} of {dp['n']} orphans fall in "
+                  f"the far half," + chr(10) +
+                  f"{dp['in_hardest_quartile']} in the hardest quartile, "
+                  f"{dp['below_labelled_range']} below the labelled range.",
+                  xy=(0, -0.34), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+    ax_d.grid(axis="y", zorder=0)
+    ax_d.set_axisbelow(True)
+
+    ax_a.annotate("the strata overlap: the hardest quartile is a subset of the far half; "
+                  "n.e. = too few of one class to estimate",
+                  xy=(0, -0.44), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+    fig.tight_layout(h_pad=1.6, w_pad=2.4)
     save(fig, "fig4_homology", dpi)
 
 
@@ -471,19 +538,96 @@ def figureS1(dpi):
 
 # The functions below appear in the order they were written, not in figure order;
 # main() dispatches by number.
+# ── Figure 6 ──────────────────────────────────────────────────────────────────
+
+def figure6(dpi):
+    """What the recommended panel recovers, against what it costs.
+
+    Both panels share one x axis - mean families assayed per receptor - because that is the only
+    plane on which the three outputs can be compared to each other and to a rule that uses no model
+    at all. The comparator that matters is the constant panel in order of base rate: it is what an
+    experimentalist would do unaided, and a curve is only a contribution where it sits above it.
+
+    The staircase is drawn as a line between its integer points, not as a step, because the
+    intermediate burdens are reachable without a model by assaying two families for some receptors
+    and one for the rest. Comparing against the step alone would flatter every curve.
+    """
+    import matplotlib.pyplot as plt
+    r = load("assay_burden.json")
+    c, oc = r["cohort"], r.get("orphan_cost")
+    GREEN, PURPLE = FAMCOL["Gq/11"], FAMCOL["G12/13"]
+
+    def xy(pts, key):
+        p = sorted(pts, key=lambda q: q["burden"])
+        return [q["burden"] for q in p], [q[key] for q in p]
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.6))
+    for ax, key, title, ylab in (
+            (axes[0], "receptor", "a  At least one documented coupling",
+             "fraction of receptors"),
+            (axes[1], "coupling", "b  All documented couplings",
+             f"fraction of the {c['n_documented_couplings']} couplings")):
+        # darker than LIGHT: a #d8d7d3 dashed line survives the screen but not a printed column
+        ax.plot(*xy(r["random"], key), color="#b4b3af", lw=1.3, ls=(0, (4, 3)), zorder=1,
+                label="random panel, matched size")
+        ax.plot(*xy(r["prevalence"], key), color=GREY, lw=1.4, marker="s", ms=4.2, mec="white",
+                mew=0.8, zorder=3, label="constant panel, prevalence order")
+        ax.plot(*xy(r["flags"], key), color=BLUE, lw=1.7, zorder=4, label="per-family flags")
+        ax.plot(*xy(r["conformal"], key), color=ORANGE, lw=1.7, zorder=4, label="conformal set")
+        ax.plot(*xy([p for p in r["topk"] if p["k"]], key), color=GREEN, lw=0, marker="^", ms=5,
+                mec="white", mew=0.8, zorder=5, label="top-k by fused score")
+        n = r["nearest"]
+        ax.plot(n["burden"], n[key], marker="D", ms=5, color=PURPLE, mec="white", mew=0.8,
+                zorder=5, label="nearest labelled relative")
+        # the two operating points in use, ringed rather than relabelled
+        for p, col in ((r["operating_point"], BLUE), (r["conformal_operating_point"], ORANGE)):
+            ax.plot(p["burden"], p[key], "o", ms=9, mfc="none", mec=col, mew=1.6, zorder=6)
+        ax.set_xlim(0, 4.05)
+        ax.set_ylim(0, 1.04)
+        ax.set_xlabel("mean families assayed per receptor")
+        ax.set_ylabel(ylab, fontsize=8)
+        ax.set_title(title, loc="left")
+        ax.grid(zorder=0)
+        ax.set_axisbelow(True)
+
+    v = r["vs_prevalence"]
+    op, cp = v["operating_point"], v["conformal_operating_point"]
+    axes[0].annotate(f"flags, FPR budget {r['operating_point']['budget']:.2f}\n"
+                     f"{op['receptor_delta']:+.3f} against the constant panel",
+                     xy=(op["burden"], op["receptor"]), xytext=(14, -26), textcoords="offset points",
+                     fontsize=6.8, color=BLUE, ha="left",
+                     arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.7, shrinkA=0, shrinkB=6))
+    axes[0].annotate(f"conformal, α = {r['conformal_operating_point']['alpha']:.2f}\n"
+                     f"{cp['receptor_delta']:+.3f} against the constant panel",
+                     xy=(cp["burden"], cp["receptor"]), xytext=(16, -14), textcoords="offset points",
+                     fontsize=6.8, color=ORANGE, ha="left", va="top",
+                     arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.7, shrinkA=0, shrinkB=6))
+    if oc:
+        axes[1].annotate(f"on the {oc['n_orphans']} orphans the flag panel costs {oc['assays']} assays "
+                         f"against {oc['complete_panel']} for a complete\nfour-family panel "
+                         f"({oc['reduction_pct']:.0f} % fewer); {oc['unflagged']} receptors are left "
+                         "with no panel at all.",
+                         xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+    axes[1].legend(frameon=False, loc="lower right", handlelength=1.4, fontsize=6.8,
+                   borderaxespad=0.1, labelspacing=0.3,
+                   bbox_to_anchor=(1.0, -0.01))
+    fig.tight_layout(w_pad=2.0)
+    save(fig, "fig6_assay_burden", dpi)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", help="draw a single figure: 1-5, or S1")
+    ap.add_argument("--only", help="draw a single figure: 1-6, or S1")
     ap.add_argument("--dpi", type=int, default=300)
     a = ap.parse_args()
     style()
     want = (a.only or "").strip().upper()
     for key, fn in (("1", figure1), ("2", figure2), ("3", figure3), ("4", figure4),
-                    ("5", figure5), ("S1", figureS1)):
+                    ("5", figure5), ("6", figure6), ("S1", figureS1)):
         if want in ("", key):
             fn(a.dpi)
-    if want and want not in ("1", "2", "3", "4", "5", "S1"):
-        raise SystemExit(f"--only {a.only!r}: choose one of 1 2 3 4 5 S1")
+    if want and want not in ("1", "2", "3", "4", "5", "6", "S1"):
+        raise SystemExit(f"--only {a.only!r}: choose one of 1 2 3 4 5 6 S1")
 
 
 if __name__ == "__main__":
