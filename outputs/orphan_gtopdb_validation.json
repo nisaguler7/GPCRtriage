@@ -1,57 +1,58 @@
 {
-  "n": 17,
+  "n": 30,
   "xlsx": "GPCR-G_protein_couplings.xlsx",
-  "strict_hit": 0.8235294117647058,
+  "strict_hit": 0.7,
   "strict_hit_ci95": [
-    0.59,
-    0.938
+    0.521,
+    0.833
   ],
-  "lenient_hit": 0.8823529411764706,
+  "lenient_hit": 0.7333333333333333,
   "lenient_hit_ci95": [
-    0.657,
-    0.967
+    0.556,
+    0.858
   ],
-  "conformal_overlap": 0.8235294117647058,
-  "flag_overlap": 0.5882352941176471,
-  "chance_random_guess": 0.3235294117647059,
-  "always_Gi/o": 0.6470588235294118,
+  "conformal_overlap": 0.8333333333333334,
+  "flag_overlap": 0.43333333333333335,
+  "chance_random_guess": 0.325,
+  "always_Gi/o": 0.5666666666666667,
   "always_Gi/o_ci95": [
-    0.413,
-    0.827
+    0.392,
+    0.726
   ],
   "beats_always_Gi/o": true,
   "by_tier": {
     "1": {
-      "n": 8,
-      "strict_hit": 0.875,
+      "n": 13,
+      "strict_hit": 0.8461538461538461,
       "strict_hit_ci95": [
-        0.529,
-        0.978
+        0.578,
+        0.957
       ]
     },
     "2": {
-      "n": 8,
-      "strict_hit": 0.75,
+      "n": 15,
+      "strict_hit": 0.5333333333333333,
       "strict_hit_ci95": [
-        0.409,
-        0.929
+        0.301,
+        0.752
       ]
     },
     "3": {
-      "n": 1,
+      "n": 2,
       "strict_hit": 1.0,
       "strict_hit_ci95": [
-        0.207,
+        0.342,
         1.0
       ]
     }
   },
   "assay_verdicts": {
-    "no_assay_data": 8,
-    "backs_both": 8,
+    "no_assay_data": 15,
+    "backs_both": 13,
+    "backs_gtopdb": 1,
     "backs_model": 1
   },
-  "n_with_assay_data": 9,
+  "n_with_assay_data": 15,
   "contested_misses": 1,
   "caveat": "GtoPdb curates these annotations from published work and data/experimental_coupling.csv holds some of the same datasets, so this test is not fully independent of evaluate_external.py - n_with_assay_data says how many receptors the two share. With n around 17 the Wilson interval overlaps the always-Gi/o baseline; report the interval, not the point. A miss whose assay_verdict is backs_model is a contested receptor, not a model error."
 }

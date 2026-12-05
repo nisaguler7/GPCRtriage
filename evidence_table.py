@@ -47,14 +47,23 @@ def _fams(row, codes) -> set:
     return {c for c in GPROTEIN_CLASSES if row.get(f"1'-2' {c}") in codes}
 
 
-def gtopdb_annotation(xlsx: Path) -> dict:
-    """{entry_name: {'primary','secondary','url'}} for every Class A row in the GtoPdb tab."""
+def gtopdb_annotation(xlsx: Path, name_of_acc: dict[str, str] | None = None) -> dict:
+    """{entry_name: {'primary','secondary','url'}} for every Class A row in the GtoPdb tab.
+
+    Keyed on the UNIPROT ACCESSION where a mapping is given, because the file's 'UniProt' column is
+    UniProt's mnemonic and our entry names follow GPCRdb: the two disagree for 13 orphans (bb3 /
+    brs3, gpr65 / psyr, gpr68 / ogr1, the four mrgprx / mrgx, and others), and rebuilding a name
+    from the mnemonic silently lost their curated annotation. Without a mapping the old behaviour
+    is kept, so a caller that has no orphan list still gets the labelled receptors.
+    """
     g = pd.read_excel(xlsx, sheet_name="GtoPdb")
     g.columns = [str(c).replace("\n", " ") for c in g.columns]
     g = g[g["Class"].astype(str).str.startswith("A")]
     out = {}
     for _, r in g.iterrows():
-        name = f"{str(r['UniProt']).lower()}_human"
+        name = (name_of_acc or {}).get(str(r.get("Uniprot", "")).strip())
+        if name is None:
+            name = f"{str(r['UniProt']).lower()}_human"
         tid = r.get("IUPHAR TargetID")
         out[name] = {"primary": _fams(r, {1}), "secondary": _fams(r, {2}),
                      "family": str(r.get("Family", "")),
@@ -102,7 +111,8 @@ def main(a):
             "  https://github.com/protwis/gpcrdb_data/raw/master/g_protein_data/"
             "GPCR-G_protein_couplings.xlsx")
 
-    gto = gtopdb_annotation(xlsx)
+    gto = gtopdb_annotation(
+        xlsx, {o["accession"]: o["entry_name"] for o in load_orphan_list() if o["accession"]})
     struct = structure_observations()
     acc_of = {o["entry_name"]: o["accession"] for o in load_orphan_list()}
     exp_all = pd.read_csv(EXP_PATH) if EXP_PATH.exists() else pd.DataFrame()

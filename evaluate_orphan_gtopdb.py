@@ -49,18 +49,28 @@ DEFAULT_XLSX = RAW_DIR / "GPCR-G_protein_couplings.xlsx"
 PRED_PATH = OUTPUT_DIR / "orphan_predictions.csv"
 
 
-def gtopdb_orphan_truth(xlsx: Path, orphan_names: set[str]) -> dict:
-    """{entry_name: (primary set, secondary set)} for orphans that GtoPdb annotates with a primary."""
+def gtopdb_orphan_truth(xlsx: Path, name_of_acc: dict[str, str]) -> dict:
+    """{entry_name: (primary set, secondary set)} for orphans that GtoPdb annotates with a primary.
+
+    Receptors are matched on the UNIPROT ACCESSION, never on a name. The file carries two
+    identifier columns - 'UniProt', which is UniProt's own mnemonic, and 'Uniprot', the accession -
+    and this function used to rebuild an entry name from the mnemonic and look it up in our orphan
+    list, which names receptors the way GPCRdb does. The two naming systems disagree for 13 of
+    these receptors (bb3 / brs3, gpr65 / psyr, gpr68 / ogr1, gpr183 / gp183, mas1 / mas, the four
+    mrgprx / mrgx, and others), so 13 orphans that DO carry a curated primary coupling were silently
+    dropped from this held-out set: it was 17 receptors where it should be 30. Resolving on the
+    accession is also what the Methods says is done everywhere else.
+    """
     g = pd.read_excel(xlsx, sheet_name="GtoPdb")
     g.columns = [str(c).replace("\n", " ") for c in g.columns]
-    need = {"UniProt", "Class"} | {f"1'-2' {c}" for c in GPROTEIN_CLASSES}
+    need = {"Uniprot", "Class"} | {f"1'-2' {c}" for c in GPROTEIN_CLASSES}
     if not need <= set(g.columns):
         raise SystemExit(f"{xlsx.name}: unexpected columns; missing {sorted(need - set(g.columns))}")
     g = g[g["Class"].astype(str).str.startswith("A")]
     out = {}
     for _, r in g.iterrows():
-        name = f"{str(r['UniProt']).lower()}_human"
-        if name not in orphan_names:
+        name = name_of_acc.get(str(r["Uniprot"]).strip())
+        if name is None:
             continue
         prim = {c for c in GPROTEIN_CLASSES if r[f"1'-2' {c}"] == 1}
         sec = {c for c in GPROTEIN_CLASSES if r[f"1'-2' {c}"] == 2}
@@ -115,7 +125,8 @@ def main(a):
     orphan_names = {o["entry_name"] for o in orphans}
     acc_of = {o["entry_name"]: o["accession"] for o in orphans}
     det_of = assay_detections()
-    truth = gtopdb_orphan_truth(xlsx, orphan_names)
+    name_of_acc = {a_: n for n, a_ in acc_of.items() if a_}
+    truth = gtopdb_orphan_truth(xlsx, name_of_acc)
     pred = pd.read_csv(PRED_PATH)
     pred = pred[pred["status"] == "predicted"].set_index("entry_name")
     print(f"[orphan-gtopdb] {len(orphan_names)} orphans in our list; {len(truth)} of them carry a "

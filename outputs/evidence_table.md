@@ -6,24 +6,24 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 1, confidence 0.9814, conformal set {Gq/11}, family flags Gq/11)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=40>
 - **assays**: Gq/11  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Martemyanov-FreeGβγ-Nluc: Gq/11, ligand Phys - doi:10.1016/j.celrep.2023.113173
 
 - top-1 margin over the runner-up: 0.9663
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## GPR101  (gpr101_human, Q96P66)
 
 - **model**: Gs  (tier 2, confidence 0.5569, conformal set {Gi/o|Gq/11|Gs}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gs  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=125>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.3004
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -43,7 +43,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 2, confidence 0.5467, conformal set {Gi/o}, family flags G12/13)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=128>
 - **assays**: G12/13|Gi/o  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -56,7 +56,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 2, confidence 0.8294, conformal set {Gi/o|Gq/11}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=129>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -69,14 +69,14 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.6318, conformal set {Gi/o}, family flags G12/13)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=130>
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
 - top-1 margin over the runner-up: 0.4635
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## GPR141  (gpr141_human, Q7Z602)
 
@@ -94,7 +94,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.7067, conformal set {Gi/o|Gq/11}, family flags G12/13)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=132>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -107,7 +107,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.5855, conformal set {Gi/o|Gq/11}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=133>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -120,7 +120,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gs  (tier 2, confidence 0.6203, conformal set {Gi/o|Gs}, family flags Gq/11|Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=134>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -171,7 +171,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.901, conformal set {Gi/o}, family flags Gi/o)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=137>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -184,7 +184,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.6948, conformal set {Gi/o}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=138>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -197,7 +197,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gs  (tier 3, confidence 0.5527, conformal set {Gi/o|Gs}, family flags G12/13|Gi/o|Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=139>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -210,7 +210,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.9072, conformal set {Gi/o}, family flags Gi/o)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=140>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -223,7 +223,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gs  (tier 2, confidence 0.8153, conformal set {Gi/o|Gq/11}, family flags G12/13|Gq/11|Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=141>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.694
@@ -235,7 +235,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.8543, conformal set {Gi/o|Gs}, family flags G12/13|Gi/o|Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=142>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -260,7 +260,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.8403, conformal set {Gi/o|Gq/11}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=143>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -273,7 +273,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gs  (tier 1, confidence 0.9285, conformal set {Gs}, family flags Gi/o|Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=144>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -286,7 +286,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.52, conformal set {Gi/o|Gq/11}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=145>
 - **assays**: G12/13|Gi/o|Gs  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -299,7 +299,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 3, confidence 0.5473, conformal set {Gi/o|Gs}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=637>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.2101
@@ -311,14 +311,14 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 2, confidence 0.4864, conformal set {Gi/o|Gq/11}, family flags G12/13|Gq/11)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=81>
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: G12/13|Gi/o|Gq/11, ligand Phys - doi:10.7554/eLife.74101
 
 - top-1 margin over the runner-up: 0.0666
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## GPR19  (gpr19_human, Q15760)
 
@@ -504,12 +504,12 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.9631, conformal set {Gi/o}, family flags Gi/o)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=104>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
 - top-1 margin over the runner-up: 0.932
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -569,7 +569,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.952, conformal set {Gi/o}, family flags Gi/o|Gq/11)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=107>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.9234
@@ -646,29 +646,29 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gq/11  (tier 2, confidence 0.4393, conformal set {Gi/o}, family flags G12/13|Gq/11)
 - **structure**: Gs OBSERVED in a complex - Gs: 9BHL,9JFT   (one engineered complex per structure: 'can bind', not 'only binds')
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gs  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=113>
 - **assays**: G12/13|Gi/o|Gs  (2 measurement(s), 2 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: G12/13|Gi/o|Gs, ligand Phys - doi:10.7554/eLife.74101
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gs - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
 - top-1 margin over the runner-up: 0.003 **top-1 is a coin flip here - do not read it as a claim**
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **disagree**, conformal set **agree**, family flags **agree**   (top-1 misses where another output does not)
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## GPR68  (gpr68_human, Q15743)
 
 - **model**: Gq/11  (tier 3, confidence 0.4925, conformal set {Gi/o}, family flags G12/13|Gs)
 - **structure**: Gq/11|Gs OBSERVED in a complex - Gq/11: 9BI6; Gs: 8Z5H,8Z68,9BHM   (one engineered complex per structure: 'can bind', not 'only binds')
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o|Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=114>
 - **assays**: G12/13|Gi/o|Gq/11|Gs  (2 measurement(s), 2 lab(s), 1 ligand-stimulated)
     - Bouvier-GEMTA: G12/13|Gi/o|Gq/11|Gs, ligand Phys - doi:10.7554/eLife.74101
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
 - top-1 margin over the runner-up: 0.1653
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **agree**, conformal set **agree**, family flags **agree**
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## GPR75  (gpr75_human, O95800)
 
@@ -813,11 +813,11 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.8755, conformal set {Gi/o}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o|Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=150>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.7862
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -837,20 +837,20 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.8199, conformal set {Gi/o}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o|Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=152>
 - **assays**: G12/13|Gi/o|Gq/11  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o|Gq/11 - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
 - top-1 margin over the runner-up: 0.717
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **agree**, conformal set **agree**, family flags **n/a**
-- GtoPdb vs assays: **n/a**
+- GtoPdb vs assays: **agree**
 
 ## MRGPRE  (mrgpre_human, Q86SM8)
 
 - **model**: Gi/o  (tier 2, confidence 0.6727, conformal set {Gi/o|Gq/11}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=153>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -863,7 +863,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 1, confidence 0.9102, conformal set {Gi/o}, family flags none)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=154>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -876,7 +876,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.6724, conformal set {Gi/o|Gq/11}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=155>
 - **assays**: assayed, nothing detected (NOT evidence against any family)  (1 measurement(s), 1 lab(s), 0 ligand-stimulated)
     - Lambert-RGB-GDP_Econst: none - doi:10.1371/journal.pone.0247743 **[constitutive activity, no ligand]**
 
@@ -889,11 +889,11 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.6117, conformal set {Gi/o|Gq/11}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=156>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.3283
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -901,11 +901,11 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.5674, conformal set {Gi/o|Gq/11|Gs}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gi/o|Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=157>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.2559
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **agree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -913,11 +913,11 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.5918, conformal set {Gi/o|Gq/11}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=158>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.2921
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -925,11 +925,11 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 2, confidence 0.7022, conformal set {Gi/o|Gq/11}, family flags Gs)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary Gq/11  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=159>
 - **assays**: never assayed
 
 - top-1 margin over the runner-up: 0.5191
-- vs GtoPdb: top-1 **n/a**
+- vs GtoPdb: top-1 **disagree**
 - vs assays: top-1 **n/a**, conformal set **n/a**, family flags **n/a**
 - GtoPdb vs assays: **n/a**
 
@@ -937,7 +937,7 @@ Three independent sources, kept separate. `n/a` means that source says nothing a
 
 - **model**: Gi/o  (tier 3, confidence 0.5349, conformal set {Gi/o|Gq/11}, family flags Gq/11)
 - **structure**: no G protein complex structure
-- **GtoPdb**: primary not annotated
+- **GtoPdb**: primary not annotated  <https://www.guidetopharmacology.org/GRAC/ObjectDisplayForward?objectId=165>
 - **assays**: G12/13|Gi/o  (2 measurement(s), 1 lab(s), 1 ligand-stimulated)
     - Lambert-RGB-GDP_Efficacy: G12/13|Gi/o, ligand Physiological - doi:10.1073/pnas.1905993116
     - Lambert-RGB-GDP_Econst: G12/13|Gi/o - doi:10.1073/pnas.1905993116 **[constitutive activity, no ligand]**

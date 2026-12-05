@@ -11,8 +11,8 @@ gpr4_human,GPR4,2,25,19,G12/13|Gi/o|Gq/11|Gs,"G12/13: 9JHP; Gi/o: 8Z9P; Gq/11: 8
 gpr52_human,GPR52,2,7,2,Gs,"Gs: 6LI3,8HMP",Active|Inactive,Gs,0.8645,Gs,Gi/o|Gs,,Gi/o|Gq/11|Gs,agree,agree,agree,n/a,agree,1
 gpr6_human,GPR6,1,4,1,Gs,Gs: 8TYW,Active|Inactive,Gs,0.8521,Gq/11|Gs,Gs,Gi/o|Gs,,agree,agree,agree,agree,n/a,1
 gpr61_human,GPR61,2,4,2,Gs,"Gs: 8KGK,8TB0",Active,Gs,0.7221,G12/13|Gq/11|Gs,Gi/o|Gs,,Gq/11,agree,agree,agree,n/a,disagree,1
-gpr65_human,GPR65,2,2,2,Gs,"Gs: 9BHL,9JFT",Active,Gq/11,0.4393,G12/13|Gq/11,Gi/o,,G12/13|Gi/o|Gs,disagree,disagree,disagree,n/a,agree,1
-gpr68_human,GPR68,3,5,4,Gq/11|Gs,"Gq/11: 9BI6; Gs: 8Z5H,8Z68,9BHM",Active,Gq/11,0.4925,G12/13|Gs,Gi/o,,G12/13|Gi/o|Gq/11|Gs,agree,agree,disagree,n/a,agree,2
+gpr65_human,GPR65,2,2,2,Gs,"Gs: 9BHL,9JFT",Active,Gq/11,0.4393,G12/13|Gq/11,Gi/o,Gs,G12/13|Gi/o|Gs,disagree,disagree,disagree,agree,agree,1
+gpr68_human,GPR68,3,5,4,Gq/11|Gs,"Gq/11: 9BI6; Gs: 8Z5H,8Z68,9BHM",Active,Gq/11,0.4925,G12/13|Gs,Gi/o,Gi/o|Gq/11,G12/13|Gi/o|Gq/11|Gs,agree,agree,disagree,agree,agree,2
 gpr75_human,GPR75,1,2,1,Gq/11,Gq/11: 9XQC,Active,Gi/o,0.95,Gi/o,Gi/o,Gq/11,Gi/o,disagree,disagree,disagree,agree,disagree,1
 gpr84_human,GPR84,2,6,5,Gi/o,"Gi/o: 8G05,8J18,8J19,8J1A,9WIK",Active|Inactive,Gi/o,0.8805,Gi/o,Gi/o|Gq/11,Gi/o,Gi/o,agree,agree,agree,agree,agree,1
 gpr88_human,GPR88,2,2,2,Gi/o,"Gi/o: 7EJX,7WZ4",Active,Gi/o,0.8872,Gi/o,Gi/o|Gs,,Gi/o,agree,agree,agree,n/a,agree,1

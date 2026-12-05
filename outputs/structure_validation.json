@@ -31,11 +31,11 @@
       ]
     },
     "GtoPdb": {
-      "n_comparable": 9,
-      "agree": 9,
+      "n_comparable": 11,
+      "agree": 11,
       "rate": 1.0,
       "ci95": [
-        0.701,
+        0.741,
         1.0
       ]
     },
@@ -52,12 +52,12 @@
   "unmapped_entities": {},
   "caveat": "A structure shows one complex that was engineered to form, so an observed partner means 'can bind', not 'only binds'; absence from the PDB is not evidence against a family. n=18, so quote the intervals.",
   "model_where_gtopdb_silent": {
-    "n": 9,
-    "agree": 6,
-    "rate": 0.6666666666666666,
+    "n": 7,
+    "agree": 5,
+    "rate": 0.7142857142857143,
     "ci95": [
-      0.354,
-      0.879
+      0.359,
+      0.918
     ],
     "receptors": [
       "GPR15",
@@ -65,8 +65,6 @@
       "GPR35",
       "GPR52",
       "GPR61",
-      "GPR65",
-      "GPR68",
       "GPR88",
       "P2RY8"
     ]
