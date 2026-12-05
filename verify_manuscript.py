@@ -36,7 +36,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 from config import GPROTEIN_CLASSES, OUTPUT_DIR
 
-DEFAULT_DOCX = Path(r"C:\Users\Nisa\Desktop\AgentGPCR taslak - rev1.docx")
+DEFAULT_DOCX = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak - rev1.docx")
 FROZEN = OUTPUT_DIR / "frozen"
 
 
