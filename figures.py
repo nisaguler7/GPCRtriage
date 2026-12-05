@@ -177,8 +177,11 @@ def figure3(dpi):
     fig = plt.figure(figsize=(7.4, 5.4))
     gs = fig.add_gridspec(2, 4, height_ratios=[1, 1.04], hspace=0.62, wspace=0.34)
 
+    first_a = None
     for j, fam in enumerate(fams):
         ax = fig.add_subplot(gs[0, j])
+        if j == 0:
+            first_a = ax
         raw, cal = nest[fam]["raw"], nest[fam]["calibrated"]
         ax.plot([0, 1], [0, 1], color=GREY, lw=0.7, ls=(0, (4, 3)), zorder=1)
         ax.axhline(cal["base_rate"], color=LIGHT, lw=1.0, zorder=1)
@@ -205,7 +208,10 @@ def figure3(dpi):
         ax.set_xlabel("predicted", fontsize=7.5, labelpad=1.5)
         ax.grid(zorder=0)
         ax.set_axisbelow(True)
-    fig.text(0.008, 0.972,
+    # (b) and (c) use ax.set_title(loc="left"), which starts at the AXES edge. (a) spans four
+    # subplots so it cannot be an axes title - the first one already carries its family name - but
+    # it has to begin at the same x, or the three panel labels do not line up.
+    fig.text(first_a.get_position().x0, 0.972,
              "a  Reliability per family, nested: before and after isotonic calibration",
              fontsize=9.5, fontweight="bold", color=INK)
 
