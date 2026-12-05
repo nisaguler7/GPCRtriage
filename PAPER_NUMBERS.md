@@ -8,7 +8,25 @@ conformal set is the calibrated statement, top-1 and macro-F1 are a secondary co
 quote top-1 without the per-family numbers beside it.
 
 Regenerate everything with: `python train.py` → `python -m models.multilabel --refit` →
-`python predict_orphans.py` → the `evaluate_*.py` scripts → `python evidence_table.py`.
+`python predict_orphans.py` → the `evaluate_*.py` scripts → `python evidence_table.py` →
+`python freeze_counts.py` → `python -m models.assay_burden` → `python -m models.operating_points`
+→ `python -m models.distance_strata` → `python provenance_table.py` → `python cohort_crosswalk.py`
+→ `python figures.py`.
+
+**Then check it, rather than trusting this file.** Three commands, and all three must pass before
+a number is quoted anywhere:
+
+| command | what it holds together |
+| --- | --- |
+| `python freeze_counts.py --check` | the artefacts against the published Table 1 |
+| `python -m tests.test_frozen_counts` + `test_crosswalk` + `test_exclusions` | the artefacts against each other |
+| `python verify_manuscript.py` | **the manuscript against the artefacts** |
+
+The last one is the one that was missing. The reviewer's first point was a table and a text that
+disagreed, and nothing in the repository could have caught it: the tests checked artefacts, and the
+manuscript was assembled by hand. `verify_manuscript.py` recomputes each quoted value from its
+artefact, requires the exact string in the document, checks Table 1 and Table 2 cell by cell, and
+keeps a denylist of superseded values so a reverted paragraph cannot quietly restore one.
 `AGENTGPCR_REPR` may be left unset; `train.py` falls back to `config.SELECTED_REPR` and
 `predict_orphans.py` restores the trained value from `outputs/representation.json`.
 
@@ -17,6 +35,7 @@ Regenerate everything with: `python train.py` → `python -m models.multilabel -
 | number | value | artefact |
 | --- | --- | --- |
 | receptors / labelled / orphans | 259 / 184 / 75 | `data/feature_store.h5` (`data.feature_engineering`) |
+| cohort rule, per receptor, with the reason | 287 rows: 184 labelled / 75 prediction / 28 excluded | `outputs/frozen/crosswalk.csv` |
 | excluded, with reason | GPR79, pseudogene | `data/raw/excluded_pseudogenes.tsv` |
 | representation | `ICL2+TM5in+TM6in`, dim 3840 | `outputs/representation.json`, `config.SELECTED_REPR` |
 | primary-class counts | Gs 38, Gi/o 105, Gq/11 72, G12/13 11 | `outputs/cv_summary.json → class_counts` |
@@ -41,10 +60,15 @@ Regenerate everything with: `python train.py` → `python -m models.multilabel -
 | number | value | artefact |
 | --- | --- | --- |
 | conformal coverage / target / mean set size | 0.899 / 0.90 / 1.64 | `cv_summary.json → conformal` |
+| nonconformity, quantile, q̂, cut, grouping | 1 − max p over annotated primaries; ⌈(n+1)(1−α)⌉-th order statistic; n = 184 → 167th, q̂ = 0.777, cut 0.223; 45 groups | `models/conformal.py`, `outputs/operating_points.json` |
+| coverage by distance stratum | 0.932 near / 0.876 far / 0.893 hardest | `outputs/distance_strata.json → conformal` |
+| coverage, multi- vs single-primary | 0.965 (n = 29) / 0.893 (n = 155) | `models/conformal.py`, recomputed at seed 0 |
 
-Note its scope: calibrated from **one** axis's single-label score (`models/ml_model.py`), and the
-guarantee is per **receptor** — "the set contains a true primary coupling about 90 % of the time" —
-not per family.
+Note its scope: the sets are built on the out-of-fold probabilities of the **homology-aware
+gradient-boosting axis** (`models/ml_model.py`), NOT on the fused score — only that axis reproduces
+0.899 and 1.64. The guarantee is per **receptor** — "the set contains a true primary coupling about
+90 % of the time" — not per family, and success is permissive (any annotated primary family), which
+is why the multi-primary subset covers higher.
 
 ## Secondary: top-1 and macro-F1
 
@@ -70,21 +94,29 @@ not per family.
 
 | set | n | headline | artefact |
 | --- | --- | --- | --- |
-| **structures** (partner observed) | 18 | model top-1 13/18 = 0.722 [0.49, 0.88]; **6/9 = 0.667 where GtoPdb is silent** | `outputs/structure_validation.{csv,json}` |
-| GtoPdb orphan annotation | 17 | strict hit 0.824 [0.59, 0.94] vs always-Gi/o 0.647 [0.41, 0.83] | `outputs/orphan_gtopdb_validation.{csv,json}` |
+| **structures** (partner observed) | 18 | model top-1 13/18 = 0.722 [0.49, 0.88]; **5/7 = 0.714 where GtoPdb is silent**; always-Gs, the best constant rule, 9/18 = 0.500, paired McNemar p = 0.22 | `outputs/structure_validation.{csv,json}` |
+| GtoPdb orphan annotation | 30 | strict hit 0.700 [0.52, 0.83] vs always-Gi/o 0.567 [0.39, 0.73] | `outputs/orphan_gtopdb_validation.{csv,json}` |
 | experimental assays | 28 | per-family AUROC and flag precision/recall | `outputs/external_validation.{csv,json}` |
 | all four sources side by side, with DOIs and PDB codes | 75 | — | `outputs/evidence_table.{csv,md}`, `outputs/evidence_sources.csv` |
 
-Overlap between them is measured, not assumed: 9 of the 18 structure receptors also have GtoPdb
-annotation, and 9 of the 17 GtoPdb-annotated orphans also have assay detections. The scripts print
-the overlap.
+Overlap between them is measured, not assumed: 11 of the 18 structure receptors also have GtoPdb
+annotation, 12 have assay data, 18 of the 30 GtoPdb-annotated orphans also have assay data, and 7
+appear in all three. Every receptor-evidence pair, with its PDB code or DOI, is in
+`outputs/frozen/provenance.csv`.
+
+> **The curated set was 17 until 2026-12-05 and the old number is wrong.** `evaluate_orphan_gtopdb.py`
+> and `evidence_table.py` matched receptors by rebuilding an entry name from the workbook's UniProt
+> mnemonic; our entry names follow GPCRdb and the two disagree for 13 receptors (bb3/brs3,
+> gpr65/psyr, gpr68/ogr1, the four mrgprx/mrgx, and others), so 13 orphans WITH a curated primary
+> coupling were silently dropped. Both now resolve on the accession. Anything quoting 17, 0.824 or
+> 9-of-9 predates the fix.
 
 ## Statements that must accompany the numbers
 
 1. **G12/13 is not a top-1 class, and it is not a conformal-set member either.** No receptor has it
    as its only primary coupling, so a top-1 argmax can never emit it and it is absent from macro-F1
-   — which is therefore over 3 classes. The conformal set is built from the same four-way fused
-   probabilities and inherits the blind spot: G12/13 appears in **0 of the 75** orphan sets while 19
+   — which is therefore over 3 classes. The conformal set is built from a four-way probability
+   vector over the same primary-coupling labels and inherits the blind spot: G12/13 appears in **0 of the 75** orphan sets while 19
    receptors are flagged for it. So the conformal guarantee says nothing about G12/13, and the
    per-family heads are the only output that can. Report G12/13 from them alone.
 2. **macro-F1 covers 3 of 4 classes.** `macro_f1_classes` names them.
@@ -160,7 +192,9 @@ and 2 this one cannot be generated — `tables.py` says why — so it is maintai
 | Co-expression predicts a shared transducer | **no**, below its own null, fusion weight 0 | statement 3 |
 | Homology should gate tier 1 | **no — removed twice** | statement 4 |
 | Archived snapshots give a time-split test | **not testable**, blind set 0 | statement 7 |
-| Accuracy degrades without a close labelled relative | **yes — the one that survived** | new entry below |
+| Accuracy degrades without a close labelled relative | **partly — top-1 only** (0.793 → 0.565); per-family AUROC does not degrade outside its interval and G12/13 rises (0.628 → 0.836) | `outputs/distance_strata.json` |
+
+> **The headline count is eleven, not thirteen.** Table 3 holds thirteen entries, but one is the declared negative control (it scored lowest of fourteen, which is the control working) and one could not be run (the time-split's blind set was empty). Neither is a hypothesis. Eleven were genuine tests: ten negatives and one partial survival. The rows are grouped in the table by kind — representation choices, mechanistic hypotheses, decisions about the deliverable — and `verify_manuscript.py` counts them and checks the four places in the prose that summarise them.
 | Per-position association reveals interface specificity | **no — phylogenetic confounding** | new entry below |
 | The unassayed orphans are an experimental shortlist | **no**, 22 of 24 are well studied | new entry below, and the README's `never_assayed` note |
 
