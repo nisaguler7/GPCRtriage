@@ -42,10 +42,18 @@ outputs/*
 !outputs/support_sensitivity.json
 !outputs/pairwise_separability.json
 !outputs/family_calibration.json
+!outputs/assay_burden.json
+!outputs/operating_points.json
+!outputs/distance_strata.json
 !outputs/orphan_gtopdb_validation.json
 !outputs/orphan_gtopdb_validation.csv
 !outputs/evidence_table.csv
 !outputs/evidence_sources.csv
+# The frozen receptor x family counts every number in the paper is aggregated from, and the table
+# regenerated from them. Committed because the manuscript and the code must not be able to drift
+# apart: freeze_counts.py writes them, tests/test_frozen_counts.py checks them.
+!outputs/frozen/
+!outputs/frozen/*
 !outputs/evidence_table.md
 # utils/fusion.py reads this at inference: without it the tier-1 homology condition is skipped, so a
 # fresh clone must have it.
