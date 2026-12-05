@@ -373,7 +373,7 @@ def figure2(dpi, receptor="gpr52_human"):
     from PySide6.QtCore import QMarginsF, QPoint, Qt
 
     app = QApplication.instance() or QApplication([])
-    import agentgpcr as ui
+    import gpcrtriage as ui
 
     r = ui.row_of(receptor)
     if r is None:

@@ -1,4 +1,9 @@
-# AgentGPCR - Class A orphan GPCR deorphanization (drug repurposing removed)
+# GPCRtriage - Class A orphan GPCR deorphanization (drug repurposing removed)
+
+> Renamed from AgentGPCR on 2026-12-05. The evidence-report agents are still here;
+> they are an interface feature and are not evaluated, so the name no longer leads
+> with them. The entry point is now `gpcrtriage.py`. The `AGENTGPCR_*` environment
+> variables keep their names so existing scripts and shells keep working.
 
 **Writing the paper? Start from [PAPER_NUMBERS.md](PAPER_NUMBERS.md)** - it lists every reportable
 number, the artefact it comes from, and the statements that must accompany it. Numbers are frozen at

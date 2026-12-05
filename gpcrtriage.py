@@ -1,7 +1,7 @@
 """
-agentgpcr.py — the AgentGPCR desktop application.
+gpcrtriage.py — the GPCRtriage desktop application.
 
-    python agentgpcr.py
+    python gpcrtriage.py
 
 The window DISPLAYS the artefacts the pipeline writes; it computes nothing of its own, so what is on
 screen is exactly what is reported in the manuscript:
@@ -51,7 +51,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from config import (DATA_DIR, OUTPUT_DIR, GPROTEIN_CLASSES, LLM_MODEL, TIER_LABELS,
                     FAMILY_FLAG_MAX_FPR, SELECTED_REPR)
 
-APP_NAME = "AgentGPCR"
+APP_NAME = "GPCRtriage"
 STRAPLINE = "Orphan GPCR coupling"
 
 RUN_HINT = {
@@ -474,7 +474,7 @@ def chevron(color: str) -> str:
     """Path of a small chevron SVG in `color` for the combo boxes (Qt style sheets take images only
     from files). Written once per colour to the temp directory."""
     import tempfile
-    d = Path(tempfile.gettempdir()) / "agentgpcr"
+    d = Path(tempfile.gettempdir()) / "gpcrtriage"
     d.mkdir(exist_ok=True)
     f = d / f"chevron_{color.lstrip('#')}.svg"
     if not f.exists():
@@ -2302,7 +2302,7 @@ class ReportPage(QWidget):
             self.req.addLayout(row)
         if not key:
             hint = label('Start the application with the key set, in PowerShell:\n'
-                         '$env:GROQ_API_KEY="<key>"; .venv\\Scripts\\python.exe agentgpcr.py',
+                         '$env:GROQ_API_KEY="<key>"; .venv\\Scripts\\python.exe gpcrtriage.py',
                          "cardsub", wrap=True)
             hint.setFont(mono_font())
             hint.setTextInteractionFlags(Qt.TextSelectableByMouse)

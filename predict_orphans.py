@@ -27,7 +27,7 @@ def main():
 
     import os
     rj = OUTPUT_DIR / "representation.json"
-    # Restore the trained representation when AGENTGPCR_REPR is unset, the way agentgpcr.py,
+    # Restore the trained representation when AGENTGPCR_REPR is unset, the way gpcrtriage.py,
     # data/report_bundle.py and diag_nn.py already do. This script used to only CHECK and refuse,
     # which was safe but made it the one place that still needed the variable set by hand - and
     # train.py now falls back to config.SELECTED_REPR, so the two disagreed. An explicitly set
