@@ -85,17 +85,30 @@ def load_csv(name: str, hint: str) -> list:
 
 
 def ledger_counts() -> tuple:
-    """(hypotheses tested, hypotheses that survived) from the manuscript's own hypothesis ledger.
+    """(genuine tests, negatives, partial survivals) from the manuscript's own hypothesis ledger.
 
     Table 3 of PAPER_NUMBERS.md is maintained by hand - tables.py says why it cannot be generated -
-    so it is counted here rather than typed, and the count moves when the table does."""
+    so it is counted here rather than typed, and the count moves when the table does.
+
+    Two of the thirteen entries are not hypotheses and must not pad the denominator: the
+    extracellular face is the DECLARED NEGATIVE CONTROL, which scored lowest of fourteen exactly
+    as a control should, and the time-split could not be run at all because the blind set was
+    empty. Eleven were genuine tests. Nor did any of them simply 'survive': the one that came
+    closest survived only for the single-label output, which the per-family rebuild of Figure 4
+    established. Counting '**yes' alone reported 13 and 0 - both wrong, and the second one
+    silently, because the verdict wording had changed underneath it.
+    """
     md = (Path(__file__).parent / "PAPER_NUMBERS.md").read_text(encoding="utf-8")
     if "## Table 3" not in md:
         raise SystemExit("PAPER_NUMBERS.md has no Table 3 (the hypothesis ledger) to count.")
     block = md[md.index("## Table 3"):]
-    rows = [l for l in block.splitlines()
+    rows = [l.lower() for l in block.splitlines()
             if l.startswith("|") and "---" not in l and l.count("|") >= 4][1:]
-    return len(rows), sum(1 for r in rows if "**yes" in r.lower())
+    control = sum(1 for r in rows if "control should" in r or "as a control" in r)
+    untested = sum(1 for r in rows if "not testable" in r or "could not be run" in r)
+    partial = sum(1 for r in rows if "**partly" in r)
+    genuine = len(rows) - control - untested
+    return genuine, genuine - partial, partial
 
 
 def collect(receptor: str) -> dict:
@@ -546,9 +559,10 @@ def panel_evidence(ax, N, x, y0, w, h):
                 va="center", zorder=5)
         ax.text(bx + fx(0.17), 0.074, short[i], fontsize=T_MICRO, color=MUTED,
                 ha="center", va="center", linespacing=1.4)
-    n_hyp, n_live = N["ledger"]
-    ax.text(x + fx(0.14), 0.040, f"Of {n_hyp} hypotheses tested on held-out receptors, {n_live} survived\n"
-                                 f"— the rest are reported as refused, not dropped.",
+    n_gen, n_neg, n_part = N["ledger"]
+    ax.text(x + fx(0.14), 0.040,
+            f"Of {n_gen} hypotheses genuinely tested, {n_neg} returned a negative and {n_part} "
+            f"survived\nonly for the single-label output — all are reported, none dropped.",
             fontsize=T_MICRO, color=INK, ha="left", va="center", linespacing=1.55)
 
 

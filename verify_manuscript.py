@@ -254,8 +254,11 @@ def table3_claim(docx_path: Path) -> tuple[list[str], str]:
               if len(x.rows) > 10 and x.rows[0].cells[0].text.strip() == "hypothesis"), None)
     if t is None:
         return [], "Table 3 not found"
+    # Drop the group bands. They used to be rows with an empty second cell; they are now a single
+    # cell merged across the row, and python-docx returns that cell at every grid position, so the
+    # old emptiness test counted each band as a hypothesis and made the total 16.
     data = [[c.text.strip() for c in r.cells] for r in t.rows[1:]]
-    data = [r for r in data if r[1]]                      # drop the group bands, which have no body
+    data = [r for r in data if len(set(r)) > 1]
     verdicts = [r[3].lower() for r in data]
     control = sum("control should" in v for v in verdicts)
     untested = sum("not testable" in v for v in verdicts)
