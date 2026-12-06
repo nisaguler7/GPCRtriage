@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from config import OUTPUT_DIR
 
-DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak - rev1.docx")
+DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
 FROZEN = OUTPUT_DIR / "frozen"
 OUT = FROZEN / "provenance.csv"
 CAP = FROZEN / "provenance_caption.txt"
