@@ -36,7 +36,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 from config import GPROTEIN_CLASSES, OUTPUT_DIR
 
-DEFAULT_DOCX = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak - rev1.docx")
+DEFAULT_DOCX = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
 FROZEN = OUTPUT_DIR / "frozen"
 
 
@@ -276,6 +276,91 @@ def table3_claim(docx_path: Path) -> tuple[list[str], str]:
             f"{genuine} genuine ({negatives} negative, {partial} partial)")
 
 
+def supp_tables_claim(docx_path: Path) -> tuple[list[str], str]:
+    """Supplementary Tables 2 to 4 are printed in the document, so each must still BE its artefact.
+
+    These three used to be deposited files only, with a caption and a filename on the page. Now
+    that every row is set in the document, the document holds a copy that can go stale exactly the
+    way the figures could: regenerate crosswalk.csv and the printed table is silently a draft
+    behind. Checked row for row rather than by row count, because a count agrees across every
+    reordering and every edited cell.
+
+    Cell text is read off the w:t descendants rather than through python-docx's cell API, which
+    rebuilds the table's cell grid on each access - quadratic, and minutes at 288 rows.
+    """
+    import docx
+    WT = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t"
+
+    def tc_text(tc):
+        return "".join(n.text or "" for n in tc.iter(WT)).strip()
+
+    def csv_rows(name):
+        p = FROZEN / name
+        return list(csv.reader(p.open(encoding="utf-8", newline=""))) if p.exists() else None
+
+    def md_panels(name):
+        """The pipe-delimited blocks of the operating-points markdown, in order."""
+        p = FROZEN / name
+        if not p.exists():
+            return None
+        out, cur = [], []
+        for line in p.read_text(encoding="utf-8").splitlines():
+            s = line.strip()
+            if "|" not in s:
+                if cur:
+                    out.append(cur)
+                cur = []
+                continue
+            if set(s) <= set("|- "):
+                continue
+            cells = [c.strip() for c in s.split("|")]
+            if len(cells) < 3 or (cur and len(cells) != len(cur[0])):
+                if cur:
+                    out.append(cur)
+                cur = []
+                continue
+            cur.append(cells)
+        if cur:
+            out.append(cur)
+        return out
+
+    want = [("Supplementary Table 2", "provenance.csv", csv_rows("provenance.csv")),
+            ("Supplementary Table 4", "crosswalk.csv", csv_rows("crosswalk.csv"))]
+    panels = md_panels("supp_operating_points.md")
+    for i, panel in enumerate(panels or [], 1):
+        want.append((f"Supplementary Table 3 panel {i}", "supp_operating_points.md", panel))
+
+    absent = [f"{lab} ({src} is not in outputs/frozen)" for lab, src, data in want if data is None]
+    want = [w for w in want if w[2] is not None]
+    if not want:
+        return absent, "no artefact to check against"
+
+    d = docx.Document(str(docx_path))
+    printed = [[[tc_text(tc) for tc in tr.tc_lst] for tr in t._tbl.tr_lst] for t in d.tables]
+
+    problems, checked = [], 0
+    for label, src, data in want:
+        hits = [t for t in printed if t and t[0] == data[0]]
+        if not hits:
+            problems.append(f"{label} is not printed in the document "
+                            f"(no table whose header row is {data[0]})")
+            continue
+        if len(hits) > 1:
+            problems.append(f"{label}: {len(hits)} tables in the document share its header row")
+            continue
+        got = hits[0]
+        if len(got) != len(data):
+            problems.append(f"{label} prints {len(got) - 1} rows, {src} has {len(data) - 1}")
+            continue
+        for i, (g, w) in enumerate(zip(got, data)):
+            if g != w:
+                problems.append(f"{label} row {i} does not match {src}: {g} != {w}")
+                break
+        checked += sum(len(r) for r in data)
+
+    return problems + absent, f"3 tables, {checked} cells against their artefacts"
+
+
 # Superseded values. Each is (string, what replaced it) - the message has to say what to use, or a
 # failure here just looks like a false alarm to whoever hits it.
 STALE = [
@@ -289,6 +374,9 @@ STALE = [
     ("the number of orphans flagged", "Table 1's column is the labelled out-of-fold count; both "
                                       "columns are now named separately"),
     ("intracellular halves", "the intracellular ends of TM5 and TM6, eight residues each"),
+    ("scores are not comparable between families",
+     "the calibrated scores ARE comparable as probabilities; it is the thresholds that are not, "
+     "because each is set by its family's prevalence and by the false-positive budget"),
     ("making 0.824 a lower bound", "deleted: the unadjudicated cases are not counted in our favour"),
     ("carries no information", "the Gi/o AUROC is estimated from five negatives and reported "
                                "without interpretation"),
@@ -358,6 +446,15 @@ def main() -> int:
         bad += 1
     else:
         print(f"  ok       {'Figures':14s} all six embedded and current  ({note})")
+
+    problems, note = supp_tables_claim(path)
+    if problems:
+        print(f"  FAIL     {'Supp 2-4':14s} printed tables vs artefacts")
+        for m in problems:
+            print(f"             {m}")
+        bad += 1
+    else:
+        print(f"  ok       {'Supp 2-4':14s} printed row for row  ({note})")
 
     want, note = table3_claim(path)
     if not want:
