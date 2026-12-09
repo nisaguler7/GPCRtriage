@@ -36,7 +36,8 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 from config import GPROTEIN_CLASSES, OUTPUT_DIR
 
-DEFAULT_DOCX = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
+from manuscript import find_manuscript
+
 FROZEN = OUTPUT_DIR / "frozen"
 
 
@@ -396,11 +397,10 @@ STALE = [
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check the manuscript against the artefacts.")
-    ap.add_argument("--docx", default=str(DEFAULT_DOCX))
+    ap.add_argument("--docx", help="the manuscript; found automatically if not given "
+                                   "(see manuscript.py for where it looks)")
     a = ap.parse_args()
-    path = Path(a.docx)
-    if not path.exists():
-        raise SystemExit(f"{path} not found")
+    path = find_manuscript(a.docx)
     text, table_rows = document(path)
 
     print(f"manuscript: {path.name}")

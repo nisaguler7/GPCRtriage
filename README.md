@@ -90,6 +90,23 @@ recalibration - see `utils/fusion.py`.
 6. `python train.py`            -> features, grouped-CV, MLP ensemble, MAML, XGBoost+homology, conformal; writes outputs/cv_summary.json
 7. `set GROQ_API_KEY=...` then `python app.py`
 
+## Where the manuscript is
+
+The manuscript is an unpublished Word document and is **not** in this repository. Four scripts need
+it - `verify_manuscript.py`, `provenance_table.py`, `reembed_figures.py` and `response_letter.py` -
+and they find it through `manuscript.py`, which looks, in order, at `--docx`, the `GPCRTRIAGE_DOCX`
+environment variable, a `manuscript.txt` at this folder's root holding one line with the path
+(gitignored), and finally any `GPCRtriage*.docx` beside or inside this folder. If none of those
+finds it the error names all four rather than printing a path that cannot exist on your machine.
+
+Everything else runs without the manuscript:
+
+```
+python freeze_counts.py --check        # regenerates Table 1 and fails if any value moved
+python tests/test_frozen_counts.py     # holds the frozen artefacts to each other
+python verify_manuscript.py --docx ... # checks the manuscript against the artefacts
+```
+
 ## Representation: report both numbers
 `config.SELECTED_REPR = "ICL2+TM5in+TM6in"` (ICL2 + the intracellular ends of TM5 and TM6) is what
 `train.py` uses when `AGENTGPCR_REPR` is unset. Two numbers belong together in any write-up:

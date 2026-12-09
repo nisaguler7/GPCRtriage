@@ -22,7 +22,8 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
+sys.path.insert(0, str(Path(__file__).parent))
+from manuscript import find_manuscript
 
 OLD_HEAD = "SUPPLEMENTARY TABLES 2 TO 4"
 INTRO = ("Each of the three tables below is printed in full, and each is also deposited as a "
@@ -39,6 +40,7 @@ def drop(p):
 
 
 def main() -> int:
+    DOC = find_manuscript()
     d = docx.Document(str(DOC))
 
     # ---- what Supplementary Table 1 actually looks like ---------------------------

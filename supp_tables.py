@@ -31,7 +31,8 @@ from docx.text.paragraph import Paragraph
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
+sys.path.insert(0, str(Path(__file__).parent))
+from manuscript import find_manuscript
 FROZEN = Path("outputs/frozen")
 GRID_TOTAL = 8928          # dxa, the width Supplementary Table 1 occupies
 
@@ -161,6 +162,7 @@ def blank_like(anchor, el):
 
 
 def main() -> int:
+    DOC = find_manuscript()
     d = docx.Document(str(DOC))
     model = d.tables[-1]
     assert len(model.rows) == 64 and len(model.columns) == 4, "the model is not Supplementary Table 1"

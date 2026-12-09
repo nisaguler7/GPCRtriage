@@ -15,7 +15,8 @@ import docx
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
+sys.path.insert(0, str(Path(__file__).parent))
+from manuscript import find_manuscript
 
 FIGS = Path(__file__).parent / "outputs" / "figures"
 
@@ -27,7 +28,8 @@ EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}em
 
 
 def main() -> int:
-    d = docx.Document(str(DOC))
+    doc_path = find_manuscript()
+    d = docx.Document(str(doc_path))
     rids = [n.get(EMBED) for n in d.element.body.iter()
             if n.tag.endswith("}blip") and n.get(EMBED)]
     if len(rids) != len(STEMS):
@@ -44,8 +46,8 @@ def main() -> int:
         print(f"  Figure {STEMS.index(stem) + 1}  {stem}  {was // 1024} -> "
               f"{len(data) // 1024} KB  ({part.partname})")
 
-    d.save(str(DOC))
-    print(f"-> {DOC}")
+    d.save(str(doc_path))
+    print(f"-> {doc_path}")
     return 0
 
 

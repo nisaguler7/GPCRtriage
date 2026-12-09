@@ -22,7 +22,10 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT))
 from config import GPROTEIN_CLASSES, OUTPUT_DIR
 
-OUT = Path(r"C:\Users\Nisa\Desktop\GPCRtriage - response to reviewer.docx")
+# written beside the manuscript, wherever that is, rather than to one machine's desktop
+from manuscript import find_manuscript
+
+OUT_NAME = "GPCRtriage - response to reviewer.docx"
 
 
 def load(n):
@@ -322,9 +325,10 @@ def main() -> None:
             p.add_run(text).italic = True
         else:
             d.add_paragraph(text)
-    d.save(str(OUT))
+    out = find_manuscript(must_exist=False).parent / OUT_NAME
+    d.save(str(out))
     words = sum(len(t.split()) for _, t in build())
-    print(f"-> {OUT}")
+    print(f"-> {out}")
     print(f"   {len(build())} paragraphs, about {words} words")
 
 

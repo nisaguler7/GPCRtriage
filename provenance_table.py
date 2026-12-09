@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from config import OUTPUT_DIR
 
-DOC = Path(r"C:\Users\Nisa\Desktop\GPCRtriage taslak.docx")
+from manuscript import find_manuscript
 FROZEN = OUTPUT_DIR / "frozen"
 OUT = FROZEN / "provenance.csv"
 CAP = FROZEN / "provenance_caption.txt"
@@ -93,6 +93,7 @@ def assays() -> list[dict]:
 
 def main() -> None:
     import docx
+    DOC = find_manuscript()
     doc = docx.Document(str(DOC))
     rows = structures(doc) + curated() + assays()
 

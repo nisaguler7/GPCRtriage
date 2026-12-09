@@ -68,3 +68,7 @@ outputs/*
 
 # Windows writes this when a folder is given a custom icon; it is not part of the project.
 desktop.ini
+
+# The manuscript is an unpublished Word document and is not part of this repository.
+# manuscript.txt records where it is on THIS machine; see manuscript.py.
+manuscript.txt
