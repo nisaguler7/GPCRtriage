@@ -1438,9 +1438,9 @@ class ReceptorDetail(QWidget):
 
         fc = Card("Per-family flags — the primary result",
                   f"Each family has its own threshold, set so that at most {FAMILY_FLAG_MAX_FPR:.0%} of "
-                  f"non-coupling receptors clear it. The thresholds therefore differ, and these scores "
-                  f"are not comparable between families: a flag is a decision about one family, never "
-                  f"a ranking across them.",
+                  f"non-coupling receptors clear it. The scores are calibrated probabilities and mean "
+                  f"the same thing in every row; the thresholds do not, so read each score against its "
+                  f"own family's. A flag is a decision about one family, never a ranking across them.",
                   tip="Calibrated out-of-fold score from the per-family logistic heads (isotonic "
                       "calibration), against the FPR-controlled threshold learned in cross-validation.")
         g = QGridLayout()

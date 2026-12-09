@@ -125,13 +125,16 @@ def table2():
           f"null, average precision, the flag threshold, true- and false-positive rate at it, "
           f"precision, enrichment over the base rate, the number of orphans flagged, and expected "
           f"calibration error before and after isotonic calibration. "
-          f"'n pos' counts every receptor annotated with that family, primary or secondary, which "
-          f"is what a per-family head is trained against; it is deliberately not the primary-class "
-          f"count quoted elsewhere ({', '.join(f'{k} {v}' for k, v in prim.items())}), and the gap "
-          f"is largest for G12/13 because it is almost never a receptor's primary coupling. "
-          f"Out-of-fold, family-grouped CV on {fc['n_receptors']} labelled receptors. Thresholds "
-          f"are chosen per family under a {FAMILY_FLAG_MAX_FPR:g} false-positive budget and are NOT "
-          f"comparable between families, so a score of 0.5 means something different in each row. "
+          f"'n pos' counts every receptor for which the family is a positive in the label matrix "
+          f"the per-family heads are trained on: a GtoPdb primary or secondary annotation, or "
+          f"detection by at least two independent laboratories in the experimental tier. It is "
+          f"deliberately not the primary-class count quoted elsewhere "
+          f"({', '.join(f'{k} {v}' for k, v in prim.items())}), and the gap is largest for G12/13 "
+          f"because it is almost never a receptor's primary coupling. "
+          f"Out-of-fold, family-grouped CV on {fc['n_receptors']} labelled receptors. The scores "
+          f"are comparable across families as probabilities; the thresholds are not, each being "
+          f"chosen under a {FAMILY_FLAG_MAX_FPR:g} false-positive budget against its own family's "
+          f"prevalence, so read a score against the threshold in its own row. "
           f"ECE is from the nested run, where the isotonic fit lives inside the inner folds.")
 
 

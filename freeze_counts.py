@@ -165,8 +165,24 @@ def table1(lab: pd.DataFrame, orph: pd.DataFrame) -> tuple[str, dict]:
                      f"{m['ap']:.3f} | {m['thresh']:.2f} | {m['tpr']:.3f} | {m['fpr']:.3f} | "
                      f"{m['prec']:.3f} | {m['enrich']:.2f} | {m['n_flagged_labelled']} | "
                      f"{m['n_flagged_orphan']} | {m['ece_raw']:.3f} / {m['ece_cal']:.3f}")
+    # How many families each labelled receptor carries, under the two definitions the paper quotes.
+    # They differ - 107 against 29 - because a positive here is a GtoPdb primary OR secondary
+    # annotation OR the experimental tier, while the Results paragraph counts primary alone. Saying
+    # one number without the other is what made the manuscript look inconsistent with itself.
+    per_lab = lab[lab.coupled.astype(bool)].groupby("entry_name").family.nunique()
+    cw = FROZEN / "crosswalk.csv"
+    n_multi_primary = None
+    if cw.exists():
+        x = pd.read_csv(cw, dtype=str).fillna("")
+        x = x[x.assignment_reason == "labelled"]
+        n_multi_primary = int((x.workbook_primary.map(
+            lambda s: len({v for v in s.split("|") if v.strip()})) > 1).sum())
+
     per_rec = orph.groupby("entry_name").flagged.sum()
     totals = {
+        "label_pairs": int(sum(m["n_pos"] for m in counts.values())),
+        "multi_family_labelled": int((per_lab > 1).sum()),
+        "multi_primary_labelled": n_multi_primary,
         "n_labelled": int(lab.entry_name.nunique()), "n_orphan": int(orph.entry_name.nunique()),
         "flags_labelled_total": int(lab.flagged.sum()), "flags_orphan_total": int(orph.flagged.sum()),
         "mean_families_per_orphan": float(per_rec.mean()),
@@ -195,9 +211,14 @@ def caption(c: dict) -> str:
         "The calibrated scores are comparable across families as probabilities; the thresholds are not, "
         "because each is set by its family's prevalence and by the false-positive budget. Precision and "
         "enrichment are adjacent so that neither is quoted without the other. ECE is from the nested run. "
-        "“n pos” counts every receptor annotated with that family, primary or secondary, which is "
-        "what a per-family head is trained against, and is deliberately not the primary-class count quoted "
-        "in the text. The two flag columns are different quantities on different cohorts and were "
+        "“n pos” counts every receptor for which the family is a positive in the label matrix the heads "
+        "are trained on: a GtoPdb primary or secondary annotation, or detection by at least two "
+        f"independent laboratories in the experimental tier. The four columns sum to {t['label_pairs']} "
+        f"receptor-family pairs, and {t['multi_family_labelled']} of the {t['n_labelled']} receptors "
+        "carry more than one family under this definition. It is not the primary-only count quoted in "
+        + (f"the text, where {t['multi_primary_labelled']} receptors carry more than one primary "
+           "coupling. " if t.get("multi_primary_labelled") is not None else "the text. ") +
+        "The two flag columns are different quantities on different cohorts and were "
         f"previously published under one name. Orphan flags are {orph} for Gs, Gi/o, Gq/11 and G12/13 "
         f"respectively, {t['flags_orphan_total']} in all, a mean of {t['mean_families_per_orphan']:.2f} "
         f"families per receptor, with {t['orphans_unflagged']} orphans unflagged. Thresholds are read off "
