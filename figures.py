@@ -224,8 +224,12 @@ def figure3(dpi):
 
     panels = (("precision", "precision of the flag", "b  How often a flag is right", None),
               ("enrichment", "enrichment over the base rate", "c  How much a flag tells you", 1.0))
+    # The bottom two panels are placed by hand rather than by the gridspec. Spanning two of its
+    # four columns left only one column gap between them, and (b)'s end labels sit in that gap, so
+    # (c)'s own y label and panel letter crowded them. The gutter here is twice as wide.
+    lower = ((0.125, 0.11, 0.335, 0.2997), (0.565, 0.11, 0.335, 0.2997))
     for col_i, (key, ylab, title, ref) in enumerate(panels):
-        ax = fig.add_subplot(gs[1, 2 * col_i:2 * col_i + 2])
+        ax = fig.add_axes(lower[col_i])
         if ref is not None:
             ax.axhline(ref, color=GREY, lw=0.8, ls=(0, (4, 3)), zorder=1)
             ax.annotate("no information beyond the base rate", xy=(budgets[0], ref),
@@ -355,17 +359,22 @@ def figure4(dpi):
     ax_d.set_ylabel("density", fontsize=8)
     ax_d.set_title("d  Where the 75 orphans sit", loc="left")
     ax_d.legend(frameon=False, fontsize=7, handlelength=1.2, loc="upper right", borderaxespad=0.3)
-    ax_d.annotate(f"dashed: the near / far cut. {dp['in_far_half']} of {dp['n']} orphans fall in "
-                  f"the far half," + chr(10) +
-                  f"{dp['in_hardest_quartile']} in the hardest quartile, "
+    # centred under (d), not left-aligned on its axes: the second line is much the shorter of the
+    # two, and left-aligning both put the block visibly off to the left of the panel it belongs to
+    ax_d.annotate(f"Dashed: the near / far cut. Of {dp['n']} orphans, "
+                  f"{dp['in_far_half']} fall in the far half," + chr(10) +
+                  f"{dp['in_hardest_quartile']} in the hardest quartile and "
                   f"{dp['below_labelled_range']} below the labelled range.",
-                  xy=(0, -0.34), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+                  xy=(0.5, -0.34), xycoords="axes fraction", fontsize=6.8, color=MUTED,
+                  ha="center", va="top")
     ax_d.grid(axis="y", zorder=0)
     ax_d.set_axisbelow(True)
 
-    ax_a.annotate("the strata overlap: the hardest quartile is a subset of the far half; "
-                  "n.e. = too few of one class to estimate",
-                  xy=(0, -0.44), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+    # one line, this note ran the full width of (a) and on into (b)'s column, where it read as
+    # (b)'s footnote. Broken in two it stays under the panel it describes.
+    ax_a.annotate("Strata overlap: the hardest quartile is part of the far half." + chr(10) +
+                  "n.e. = too few of one class to estimate.",
+                  xy=(0, -0.44), xycoords="axes fraction", fontsize=6.6, color=MUTED, va="top")
     fig.tight_layout(h_pad=1.6, w_pad=2.4)
     save(fig, "fig4_homology", dpi)
 
@@ -380,7 +389,11 @@ def figure5(dpi):
     fams = [c for c in GPROTEIN_CLASSES if c in fam]
     n = ev["overall"]["n"]
 
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.5), gridspec_kw={"width_ratios": [1, 1.12]})
+    # (b) carries two-line y tick labels outside its axes, so equal gridspec columns leave its
+    # drawing area visibly smaller than (a)'s and the pair reads as off-centre. The wider column
+    # and the larger pad below buy back the room the labels take.
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.5),
+                                  gridspec_kw={"width_ratios": [1, 1.34]})
 
     x = np.arange(len(fams)); w = 0.36
     obs = [fam[c].get("top_k", {}).get("10", {}).get("hits", np.nan) for c in fams]
@@ -418,13 +431,15 @@ def figure5(dpi):
     ax2.set_xlabel("AUROC of the family ranking  [95 % bootstrap]")
     if "Gi/o" in ev_f and fam["Gi/o"]["detected"] >= fam["Gi/o"]["n"] - 6:
         ax2.annotate(f"Gi/o was detected for {fam['Gi/o']['detected']} of {n} receptors, leaving "
-                     f"{n - fam['Gi/o']['detected']} negatives: its AUROC is not informative.",
-                     xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+                     f"{n - fam['Gi/o']['detected']} negatives:" + chr(10) +
+                     "its AUROC is not informative.",
+                     xy=(0.5, -0.26), xycoords="axes fraction", fontsize=6.8, color=MUTED,
+                     ha="center", va="top")
     ax2.set_xlim(0.3, 1.04)
     ax2.set_ylim(-1.0, len(ev_f) - 0.3)
     ax2.set_title("b  Per-family ranking", loc="left")
     ax2.grid(axis="x", zorder=0); ax2.set_axisbelow(True)
-    fig.tight_layout(w_pad=2.0)
+    fig.tight_layout(w_pad=4.0)
     save(fig, "fig5_external", dpi)
 
 
@@ -609,15 +624,18 @@ def figure6(dpi):
                      fontsize=6.8, color=ORANGE, ha="left", va="top",
                      arrowprops=dict(arrowstyle="-", color=ORANGE, lw=0.7, shrinkA=0, shrinkB=6))
     if oc:
-        axes[1].annotate(f"on the {oc['n_orphans']} orphans the flag panel costs {oc['assays']} assays "
-                         f"against {oc['complete_panel']} for a complete\nfour-family panel "
-                         f"({oc['reduction_pct']:.0f} % fewer); {oc['unflagged']} receptors are left "
-                         "with no panel at all.",
-                         xy=(0, -0.30), xycoords="axes fraction", fontsize=6.8, color=MUTED)
+        # centred under (b), as in Figure 5: left-aligned on the axes, the long first line ran out
+        # past the right edge and the short second one left the block looking shunted sideways
+        axes[1].annotate(f"On the {oc['n_orphans']} orphans the flag panel costs "
+                         f"{oc['assays']} assays\nagainst {oc['complete_panel']} for a complete "
+                         f"four-family panel,\n{oc['reduction_pct']:.0f} % fewer. "
+                         f"{oc['unflagged']} receptors get no panel.",
+                         xy=(0.5, -0.26), xycoords="axes fraction", fontsize=6.8, color=MUTED,
+                         ha="center", va="top")
     axes[1].legend(frameon=False, loc="lower right", handlelength=1.4, fontsize=6.8,
                    borderaxespad=0.1, labelspacing=0.3,
                    bbox_to_anchor=(1.0, -0.01))
-    fig.tight_layout(w_pad=2.0)
+    fig.tight_layout(w_pad=4.0)
     save(fig, "fig6_assay_burden", dpi)
 
 
