@@ -1,0 +1,3 @@
+entry_name	uniprot_id	problem
+oxer1_human	Q8TDS5	sequence differs from UniProt (len 423 vs 384)
+gpr79_human		pseudogene without sequence

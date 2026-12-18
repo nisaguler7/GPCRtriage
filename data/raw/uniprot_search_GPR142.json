@@ -1,0 +1,1 @@
+{"results": [{"entryType": "UniProtKB reviewed (Swiss-Prot)", "primaryAccession": "Q7Z601", "genes": [{"geneName": {"evidences": [{"evidenceCode": "ECO:0000312", "source": "HGNC", "id": "HGNC:20088"}], "value": "GPR142"}}], "extraAttributes": {"uniParcId": "UPI00001AA7F1"}}]}

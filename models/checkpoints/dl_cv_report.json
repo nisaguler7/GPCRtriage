@@ -1,0 +1,465 @@
+{
+  "n_labelled": 184,
+  "n_groups": 45,
+  "grid": [
+    {
+      "epochs": 30,
+      "weight_decay": 0.001,
+      "top1_hit": 0.6956521739130435,
+      "macro_f1": 0.6625514507614839,
+      "bal_acc": 0.6620121951219512,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 30,
+      "weight_decay": 0.01,
+      "top1_hit": 0.6956521739130435,
+      "macro_f1": 0.6625514507614839,
+      "bal_acc": 0.6620121951219512,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 30,
+      "weight_decay": 0.1,
+      "top1_hit": 0.6956521739130435,
+      "macro_f1": 0.6625514507614839,
+      "bal_acc": 0.6620121951219512,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 60,
+      "weight_decay": 0.001,
+      "top1_hit": 0.7010869565217391,
+      "macro_f1": 0.6701955425933793,
+      "bal_acc": 0.6689566395663956,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 60,
+      "weight_decay": 0.01,
+      "top1_hit": 0.7010869565217391,
+      "macro_f1": 0.6701955425933793,
+      "bal_acc": 0.6689566395663956,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 60,
+      "weight_decay": 0.1,
+      "top1_hit": 0.7010869565217391,
+      "macro_f1": 0.668305078317594,
+      "bal_acc": 0.6689566395663956,
+      "top1_any_hit": 0.7663043478260869
+    },
+    {
+      "epochs": 120,
+      "weight_decay": 0.001,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7136346424321109,
+      "bal_acc": 0.7136246612466124,
+      "top1_any_hit": 0.8097826086956522
+    },
+    {
+      "epochs": 120,
+      "weight_decay": 0.01,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7136346424321109,
+      "bal_acc": 0.7136246612466124,
+      "top1_any_hit": 0.8097826086956522
+    },
+    {
+      "epochs": 120,
+      "weight_decay": 0.1,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7136346424321109,
+      "bal_acc": 0.7136246612466124,
+      "top1_any_hit": 0.8097826086956522
+    },
+    {
+      "epochs": 240,
+      "weight_decay": 0.001,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7184135271010157,
+      "bal_acc": 0.7176897018970189,
+      "top1_any_hit": 0.8097826086956522
+    },
+    {
+      "epochs": 240,
+      "weight_decay": 0.01,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7184135271010157,
+      "bal_acc": 0.7176897018970189,
+      "top1_any_hit": 0.8097826086956522
+    },
+    {
+      "epochs": 240,
+      "weight_decay": 0.1,
+      "top1_hit": 0.75,
+      "macro_f1": 0.7172623318232444,
+      "bal_acc": 0.714810298102981,
+      "top1_any_hit": 0.8097826086956522
+    }
+  ],
+  "baselines": {
+    "majority": {
+      "n": 184,
+      "top1_hit": 0.5706521739130435,
+      "top1_any_hit": 0.6793478260869565,
+      "macro_f1": 0.23066104078762306,
+      "bal_acc": 0.3333333333333333,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            0,
+            25,
+            0,
+            0
+          ],
+          [
+            0,
+            82,
+            0,
+            0
+          ],
+          [
+            0,
+            48,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 1.0,
+          "precision": 0.5290322580645161,
+          "f1": 0.6919831223628692,
+          "n_predicted": 155
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.5706521739130435,
+      "top1_hit_repeat_sd": 0.0,
+      "macro_f1_repeat_mean": 0.23066104078762306,
+      "macro_f1_repeat_sd": 0.0,
+      "bal_acc_repeat_mean": 0.3333333333333333,
+      "bal_acc_repeat_sd": 0.0
+    },
+    "knn3_cosine": {
+      "n": 184,
+      "top1_hit": 0.5706521739130435,
+      "top1_any_hit": 0.6630434782608695,
+      "macro_f1": 0.5441693121693122,
+      "bal_acc": 0.5482859078590786,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            14,
+            6,
+            5,
+            0
+          ],
+          [
+            5,
+            36,
+            41,
+            0
+          ],
+          [
+            1,
+            16,
+            31,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.39473684210526316,
+          "precision": 0.7,
+          "f1": 0.5048076923076923,
+          "n_predicted": 20
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 0.44761904761904764,
+          "precision": 0.6206896551724138,
+          "f1": 0.5201352597602213,
+          "n_predicted": 58
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.5833333333333334,
+          "precision": 0.4025974025974026,
+          "f1": 0.4763995609220637,
+          "n_predicted": 77
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.09090909090909091,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.5742753623188407,
+      "top1_hit_repeat_sd": 0.01426450701813735,
+      "macro_f1_repeat_mean": 0.5638180309328173,
+      "macro_f1_repeat_sd": 0.013139048754972247,
+      "bal_acc_repeat_mean": 0.563570460704607,
+      "bal_acc_repeat_sd": 0.0150307622712538
+    },
+    "logreg": {
+      "n": 184,
+      "top1_hit": 0.7445652173913043,
+      "top1_any_hit": 0.8043478260869565,
+      "macro_f1": 0.709096143398365,
+      "bal_acc": 0.6962737127371273,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            15,
+            4,
+            6,
+            0
+          ],
+          [
+            3,
+            64,
+            15,
+            0
+          ],
+          [
+            1,
+            13,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.42105263157894735,
+          "precision": 0.7894736842105263,
+          "f1": 0.5491990846681922,
+          "n_predicted": 19
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 0.7428571428571429,
+          "precision": 0.7901234567901234,
+          "f1": 0.7657616198803497,
+          "n_predicted": 81
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.5972222222222222,
+          "precision": 0.6181818181818182,
+          "f1": 0.6075212964886765,
+          "n_predicted": 55
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.7246376811594203,
+      "top1_hit_repeat_sd": 0.011167416672045207,
+      "macro_f1_repeat_mean": 0.6847548556237478,
+      "macro_f1_repeat_sd": 0.006588985289026355,
+      "bal_acc_repeat_mean": 0.672520325203252,
+      "bal_acc_repeat_sd": 0.006177913305385225
+    }
+  },
+  "chosen": {
+    "epochs": 240,
+    "weight_decay": 0.001,
+    "cv": {
+      "n": 184,
+      "top1_hit": 0.75,
+      "top1_any_hit": 0.8097826086956522,
+      "macro_f1": 0.7184135271010157,
+      "bal_acc": 0.7176897018970189,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            17,
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            61,
+            16,
+            0
+          ],
+          [
+            1,
+            12,
+            35,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.47368421052631576,
+          "precision": 0.7391304347826086,
+          "f1": 0.5773584905660377,
+          "n_predicted": 23
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 0.7142857142857143,
+          "precision": 0.7922077922077922,
+          "f1": 0.7512315270935962,
+          "n_predicted": 77
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.6111111111111112,
+          "precision": 0.6363636363636364,
+          "f1": 0.6234817813765182,
+          "n_predicted": 55
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.09090909090909091,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.7373188405797101,
+      "top1_hit_repeat_sd": 0.02887206059874859,
+      "macro_f1_repeat_mean": 0.7155846111387255,
+      "macro_f1_repeat_sd": 0.020288783677510493,
+      "bal_acc_repeat_mean": 0.709769647696477,
+      "bal_acc_repeat_sd": 0.018299567943825
+    }
+  },
+  "beats_best_baseline_macro_f1": true
+}

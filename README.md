@@ -9,6 +9,31 @@
 number, the artefact it comes from, and the statements that must accompany it. Numbers are frozen at
 tag `paper-v1`.
 
+## Just cloned this? Start here
+
+Nothing below needs a download, a GPU or an API key. The frozen artefacts every number is read
+from are in the repository, so the results can be checked before anything is rebuilt.
+
+```
+pip install -r requirements.txt
+
+python tests/test_frozen_counts.py   # holds the frozen artefacts to each other
+python freeze_counts.py --check      # regenerates Table 1 and fails if any value moved
+python tables.py                     # writes the paper's tables   -> outputs/tables/
+python figures.py                    # draws the paper's figures   -> outputs/figures/
+```
+
+Those four run from a clean clone; they were tested that way. The rest of the pipeline - fetching
+the source databases and retraining - is the **Run order** section below, and it needs the network
+and, for the embeddings, a GPU worth having. `python gpcrtriage.py` opens the desktop application,
+which reads the frozen predictions and needs neither.
+
+`data/raw/` holds the untouched API responses the pipeline was built from - GPCRdb, the Guide to
+PHARMACOLOGY, UniProt and the Human Protein Atlas - so the cohort can be audited without refetching
+anything. That data belongs to those projects and carries their terms and citation requirements;
+cite them, not this repository, when you use it. `python -m data.fetch_verified_labels` and
+`python -m data.fetch_expression` retrieve it again from the original sources.
+
 ## What this predicts, and why that is a deorphanization tool
 
 This pipeline does **not** deorphanize in the usual sense of that word. It does not search for an

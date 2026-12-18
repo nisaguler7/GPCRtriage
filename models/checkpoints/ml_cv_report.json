@@ -1,0 +1,279 @@
+{
+  "cv": {
+    "n": 184,
+    "top1_hit": 0.7010869565217391,
+    "top1_any_hit": 0.7717391304347826,
+    "macro_f1": 0.6448647477988216,
+    "bal_acc": 0.622689701897019,
+    "macro_f1_classes": [
+      "Gs",
+      "Gi/o",
+      "Gq/11"
+    ],
+    "macro_f1_n_classes": 3,
+    "classes_without_single_primary": [
+      "G12/13"
+    ],
+    "confusion": {
+      "labels": [
+        "Gs",
+        "Gi/o",
+        "Gq/11",
+        "G12/13"
+      ],
+      "rows": "true",
+      "cols": "predicted",
+      "matrix": [
+        [
+          13,
+          7,
+          5,
+          0
+        ],
+        [
+          2,
+          61,
+          19,
+          0
+        ],
+        [
+          1,
+          18,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "note": "receptors with exactly one primary class"
+    },
+    "per_class": {
+      "Gs": {
+        "n": 38,
+        "recall_top1": 0.3684210526315789,
+        "precision": 0.8125,
+        "f1": 0.5069637883008355,
+        "n_predicted": 16
+      },
+      "Gi/o": {
+        "n": 105,
+        "recall_top1": 0.7333333333333333,
+        "precision": 0.7093023255813954,
+        "f1": 0.7211176786673832,
+        "n_predicted": 86
+      },
+      "Gq/11": {
+        "n": 72,
+        "recall_top1": 0.5277777777777778,
+        "precision": 0.5471698113207547,
+        "f1": 0.5372988785958069,
+        "n_predicted": 53
+      },
+      "G12/13": {
+        "n": 11,
+        "recall_top1": 0.0,
+        "precision": NaN,
+        "f1": 0.0,
+        "n_predicted": 0
+      }
+    },
+    "top1_hit_repeat_mean": 0.684782608695652,
+    "top1_hit_repeat_sd": 0.04370412348483631,
+    "macro_f1_repeat_mean": 0.6387514880499701,
+    "macro_f1_repeat_sd": 0.05206191272336897,
+    "bal_acc_repeat_mean": 0.6235930442637759,
+    "bal_acc_repeat_sd": 0.05488064285451484
+  },
+  "baselines": {
+    "majority": {
+      "n": 184,
+      "top1_hit": 0.5706521739130435,
+      "top1_any_hit": 0.6793478260869565,
+      "macro_f1": 0.23066104078762306,
+      "bal_acc": 0.3333333333333333,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            0,
+            25,
+            0,
+            0
+          ],
+          [
+            0,
+            82,
+            0,
+            0
+          ],
+          [
+            0,
+            48,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 1.0,
+          "precision": 0.5290322580645161,
+          "f1": 0.6919831223628692,
+          "n_predicted": 155
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.0,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.5706521739130435,
+      "top1_hit_repeat_sd": 0.0,
+      "macro_f1_repeat_mean": 0.23066104078762306,
+      "macro_f1_repeat_sd": 0.0,
+      "bal_acc_repeat_mean": 0.3333333333333333,
+      "bal_acc_repeat_sd": 0.0
+    },
+    "knn3_cosine": {
+      "n": 184,
+      "top1_hit": 0.5706521739130435,
+      "top1_any_hit": 0.6630434782608695,
+      "macro_f1": 0.5441693121693122,
+      "bal_acc": 0.5482859078590786,
+      "macro_f1_classes": [
+        "Gs",
+        "Gi/o",
+        "Gq/11"
+      ],
+      "macro_f1_n_classes": 3,
+      "classes_without_single_primary": [
+        "G12/13"
+      ],
+      "confusion": {
+        "labels": [
+          "Gs",
+          "Gi/o",
+          "Gq/11",
+          "G12/13"
+        ],
+        "rows": "true",
+        "cols": "predicted",
+        "matrix": [
+          [
+            14,
+            6,
+            5,
+            0
+          ],
+          [
+            5,
+            36,
+            41,
+            0
+          ],
+          [
+            1,
+            16,
+            31,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "receptors with exactly one primary class"
+      },
+      "per_class": {
+        "Gs": {
+          "n": 38,
+          "recall_top1": 0.39473684210526316,
+          "precision": 0.7,
+          "f1": 0.5048076923076923,
+          "n_predicted": 20
+        },
+        "Gi/o": {
+          "n": 105,
+          "recall_top1": 0.44761904761904764,
+          "precision": 0.6206896551724138,
+          "f1": 0.5201352597602213,
+          "n_predicted": 58
+        },
+        "Gq/11": {
+          "n": 72,
+          "recall_top1": 0.5833333333333334,
+          "precision": 0.4025974025974026,
+          "f1": 0.4763995609220637,
+          "n_predicted": 77
+        },
+        "G12/13": {
+          "n": 11,
+          "recall_top1": 0.09090909090909091,
+          "precision": NaN,
+          "f1": 0.0,
+          "n_predicted": 0
+        }
+      },
+      "top1_hit_repeat_mean": 0.5742753623188407,
+      "top1_hit_repeat_sd": 0.01426450701813735,
+      "macro_f1_repeat_mean": 0.5638180309328173,
+      "macro_f1_repeat_sd": 0.013139048754972247,
+      "bal_acc_repeat_mean": 0.563570460704607,
+      "bal_acc_repeat_sd": 0.0150307622712538
+    }
+  },
+  "conformal": {
+    "target": 0.9,
+    "coverage_mean": 0.8987319048546669,
+    "coverage_sd": 0.08906231382472961,
+    "mean_set_size": 1.636254110289916,
+    "empty_set_rate": 0.0,
+    "n_checks": 25
+  }
+}

@@ -1,0 +1,1 @@
+{"results": [{"entryType": "UniProtKB reviewed (Swiss-Prot)", "primaryAccession": "Q9HC97", "genes": [{"geneName": {"evidences": [{"evidenceCode": "ECO:0000303", "source": "PubMed", "id": "9479505"}, {"evidenceCode": "ECO:0000312", "source": "HGNC", "id": "HGNC:4492"}], "value": "GPR35"}}], "extraAttributes": {"uniParcId": "UPI00001406F4"}}]}

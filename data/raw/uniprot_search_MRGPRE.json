@@ -1,0 +1,1 @@
+{"results": [{"entryType": "UniProtKB reviewed (Swiss-Prot)", "primaryAccession": "Q86SM8", "genes": [{"geneName": {"evidences": [{"evidenceCode": "ECO:0000303", "source": "PubMed", "id": "40446798"}, {"evidenceCode": "ECO:0000312", "source": "HGNC", "id": "HGNC:30694"}], "value": "MRGPRE"}}], "extraAttributes": {"uniParcId": "UPI000015F138"}}]}

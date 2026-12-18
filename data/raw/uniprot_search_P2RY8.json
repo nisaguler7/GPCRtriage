@@ -1,0 +1,1 @@
+{"results": [{"entryType": "UniProtKB reviewed (Swiss-Prot)", "primaryAccession": "Q86VZ1", "genes": [{"geneName": {"evidences": [{"evidenceCode": "ECO:0000303", "source": "PubMed", "id": "30842656"}, {"evidenceCode": "ECO:0000312", "source": "HGNC", "id": "HGNC:15524"}], "value": "P2RY8"}}], "extraAttributes": {"uniParcId": "UPI000000DA6D"}}]}

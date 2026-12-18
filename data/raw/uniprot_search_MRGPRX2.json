@@ -1,0 +1,1 @@
+{"results": [{"entryType": "UniProtKB reviewed (Swiss-Prot)", "primaryAccession": "Q96LB1", "genes": [{"geneName": {"evidences": [{"evidenceCode": "ECO:0000303", "source": "Reference", "id": "Ref.5"}, {"evidenceCode": "ECO:0000312", "source": "HGNC", "id": "HGNC:17983"}], "value": "MRGPRX2"}}], "extraAttributes": {"uniParcId": "UPI0000038C81"}}]}
